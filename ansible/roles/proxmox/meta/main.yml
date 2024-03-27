@@ -1,3 +1,5 @@
 ---
 dependencies:
-  - hosts
+  - role: helper/ssh
+  - role: helper/packages
+  - role: helper/timezone
