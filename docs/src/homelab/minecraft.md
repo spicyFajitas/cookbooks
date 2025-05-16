@@ -1,11 +1,17 @@
 # Minecraft Server on Linux VM
 
 - [Minecraft Server on Linux VM](#minecraft-server-on-linux-vm)
-  - [Find world version](#find-world-version)
-  - [Server Install](#server-install)
+  - [Modded Minecraft](#modded-minecraft)
+    - [Find world version](#find-world-version)
+    - [Server Install](#server-install)
+  - [Spigot](#spigot)
+    - [To Do](#to-do)
+    - [Favorite Plugins](#favorite-plugins)
   - [Tmux](#tmux)
 
-## Find world version
+## Modded Minecraft
+
+### Find world version
 
 ```shell
 $ cd ~/.minecraft/saves/"New World"
@@ -17,7 +23,7 @@ adam@adam-wee-pc:~/Downloads/The Empty-20250501T141004Z-001/the-empty$ jq .DataV
 # https://minecraft.wiki/w/Data_version
 ```
 
-## Server Install
+### Server Install
 
 Followed these docs: <https://www.linuxnorth.org/minecraft/modded_linux.html>
 
@@ -43,6 +49,36 @@ adam@adam-wee-pc:~/Documents/curseforge/minecraft/Instances/Solo April212025/mod
 
 ```
 
+## Spigot
+
+```shell
+root@minecraft:/opt/minecraft# sudo apt install openjdk-21-jdk
+root@minecraft:/opt/minecraft# java -jar BuildTools.jar
+```
+
+### To Do
+
+- Orefinder plugin
+- restart server for no chest timer
+- drop heads plugin
+- classic combat plugin
+- fast leaf decay
+- [iron farm](https://www.youtube.com/watch?v=-oYyJ6jfSPU)
+
+### Favorite Plugins
+
+|   ID   |       Description       |
+| :----: | :---------------------: |
+| 83581  |     fast leaf decay     |
+| 111907 |      ore detector       |
+| 39965  |      smooth timber      |
+| 74429  | fast chunk pregenerator |
+| 60623  |       sleep most        |
+| 101066 |       death chest       |
+
+[Allow bedrock on Java](https://geysermc.org/)
+[Vane plugin](https://oddlama.github.io/vane/)
+
 ## Tmux
 
 ```txt
@@ -52,6 +88,9 @@ CTRL+B > D
 # re-attach
 tmux ls
 tmux attach -t 0
+
+# scroll
+Ctrl + b, then [
 ```
 
 root@minecraft:/opt/minecraft# sudo apt remove openjdk-21-jre-headless:amd64
