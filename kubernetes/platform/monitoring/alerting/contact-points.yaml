@@ -19,4 +19,26 @@ contactPoints:
           # Post as the name/avatar set on the webhook in Discord, not
           # Grafana's default.
           use_discord_username: true
+          title: '{{ .CommonLabels.alertname }}'
+          message: '{{ template "short" . }}'
         disableResolveMessage: false
+  - orgId: 1
+    name: discord-upgrades
+    receivers:
+      - uid: discord-upgrades
+        type: discord
+        settings:
+          url: ${DISCORD_WEBHOOK_URL}
+          use_discord_username: true
+          title: '{{ .CommonLabels.alertname }}'
+          message: '{{ template "short" . }}'
+        disableResolveMessage: true
+templates:
+  - orgId: 1
+    name: short
+    template: |
+      {{ define "short" -}}
+      {{ range .Alerts -}}
+      {{ if eq .Status "resolved" }}✅ Fixed:{{ else if eq .Labels.severity "critical" }}🔴{{ else if eq .Labels.severity "warning" }}🟡{{ else if eq .Labels.severity "info" }}⬆️{{ else }}⚠️{{ end }} {{ if .Labels.rulename }}Alert check failing: {{ .Labels.rulename }}{{ else }}{{ .Annotations.summary }}{{ end }}
+      {{ end -}}
+      {{ end }}
