@@ -73,10 +73,6 @@ spec:
       labels:
         app: grafana
     spec:
-      # fsGroup matches the image's UID (472, grafana) -- see
-      # 01-prometheus.yaml's securityContext for the same real incident and
-      # reasoning (surfaced on DOKS's do-block-storage CSI driver, masked
-      # by local-path's default perms on k3s).
       securityContext:
         fsGroup: 472
       containers:
@@ -85,6 +81,12 @@ spec:
           ports:
             - name: web
               containerPort: 3000
+          env:
+            - name: GF_SERVER_ROOT_URL
+              value: https://homelab-grafana.spicyfajitas.com
+          envFrom:
+            - secretRef:
+                name: grafana-discord
           volumeMounts:
             - name: data
               mountPath: /var/lib/grafana
@@ -94,6 +96,9 @@ spec:
             - name: provisioning
               mountPath: /etc/grafana/provisioning/dashboards/dashboard-provider.yaml
               subPath: dashboard-provider.yaml
+            - name: alerting
+              mountPath: /etc/grafana/provisioning/alerting
+              readOnly: true
             - name: dashboards
               mountPath: /var/lib/grafana/dashboards/edhrec-analyzer.json
               subPath: edhrec-analyzer.json
@@ -132,6 +137,9 @@ spec:
         - name: dashboards
           configMap:
             name: grafana-dashboards
+        - name: alerting
+          configMap:
+            name: grafana-alerting
 ---
 # NodePort, not an Ingress -- this Grafana has only ever been reached via
 # direct LAN IP:port (10.100.10.20:3000 on docker-host), never a hostname,
