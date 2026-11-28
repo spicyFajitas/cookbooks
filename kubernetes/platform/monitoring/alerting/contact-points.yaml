@@ -39,6 +39,6 @@ templates:
     template: |
       {{ define "short" -}}
       {{ range .Alerts -}}
-      {{ if eq .Status "resolved" }}✅ Fixed:{{ else if eq .Labels.severity "critical" }}🔴{{ else if eq .Labels.severity "warning" }}🟡{{ else if eq .Labels.severity "info" }}⬆️{{ else }}⚠️{{ end }} {{ if .Labels.rulename }}Alert check failing: {{ .Labels.rulename }}{{ else if eq .Status "resolved" }}{{ reReplaceAll " [(].*" "" .Annotations.summary }}{{ else }}{{ .Annotations.summary }}{{ end }}
+      {{ if eq .Status "resolved" }}✅ Fixed:{{ else if .Labels.rulename }}⚠️{{ else if eq .Labels.severity "critical" }}🔴{{ else if eq .Labels.severity "warning" }}🟡{{ else if eq .Labels.severity "info" }}⬆️{{ else }}⚠️{{ end }} {{ if .Labels.rulename }}Alert check failing: {{ .Labels.rulename }}{{ else if eq .Status "resolved" }}{{ reReplaceAll " [(].*" "" .Annotations.summary }}{{ else }}{{ .Annotations.summary }}{{ end }}
       {{ end -}}
       {{ end }}
