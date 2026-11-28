@@ -164,7 +164,7 @@ groups:
         labels:
           severity: info
         annotations:
-          summary: '{{ .Labels.namespace }} now on {{ reReplaceAll ".*/" "" (reReplaceAll "@.*" "" .Labels.image_spec) }}'
+          summary: '{{ if .Labels.image_spec }}{{ .Labels.namespace }} now on {{ reReplaceAll ".*/" "" (reReplaceAll "@.*" "" .Labels.image_spec) }}{{ end }}'
         data:
           - refId: A
             relativeTimeRange:
