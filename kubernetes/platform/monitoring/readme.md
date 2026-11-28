@@ -111,7 +111,7 @@ folder `Kubernetes`, and are read-only in the UI -- change them here.
 | App version changed | a namespace runs an image tag not seen there in 30d (excludes k8up job pods) | -- |
 
 Messages are one line per problem, for phone notifications: 🔴 critical,
-🟡 warning, ⬆️ upgrade, ✅ fixed (template in `alerting/contact-points.yaml`).
+🟡 warning, ⬆️ upgrade, ⚠️ broken check, ✅ fixed (template in `alerting/contact-points.yaml`).
 They're grouped per rule + namespace (repeat every 4h while firing). If
 Prometheus itself is unreachable, Grafana sends "Alert check failing".
 
