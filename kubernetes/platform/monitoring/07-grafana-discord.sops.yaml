@@ -1,0 +1,25 @@
+apiVersion: isindir.github.com/v1alpha3
+kind: SopsSecret
+metadata:
+    name: grafana-discord
+    namespace: monitoring
+spec:
+    secretTemplates:
+        - name: grafana-discord
+          stringData:
+            DISCORD_WEBHOOK_URL: ENC[AES256_GCM,data:UZTncYBn7EU1OwW8mfPLEKsuFEp9Fu0W2aoduCdJfU5hjkIyeY+VtLdqS74g/sCNfbpxWTElz+SWGaBAREqCkHR1BjQ/a9x5yihwPlC6iNrKlI/px1Pt1ETzit7NAixq+69FMjeXFlRPLhKOdY2PtKHP4AGRVjTD0A==,iv:r/DELUB+/Ab9FSv1V4aW5XgdhORxiABVdytVyTue/ko=,tag:o8LuRaqNruEKW5DsAG+xjQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA5b1NOTlZoN3pBbW54eFV6
+            QTFvMnRvdmwzT1pRR0RRV1RDTXBNNU5EV2x3CnIzV2hucW1XVTRlZXhpOXV3amlD
+            dlZhOFNTc1VOY0w5RlpMUGZZcFdhcUEKLS0tIFBDTVlMUlVZWFMrU1lJZ2pJZGpP
+            aFRNcHpjcnovWkZiUE5wR0Z5Skc2elUKWDMFz+02ZnH8JBRJ6kJRkkQf7W0WP2ty
+            us2YtqqMjDw4c2uZizVAQsoUt9hWGRWqwyaVb4gm7dwACaDxPWiyDA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1a4v9rkhc0lmv9ju0yzsp5gmas7hu982q23jrq4y44dhuqgcsua4qe3wl9x
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-11-28T18:07:54Z"
+    mac: ENC[AES256_GCM,data:KogOTKCqM3yvhP9hGaEh2OJiY9+X8Wf2JzkDAciUCNsUjPQt/W4AksvDarOmRijG6ah4RqF1Yah6NcrmFcn1v2eSNwgYGLRWnMoQlzyz1QEk7cu2SyXt9GgezD0G1okO7nytFZ2l9Wafg0INmLnsL46urM9cszFpfXkfnxr3ZO8=,iv:DGoDyBC3SOd12aw1jkk8mQPu6qvnSvyj09V9ML3+r70=,tag:uO3kA6Gp0QrqKrDCCiBdcA==,type:str]
+    version: 3.13.3
