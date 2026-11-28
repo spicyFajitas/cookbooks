@@ -108,13 +108,17 @@ folder `Kubernetes`, and are read-only in the UI -- change them here.
 | StatefulSet replicas not ready | `replicas - ready > 0` (idle Minecraft at 0/0 is fine) | 10m |
 | Container restarting repeatedly | > 2 restarts in 15m (CrashLoopBackOff, OOMKilled) | -- |
 | Metrics target down | Prometheus `up == 0` for any job except `pve` | 5m |
+| App version changed | a namespace runs an image tag not seen there in 30d (excludes k8up job pods) | -- |
 
-Every alert carries `namespace` + the workload name, and notifications are
-grouped per rule + namespace (repeat every 4h while firing, plus a
-"resolved" message). If Prometheus itself is unreachable, Grafana raises its
-own `DatasourceError` alert through the same contact point.
+Messages are one line per problem, for phone notifications: 🔴 critical,
+🟡 warning, ⬆️ upgrade, ✅ fixed (template in `alerting/contact-points.yaml`).
+They're grouped per rule + namespace (repeat every 4h while firing). If
+Prometheus itself is unreachable, Grafana sends "Alert check failing".
 
-Only contact point: a Discord channel webhook. Swapping to
+Upgrade notices send no "fixed" message. Re-pushed mutable tags (e.g.
+`postgres:15`) don't trigger them.
+
+Only contact points: a Discord channel webhook. Swapping to
 email/ntfy/Slack is just a different `type:` + settings in
 `alerting/contact-points.yaml`.
 

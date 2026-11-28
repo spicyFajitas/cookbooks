@@ -1,5 +1,6 @@
 # Replaces the whole notification policy tree -- fine, nothing else
-# manages it. One route: everything goes to Discord. Grouped per alert rule
+# manages it. Everything goes to Discord;
+# upgrades use a receiver without "resolved" messages. Grouped per alert rule
 # + namespace so one broken app is one message, not one per pod.
 apiVersion: 1
 policies:
@@ -9,3 +10,7 @@ policies:
     group_wait: 30s
     group_interval: 5m
     repeat_interval: 4h
+    routes:
+      - receiver: discord-upgrades
+        object_matchers:
+          - ["severity", "=", "info"]
