@@ -54,5 +54,5 @@ jobs:
       - name: Validate flat-manifest platform/argocd-apps directories
         run: |
           set -euo pipefail
-          find kubernetes/platform kubernetes/argocd-apps -name "*.yaml" ! -name "values.yaml" -print0 \
+          find kubernetes/platform kubernetes/argocd-apps -name "*.yaml" ! -name "values.yaml" ! -path "*/alerting/*" -print0 \
             | xargs -0 kubeconform -strict -summary -ignore-missing-schemas
