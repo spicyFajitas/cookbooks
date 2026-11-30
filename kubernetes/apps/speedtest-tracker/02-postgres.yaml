@@ -1,10 +1,3 @@
-# Stays on postgres 15 -- same major as the docker-host instance the data
-# was dumped from. A major bump (Renovate will propose one) is NOT a plain
-# image change: postgres won't start on a data dir from an older major.
-# Needs a pg_dump/restore, same procedure as readme.md's migration section.
-#
-# Default port 5432 here, not the docker setup's `-p 5433` (that only
-# existed to avoid clashing with something else on docker-host's network).
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -35,7 +28,7 @@ spec:
         runAsGroup: 999
       containers:
         - name: postgres
-          image: postgres:15
+          image: postgres:18
           # The node's default containerd AppArmor profile blocks signals
           # between processes inside the container, so crash recovery dies
           # with "could not signal for checkpoint: Permission denied" and
@@ -56,13 +49,9 @@ spec:
                 secretKeyRef:
                   name: speedtest-tracker
                   key: DB_PASSWORD
-            # Subdirectory, not the mount root -- some volume types put a
-            # lost+found there, which initdb refuses to run on top of.
-            - name: PGDATA
-              value: /var/lib/postgresql/data/pgdata
           volumeMounts:
             - name: data
-              mountPath: /var/lib/postgresql/data
+              mountPath: /var/lib/postgresql
           resources:
             requests:
               cpu: 50m
