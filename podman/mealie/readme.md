@@ -9,7 +9,7 @@
 | Mealie + cloudflared pod | `podman/mealie/*.pod`, `*.container` (rootless Quadlet, user `apps`) |
 | Deploys | `.github/workflows/mealie-deploy.yml` runs `deploy.sh` over SSH on every push to `main` touching `podman/mealie/` |
 | Image updates | Renovate bumps `Image=` tags (custom regex manager); minor/patch auto-merge, then deploy |
-| OS updates | Zincati: reboots into new CoreOS releases on Sundays 10:00–11:00 UTC |
+| OS updates | Zincati: reboots into new CoreOS releases daily 01:00–06:00 Pacific. Renovate bumps `fcos_version` in `main.tf`, which only affects new droplets |
 
 Traffic: Cloudflare → `mealie` tunnel (`e0638d00-…`, dedicated to Mealie, not the homelab
 tunnel) → cloudflared sidecar → `http://localhost:9000` inside the pod. No inbound ports.
