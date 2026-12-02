@@ -41,7 +41,7 @@ minutes for its healthcheck (`Notify=healthy`). A deploy that changes nothing ex
    ```
 
 4. **Host key and address for Actions** (compare the fingerprint with
-   `ssh core@$NEW ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` before trusting it):
+   `ssh -i ~/.ssh/mealie-deploy core@$NEW ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` before trusting it):
 
    ```bash
    ssh-keyscan -t ed25519 $NEW | gh secret set MEALIE_KNOWN_HOSTS
@@ -94,7 +94,7 @@ Old Mealie is down from step 1 until step 4 (a few minutes).
 ssh -i ~/.ssh/mealie-deploy apps@$NEW systemctl --user status mealie cloudflared
 ssh -i ~/.ssh/mealie-deploy apps@$NEW journalctl --user -u mealie -n 50
 ssh -i ~/.ssh/mealie-deploy apps@$NEW podman stats --no-stream
-ssh core@$NEW rpm-ostree status          # OS version / pending update
+ssh -i ~/.ssh/mealie-deploy core@$NEW rpm-ostree status          # OS version / pending update
 ssh -i ~/.ssh/mealie-deploy apps@$NEW ls -lh backups/
 ```
 
