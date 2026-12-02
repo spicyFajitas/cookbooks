@@ -13,6 +13,10 @@ Environment=PGID=1000
 Environment=ALLOW_SIGNUP=false
 Environment=UVICORN_WORKERS=1
 PodmanArgs=--memory=768m
+HealthCmd=curl -fsS -o /dev/null http://localhost:9000/api/app/about
+HealthInterval=30s
+HealthStartPeriod=5m
+HealthRetries=3
 Notify=healthy
 
 [Service]
