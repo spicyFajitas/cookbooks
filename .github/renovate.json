@@ -50,8 +50,30 @@
         "Image=(?<depName>[^:\\s]+):(?<currentValue>[^\\s@]+)"
       ],
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Fedora CoreOS image for the mealie droplet",
+      "managerFilePatterns": [
+        "/^terraform/digital_ocean/main\\.tf$/"
+      ],
+      "matchStrings": [
+        "fcos_version\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "fedora-coreos",
+      "packageNameTemplate": "stable",
+      "datasourceTemplate": "custom.fedora-coreos",
+      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d{8})\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
     }
   ],
+  "customDatasources": {
+    "fedora-coreos": {
+      "defaultRegistryUrlTemplate": "https://builds.coreos.fedoraproject.org/streams/{{packageName}}.json",
+      "transformTemplates": [
+        "{\"releases\": [{\"version\": architectures.x86_64.artifacts.digitalocean.release}]}"
+      ]
+    }
+  },
   "packageRules": [
     {
       "matchUpdateTypes": [
