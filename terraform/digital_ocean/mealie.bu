@@ -1,0 +1,37 @@
+variant: fcos
+version: 1.5.0
+passwd:
+  users:
+    - name: apps
+      ssh_authorized_keys:
+        - ${deploy_ssh_public_key}
+storage:
+  directories:
+    - path: /home/apps/.config
+      user: { name: apps }
+      group: { name: apps }
+    - path: /home/apps/.config/containers
+      user: { name: apps }
+      group: { name: apps }
+    - path: /home/apps/.config/containers/systemd
+      user: { name: apps }
+      group: { name: apps }
+  files:
+    - path: /var/lib/systemd/linger/apps
+      mode: 0644
+    - path: /etc/zincati/config.d/55-updates-strategy.toml
+      mode: 0644
+      contents:
+        inline: |
+          [updates]
+          strategy = "periodic"
+          [[updates.periodic.window]]
+          days = [ "Sun" ]
+          start_time = "10:00"
+          length_minutes = 60
+    - path: /etc/systemd/zram-generator.conf
+      mode: 0644
+      contents:
+        inline: |
+          [zram0]
+          zram-size = ram

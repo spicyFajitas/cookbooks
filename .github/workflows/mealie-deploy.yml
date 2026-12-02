@@ -1,0 +1,40 @@
+name: mealie-deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "podman/mealie/**"
+      - ".github/workflows/mealie-deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: mealie-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.MEALIE_DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.MEALIE_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Deploy
+        env:
+          HOST: ${{ vars.MEALIE_HOST }}
+        run: |
+          ssh "apps@$HOST" 'mkdir -p ~/deploy/mealie'
+          scp podman/mealie/*.pod podman/mealie/*.container "apps@$HOST:deploy/mealie/"
+          ssh "apps@$HOST" 'bash -s' < podman/mealie/deploy.sh
