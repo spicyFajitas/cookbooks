@@ -2,16 +2,20 @@
 ## Author:  spicyFajitas
 ## Date:    3/17/2023
 ## File:    .github/workflows/main.yml
-## Descr:   Runs the GitHub Actions CI for building new mkdocs page
+## Descr:   Runs the GitHub Actions for building new mkdocs page
 ###############################################################################
 
-name: ci
+name: docs
 
 on:
   push:
     branches:
       - main
       - master
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - ".github/workflows/docs.yml"
   workflow_dispatch:
   
 permissions:
@@ -20,7 +24,6 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: "contains(github.event.head_commit.message, '[CI]')"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

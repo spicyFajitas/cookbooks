@@ -21,7 +21,7 @@ Instructions for AI coding agents (Claude Code, Codex, Copilot, etc.) working in
 | `terraform/` | `digital_ocean/`, `proxmox/` |
 | `podman/` | Podman/quadlet services (e.g. `mealie/`) |
 | `packer/` | VM image templates for Proxmox |
-| `docs/`, `mkdocs.yml` | MkDocs site (deployed by `ci.yml` on commits containing `[CI]`) |
+| `docs/`, `mkdocs.yml` | MkDocs site (deployed by `ci.yml` on pushes to main that touch `docs/` or `mkdocs.yml`) |
 | `userscripts/` | Personal bash scripts |
 | `.github/` | Workflows and Renovate config |
 

@@ -18,13 +18,16 @@ Markdown documentation files are stored in the `./docs/` folder. Run the `./bin/
 
 ### CI
 
-In order to run CI and update your website, you need to include `[CI]` in your commit message - see `.github/workflows/main.yml`:
+CI rebuilds and publishes the site only when a push to `main` changes the docs - see `.github/workflows/ci.yml`:
 
 ```yml
-    if: "contains(github.event.head_commit.message, '[CI]')"
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - ".github/workflows/ci.yml"
 ```
 
-This ensures that GitHub actions runs for the shortest amount of time possible as it skips all jobs. This is not necessary, and you can remove this line in order to run CI every time. I like having it as it saves my GitHub actions CI runtime minutes.
+Pushes that don't touch these paths don't start a workflow run at all, so there are no skipped runs. To rebuild by hand, run the workflow from the Actions tab (`workflow_dispatch`).
 
 ## Links
 
