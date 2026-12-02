@@ -1,0 +1,17 @@
+[Unit]
+Description=Cloudflare Tunnel connector for Mealie
+After=mealie.service
+
+[Container]
+Image=docker.io/cloudflare/cloudflared:2026.11.2
+ContainerName=cloudflared
+Pod=mealie.pod
+Exec=tunnel --no-autoupdate run
+Secret=cloudflared-token,type=env,target=TUNNEL_TOKEN
+PodmanArgs=--memory=128m
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
