@@ -5,7 +5,7 @@
 | Piece | Where |
 | --- | --- |
 | Droplet, CoreOS image, firewall (SSH only) | `terraform/digital_ocean/main.tf` |
-| OS config: `apps` user, Zincati window, zram | `terraform/digital_ocean/mealie.bu` (Butane, rendered by the `ct` provider) |
+| OS config: `apps` user, Zincati window, zram, `do-agent` metrics container (podman auto-update) | `terraform/digital_ocean/mealie.bu` (Butane, rendered by the `ct` provider) |
 | Mealie + cloudflared pod | `podman/mealie/*.pod`, `*.container` (rootless Quadlet, user `apps`) |
 | Deploys | `.github/workflows/mealie-deploy.yml` runs `deploy.sh` over SSH on every push to `main` touching `podman/mealie/` |
 | Image updates | Renovate bumps `Image=` tags (custom regex manager); minor/patch auto-merge, then deploy |
