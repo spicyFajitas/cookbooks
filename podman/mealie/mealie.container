@@ -2,7 +2,7 @@
 Description=Mealie
 
 [Container]
-Image=ghcr.io/mealie-recipes/mealie:v3.30.0
+Image=ghcr.io/mealie-recipes/mealie:v3.31.0
 ContainerName=mealie
 Pod=mealie.pod
 Volume=mealie-data:/app/data
