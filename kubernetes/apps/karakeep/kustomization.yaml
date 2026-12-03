@@ -8,4 +8,4 @@ resources:
   - 03-chrome.yaml
   - 04-deployment.yaml
   - 05-ingress.yaml
-  - secrets/karakeep.sops.yaml
+  - 06-karakeep.sops.yaml
