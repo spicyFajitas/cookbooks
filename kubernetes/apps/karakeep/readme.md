@@ -21,12 +21,8 @@ instead of a LoadBalancer.
 
 ## First deploy
 
-The SopsSecret isn't in `kustomization.yaml`; apply it by hand once (Argo
-CD creates the namespace, or create it first):
-
-```bash
-kubectl apply -f kubernetes/apps/karakeep/secrets/karakeep.sops.yaml
-```
+Argo CD syncs the SopsSecret along with everything else; the
+sops-secrets-operator decrypts it into the `karakeep` Secret.
 
 Then sign up at <https://karakeep.spicyfajitas.com> -- **the first account
 becomes admin**. After that, set `DISABLE_SIGNUPS` to `"true"` in
