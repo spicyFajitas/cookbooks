@@ -20,6 +20,7 @@
   when: ansible_facts['pkg_mgr'] == "apt" and not apt_upgrade_override | default(false)
   ansible.builtin.apt:
     upgrade: dist
+  register: apt_upgrade
 
 # RHEL/Alma/CentOS upgrade
 - name: Run yum/dnf upgrade
@@ -30,8 +31,5 @@
 
 # Example: restart services if "needrestart" exists (Debian-like only)
 - name: Restart services if needed
-  when: ansible_facts['pkg_mgr'] == "apt"
+  when: ansible_facts['pkg_mgr'] == "apt" and apt_upgrade is changed
   shell: needrestart -r a
-
-# - name: Restart services if needed
-#   shell: needrestart -r a

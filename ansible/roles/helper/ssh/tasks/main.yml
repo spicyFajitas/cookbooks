@@ -7,6 +7,42 @@
 #   loop: "{{ ssh_keys }}"
 #   diff: True
 
+- name: Ensure adam user exists
+  ansible.builtin.user:
+    name: adam
+    state: present
+    home: /home/adam
+
+- name: Ensure adam group exists
+  ansible.builtin.group:
+    name: adam
+    state: present
+
+- name: Ensure home directory exists for adam
+  ansible.builtin.file:
+    path: /home/adam
+    state: directory
+    owner: adam
+    group: adam
+    mode: "0700"
+
+- name: Ensure .ssh directory exists for adam
+  ansible.builtin.file:
+    path: /home/adam/.ssh
+    state: directory
+    owner: adam
+    group: adam
+    mode: "0700"
+
+- name: Template ~/.ssh/authorized_keys file to adam homedir
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/home/adam/.ssh/authorized_keys"
+    mode: "0600"
+  loop:
+    - authorized_keys
+  diff: True
+
 - name: Template ~/.ssh/authorized_keys file
   ansible.builtin.template:
     src: "{{ item }}.j2"

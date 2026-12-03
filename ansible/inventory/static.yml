@@ -12,6 +12,9 @@
 all:
   children:
     common:
+      children:
+        k3s_server:
+        proxmox:
     proxmox:
       # the Proxmox hypervisor itself -- physical hardware, not a VM, so it
       # will never appear via the community.general.proxmox dynamic plugin
