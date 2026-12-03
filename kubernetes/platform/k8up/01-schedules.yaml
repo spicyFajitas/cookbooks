@@ -12,6 +12,36 @@ apiVersion: k8up.io/v1
 kind: Schedule
 metadata:
   name: backup
+  namespace: karakeep
+spec:
+  # Root, so restic can read files apps keep at mode 600 (e.g.
+  # speedtest-tracker's keys/cert.key, Minecraft plugin data).
+  podSecurityContext:
+    runAsUser: 0
+  backend:
+    s3:
+      bucket: k8up-karakeep
+  backup:
+    schedule: "30 1 * * *"
+    failedJobsHistoryLimit: 2
+    successfulJobsHistoryLimit: 1
+  check:
+    schedule: "0 5 * * 0"
+    failedJobsHistoryLimit: 2
+    successfulJobsHistoryLimit: 1
+  prune:
+    schedule: "0 4 * * 0"
+    failedJobsHistoryLimit: 2
+    successfulJobsHistoryLimit: 1
+    retention:
+      keepDaily: 7
+      keepWeekly: 4
+      keepMonthly: 3
+---
+apiVersion: k8up.io/v1
+kind: Schedule
+metadata:
+  name: backup
   namespace: magic
 spec:
   # Root, so restic can read files apps keep at mode 600 (e.g.

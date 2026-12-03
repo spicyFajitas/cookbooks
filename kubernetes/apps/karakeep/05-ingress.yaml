@@ -1,0 +1,32 @@
+# DNS comes from the *.spicyfajitas.com tunnel wildcard -- no external-dns
+# annotations, same as speedtest-tracker/05-ingress.yaml.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: karakeep
+  namespace: karakeep
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-dns
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Karakeep
+    gethomepage.dev/description: Bookmarks and read-later
+    gethomepage.dev/group: Services
+    gethomepage.dev/pod-selector: app=karakeep
+    gethomepage.dev/icon: karakeep.png
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - karakeep.spicyfajitas.com
+      secretName: karakeep-tls
+  rules:
+    - host: karakeep.spicyfajitas.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: karakeep
+                port:
+                  name: web

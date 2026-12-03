@@ -10,7 +10,7 @@ PVC in a backup Job and pushes it with restic.
   Each namespace has its own bucket and restic repository, `k8up-<namespace>`.
 - **Postgres** (speedtest-tracker) is backed up with `pg_dump` through the
   pod annotation `k8up.io/backupcommand`, not as raw files.
-- **Not backed up:** `monitoring` (rebuildable) and the `magic` cache.
+- **Not backed up:** `monitoring` (rebuildable), the `magic` cache, and the karakeep search index.
 - **Manifests and secrets** don't need backing up here. They're in git and
   Argo restores them. Whole-VM backups to the NAS still run nightly in
   Proxmox at 03:00, as the fallback.
@@ -53,7 +53,7 @@ YAML
 ```
 
 ```sh
-for ns in magic minecraft minecraft-grass-gang minecraft-masonadam speedtest-tracker; do printf 'apiVersion: k8up.io/v1\nkind: Backup\nmetadata:\n  generateName: manual-\nspec:\n  podSecurityContext:\n    runAsUser: 0\n  backend:\n    s3:\n      bucket: k8up-%s\n' "$ns" | kubectl -n "$ns" create -f -; done
+for ns in karakeep magic minecraft minecraft-grass-gang minecraft-masonadam speedtest-tracker; do printf 'apiVersion: k8up.io/v1\nkind: Backup\nmetadata:\n  generateName: manual-\nspec:\n  podSecurityContext:\n    runAsUser: 0\n  backend:\n    s3:\n      bucket: k8up-%s\n' "$ns" | kubectl -n "$ns" create -f -; done
 ```
 
 ## Restoring
