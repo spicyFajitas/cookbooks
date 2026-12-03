@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: karakeep-chrome
+  namespace: karakeep
+  labels:
+    app: karakeep-chrome
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: karakeep-chrome
+  template:
+    metadata:
+      labels:
+        app: karakeep-chrome
+    spec:
+      # Stand-in for compose's `init: true`: the pause container becomes
+      # PID 1 and reaps Chrome's zombie child processes.
+      shareProcessNamespace: true
+      containers:
+        - name: chrome
+          image: ghcr.io/karakeep-app/karakeep-chrome:158.0.8127.88-r2
+          args:
+            - --disable-gpu
+            - --disable-dev-shm-usage
+            - --hide-scrollbars
+            - --disable-blink-features=AutomationControlled
+            - --window-size=1440,900
+          ports:
+            - name: cdp
+              containerPort: 9222
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 2Gi
+          livenessProbe:
+            tcpSocket:
+              port: cdp
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          readinessProbe:
+            tcpSocket:
+              port: cdp
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: karakeep-chrome
+  namespace: karakeep
+  labels:
+    app: karakeep-chrome
+spec:
+  type: ClusterIP
+  selector:
+    app: karakeep-chrome
+  ports:
+    - name: cdp
+      port: 9222
+      targetPort: cdp
