@@ -33,7 +33,7 @@ spec:
             - name: BROWSER_WEB_URL
               value: http://karakeep-chrome:9222
             - name: DISABLE_SIGNUPS
-              value: "false"
+              value: "true"
             - name: TZ
               value: America/Los_Angeles
           envFrom:
