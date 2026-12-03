@@ -1,0 +1,26 @@
+apiVersion: isindir.github.com/v1alpha3
+kind: SopsSecret
+metadata:
+    name: karakeep
+    namespace: karakeep
+spec:
+    secretTemplates:
+        - name: karakeep
+          stringData:
+            NEXTAUTH_SECRET: ENC[AES256_GCM,data:VucY45ffdNONheQXE7+gF7sDU8aUkq2KiUBC+8tdu7faBe3FieBOKxXIVS+N1Wkh,iv:49MwbKeR6Ea26NTU+fMdZJgzuBo0hDq0uvuzOuEeOR8=,tag:bQlkMmD20UWkK27kYd6khw==,type:str] #ENC[AES256_GCM,data:EddGFbH7293kfr+DCLyI6TyvZRCzPZqw,iv:JuqqwsysMv09zgSZrFH0V0soz5Il83OQmbQPadHTwk0=,tag:4vhBtLlMap/nItOTusD6vQ==,type:comment]
+            MEILI_MASTER_KEY: ENC[AES256_GCM,data:h+KZ2wY+dyP7PT5KZ+nQtD2x6E/KAyD8eHLVMbYIF+0QV9Xy59iE7tuHNPd6jfVg7kzmlIHX6c4i8IDjgoz+TA==,iv:GzjR8ZdBUWhOGUOPCqjWfTQ+HD8L7bCM7xct2U9F6uQ=,tag:AV+FKQ4CzYlvMt6FyO9LEA==,type:str] #ENC[AES256_GCM,data:cXEaNt4xYORH1xie+Q5G31tgVMrP,iv:NlPlfc0eZOvDvvGNQVLLm/LW0BflPVv2n/Tj0/uOXKY=,tag:san+0F9m/vAuNmqVbzdx6w==,type:comment]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBSNndHSjVJeUxmTFEya2dO
+            UFhZdGI2Qm83MmVWTlVuZ3ZUdGc1angxMms4CjZMSmowMVF0eUFxLzllT25DcG9t
+            VTJJMERoT25WZzYya1VSRmFxMGFiTk0KLS0tIExuMjY5NGNNZkpWNURYYjk0MG5S
+            KzlHeGl2TzIvRTd4c2JRbGRtR3liYXcKc4BjYW62/b5BPRhOCTQHHKATsemMWFiU
+            KtVwTCWvvBuA0mLHX8rj6O9696oxbUdPD1/n32qNsNpZBMIi/bfFdg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1a4v9rkhc0lmv9ju0yzsp5gmas7hu982q23jrq4y44dhuqgcsua4qe3wl9x
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-03T12:17:25Z"
+    mac: ENC[AES256_GCM,data:GUAk4YBr8JtIqsHwvP8Cn5WPD6d9Of83IiSgK1+QDcomy3kJ4eUO5TC37AAtVWOuecp+p7LmzGpd2wcvrfn5RLn2hH9OSRP72mNp0PSeOmjAUmUFMncL+LI6rwvKmVF4MrzgFKRjnTBu6WyfDMUrChWkAKa4CyydU3WZ7/vR+kQ=,iv:Q9yjc99KZAJ4PAmj4uneN9w0rrms2oMs7lZeJ2WzfPA=,tag:hg6AB1OTBblpePTT7vqy1w==,type:str]
+    version: 3.13.3
