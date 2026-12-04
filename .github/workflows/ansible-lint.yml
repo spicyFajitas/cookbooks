@@ -36,7 +36,9 @@ jobs:
         run: ansible-galaxy collection install -r collections/requirements.yml
 
       - name: Write vault password
-        run: echo "${{ secrets.ANSIBLE_VAULT_PASSWORD }}" > vault-pass.txt
+        env:
+          VAULT_PASS: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
+        run: printf '%s' "$VAULT_PASS" > vault-pass.txt
 
       - name: Run ansible-lint
         env:
