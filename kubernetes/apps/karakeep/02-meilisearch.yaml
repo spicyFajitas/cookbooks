@@ -28,6 +28,8 @@ spec:
               value: "true"
             - name: MEILI_ENV
               value: production
+            - name: MEILI_UPGRADE_DB
+              value: "true"
             - name: MEILI_MASTER_KEY
               valueFrom:
                 secretKeyRef:
