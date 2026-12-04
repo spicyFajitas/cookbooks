@@ -6,12 +6,9 @@
 # hostname.
 #
 # external-dns-managed: "true" -- opted in individually rather than relying
-# on the *.spicyfajitas.com wildcard (kubernetes/platform/cloudflared/02-wildcard-dns.yaml).
-# Found 2026-07 migrating this: the wildcard record exists correctly in
-# Cloudflare (confirmed via API, certs Managed, byte-identical structure to
-# magic's working record) but doesn't actually resolve -- a Cloudflare-side
-# quirk with wildcard records on this zone, not a config error here, and a
-# proxy toggle didn't fix it either.
+# on the *.spicyfajitas.com wildcard (kubernetes/platform/cloudflared/02-wildcard-dns.yaml),
+# which didn't resolve when this was migrated (2026-07). The wildcard does
+# resolve as of 2026-12 (karakeep, speedtest-tracker rely on it).
 #
 # target + cloudflare-proxied are both REQUIRED, not optional here --
 # external-dns's actual default (confirmed via its own startup config log,

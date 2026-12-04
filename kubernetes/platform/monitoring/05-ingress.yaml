@@ -10,8 +10,7 @@
 # Same external-dns pattern as kubernetes/apps/homepage/04-ingress.yaml --
 # explicit target + cloudflare-proxied, not the *.spicyfajitas.com
 # wildcard (kubernetes/platform/cloudflared/02-wildcard-dns.yaml), which
-# turned out unreliable on this zone. See that file's own comment for the
-# full story.
+# didn't resolve at the time (2026-07) but does as of 2026-12.
 #
 # No auth in front of this beyond Grafana's own login -- fine for now,
 # revisit with Cloudflare Access if that's ever not enough.
