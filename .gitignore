@@ -12,6 +12,8 @@ vault*.txt
 .dstore
 .DS_Store
 
+ansible/.ansible
+
 # mkdocs local preview
 .venv/
 docs/env/
