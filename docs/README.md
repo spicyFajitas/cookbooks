@@ -1,4 +1,4 @@
-# spicyDocs
+# fajitaDocs
 
 ## Overview
 
