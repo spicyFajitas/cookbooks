@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: claude
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {}
+  template:
+    spec:
+      hostname: homelab-claude
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: claude
+          image: ghcr.io/spicyfajitas/claude:1.0.1
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/bash", "/etc/claude/config/entrypoint.sh"]
+          stdin: true
+          tty: true
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+          volumeMounts:
+            - name: home
+              mountPath: /home/dev
+            - name: config
+              mountPath: /etc/claude/config
+              readOnly: true
+            - name: ssh
+              mountPath: /etc/claude/ssh
+              readOnly: true
+      volumes:
+        - name: home
+          persistentVolumeClaim:
+            claimName: claude-home
+        - name: config
+          configMap:
+            name: claude-config
+        - name: ssh
+          secret:
+            secretName: claude-ssh
+            defaultMode: 0440
