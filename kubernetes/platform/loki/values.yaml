@@ -52,10 +52,10 @@ singleBinary:
   resources:
     requests:
       cpu: 100m
-      memory: 256Mi
+      memory: 1Gi
     limits:
       cpu: "1"
-      memory: 1Gi
+      memory: 1536Mi
 
 # chunksCache's default allocatedMemory (8192, i.e. 8192MB) produces a
 # memcached resources.request of 9830Mi on its own -- more than an entire
@@ -66,6 +66,9 @@ singleBinary:
 # dataset's actual size.
 chunksCache:
   allocatedMemory: 256
+
+resultsCache:
+  allocatedMemory: 64
 
 # Left at the chart's own default (enabled) -- tried disabling it, but the
 # chart's own template validation hard-fails ("Helm test requires the Loki

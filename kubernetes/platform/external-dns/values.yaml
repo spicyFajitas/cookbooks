@@ -44,3 +44,9 @@ annotationFilter: "external-dns-managed=true"
 policy: upsert-only
 
 txtOwnerId: k3s-homelab
+
+resources:
+  requests:
+    memory: 96Mi
+  limits:
+    memory: 256Mi

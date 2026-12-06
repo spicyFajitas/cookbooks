@@ -50,3 +50,8 @@ spec:
         # job), same style as every other scrape job there.
         service:
           enabled: true
+    resources:
+      requests:
+        memory: 96Mi
+      limits:
+        memory: 256Mi
