@@ -1,0 +1,14 @@
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_personal
+  IdentitiesOnly yes
+
+Host github-afultoncg
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_work
+  IdentitiesOnly yes
+
+Host *
+  StrictHostKeyChecking yes

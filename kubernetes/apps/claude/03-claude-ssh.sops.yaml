@@ -1,0 +1,26 @@
+apiVersion: isindir.github.com/v1alpha3
+kind: SopsSecret
+metadata:
+    name: claude-ssh
+    namespace: claude
+spec:
+    secretTemplates:
+        - name: claude-ssh
+          stringData:
+            id_personal: ENC[AES256_GCM,data:Q9+SDW58TPjlfV7r9A1kaR+0/VxwIG10BeJXaEIzgevW+XKCaOEcUW/iCJsp3eggwg6Y/wnlhFmQ74s4+Auj4eSLHL57VvbFGLlJMzYwg1FdV9L75CWXL72J9hKxKea5Y4Vy1UC55Jvr1qzhBBYLz8/H4Lk9A8AbqVIRy5E2AUznl2kgNUL/hrY1wCoJUVG1supMzXm3QGUH+DrqH4B3NgDL0/E4qV+88PUTh3IEYCJrHPnsJJoUi1ovaOYZPvqV978S2ghXD3Y1hoqcREwtzrJcNJiiDEegcw/+lcMfu6CWm2N+j4Atwt2JIKS41HJLd1Pu/IZ5UYeHuegzRvUOH/VCWbPiLukhFba7/Dgx+e1Gelw3KzwhtzwPjFA33pArlKdSyxsfEFsl5VXCzlpOWsfUwF9hUSrGOlnekbXtxNeJxMOL+S3XXNaPGD0m+MhYopvdwlLIvKK8L2me7yuaESKyd+SeEzYAURFzEUuIPs4j1twQcvdzymOEG+EyZw1GDLMisvi7mxxNnOOhdIKvj8du/Yf5hY0cyv4dEYaXLepCbgM=,iv:MOT1enXO113hN5B1KsXH02QnifImdMMa96jMvLqjJCc=,tag:cJIVIm7QfpfjgwKoGtFasA==,type:str]
+            id_work: ENC[AES256_GCM,data:j/TF8JtqHBOh51ctUIH3j9DFuaTZZ96n9DIcYtoH34n/j2BT2owzjq1YUnxvREhaQjs7ha1XNooDztMuK5Ld75bs4/hHBJgADopY1CsLGKcrO45iY3VjMGGYRzgEMLXZrRAYEuqdM9cnzxEb3sEH3eu8CdIGMFkKtmGaigxZFaDW9ocyGxKSuJuKOxjNWS0gwOeB+8aNh4YYxWKTVh/ad6aCqN4M764SuzaceBtUQI1fXPU7DZ0gJuthAVLofEP/xGuqTQD1QajfOzq0z2OJg1AlFPeixZUHT3wLMIK4Z29gaIHZU2ldOGwFUrw9ONTACw6t5uYRyTsl2i8bmqveiJFNYcUovMGlFOxOyK+ozc4gGYRu7qFE7AGtrhrg6+s7f7z5qoCEEWj10LA9bzyWwjhRZ8VWLXj+gPrJmbiWnuFr0IjLvn1O14PbzF9iw9qpdegz2BCkN0lZB3BgglyMruTSoYITVdzBFpXHc2QRXpZmjTcsqAv1rB27x0mxgUVSqVpHzwea+DwS89k01KmlVHtnMMIRcmn2vgDyELLvcNR2ANY=,iv:TbY0yPuUOZOsQJweb2hcyYUN4tkm0SgjXsuwnTRHgrc=,tag:GysbSA4eiF3NMdxzvXNn/g==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBqbUJvYXpLNHd3eHpsdko1
+            Y3c0WXl1cE5tcWh2Sk91REFlTjdpdWVqY3c0Cno2dG5lRVdOSDhJRlZTWHJ5L3A5
+            YnR0Nkt1OWdaVDE1T1BFV2xHWnVnSmsKLS0tIEdPckVwZ2p4Wm15S1plYkNvOE9B
+            b0ZwZ1hDaVNMeXBHeDdoRENxQWZ3cUkKoDv+KebuzuQKzQAURQYlxTiVozXzZTpV
+            4nmrkh6y8AkMPrG/RaukzxVmFrt1NgsAvZzPJU4QLzSR05KKbQ4UdQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1a4v9rkhc0lmv9ju0yzsp5gmas7hu982q23jrq4y44dhuqgcsua4qe3wl9x
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-06T17:17:21Z"
+    mac: ENC[AES256_GCM,data:ep9SfZI17U90UOW2tGeeyxB1oh/wzHeycAXRlqox5C7Gmbvyr+nJwApxX28p0D+1N5IfV2lZHJhnl3SPuWEMaIEPE6PximJ0uFYNGwmxQm9mY3VFytPjlbTYWwXm9PqRd65g2kd/gv9ZQEuV6uw4/blI5d21SmQK/Fw7yi/EMkA=,iv:MSgX532NFkwlvheRgCHGiEpajfQKaV1I0aY0VRjYdCs=,tag:HDz1SsKmG0a2C2dEJjW3Aw==,type:str]
+    version: 3.13.3

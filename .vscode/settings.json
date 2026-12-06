@@ -21,5 +21,6 @@
         "Thinpool",
         "TLDR",
         "Ultimaker"
-    ]
+    ],
+    "python.terminal.activateEnvironment": false,
 }

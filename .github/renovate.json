@@ -64,6 +64,16 @@
       "packageNameTemplate": "stable",
       "datasourceTemplate": "custom.fedora-coreos",
       "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d{8})\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Tool versions in the claude devbox image",
+      "managerFilePatterns": [
+        "/^kubernetes/apps/claude/image/Dockerfile$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+ARG \\w+=(?<currentValue>\\S+)"
+      ]
     }
   ],
   "customDatasources": {

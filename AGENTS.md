@@ -7,7 +7,7 @@ Instructions for AI coding agents (Claude Code, Codex, Copilot, etc.) working in
 - **Never `git commit` or `git push`.** The maintainer commits and pushes everything themselves. Leave changes uncommitted in the working tree. This includes `git commit --amend`, `git push --force`, tagging, and opening PRs (`gh pr create`). Don't run `/ship`-style workflows. Staging (`git add`) is fine only if asked.
 - **Never apply changes to live infrastructure.** Write the code/manifests only. No `kubectl apply`/`delete`/`edit`, `terraform apply`/`destroy`, `ansible-playbook` against real hosts, or changes made directly on source hosts. Kubernetes changes deploy via Argo CD after merge.
 - **Never scale or resize infrastructure** (replicas, node counts, droplet sizes, PVCs) without explicit go-ahead, even mid-incident.
-- **Never commit or print secrets.** Don't read, cat, or echo `ansible/vault-pass.txt`, `certs/*.key`, `.env` files, or decrypted SOPS output. Kubernetes secrets go in `kubernetes/**/secrets/*.sops.yaml` and must be SOPS-encrypted (see `.sops.yaml`).
+- **Never commit or print secrets.** Don't read, cat, or echo `ansible/vault-pass.txt`, `certs/*.key`, `.env` files, or decrypted SOPS output. Kubernetes secrets are `*.sops.yaml` files under `kubernetes/` and must be SOPS-encrypted (see `.sops.yaml`).
 
 ## Repo layout
 
@@ -50,6 +50,8 @@ Instructions for AI coding agents (Claude Code, Codex, Copilot, etc.) working in
 3. Picked up automatically by `argocd-apps/apps-appset.yaml`? -->
 
 ## Secrets workflow
+
+- Kubernetes app secrets (`SopsSecret`) live at the top level of the app's folder, e.g. `kubernetes/apps/<app>/03-<name>.sops.yaml`, not in a `secrets/` subfolder, and must be listed in the app's `kustomization.yaml` `resources:` so Argo CD applies them.
 
 <!-- TODO: how to create/edit a SOPS secret, where the age key lives (see kubernetes/platform/sops-secrets-operator/readme.md), Ansible vault usage -->
 

@@ -1,5 +1,20 @@
 # sops-secrets-operator
 
+## Quick reference
+
+Edit a secret (opens decrypted in `$EDITOR`, re-encrypts on save):
+
+```bash
+sops kubernetes/apps/<app>/<NN>-<name>.sops.yaml
+```
+
+Or decrypt in place, edit, then re-encrypt (don't commit while decrypted):
+
+```bash
+sops --decrypt --in-place kubernetes/apps/<app>/<NN>-<name>.sops.yaml
+sops --encrypt --in-place kubernetes/apps/<app>/<NN>-<name>.sops.yaml
+```
+
 Watches `SopsSecret` custom resources and decrypts them into real
 `Secret`s in-cluster. This is what makes secrets safe to commit: the
 `SopsSecret` YAML in git is SOPS-encrypted (`age`), and only this
@@ -58,7 +73,7 @@ that key, comes back from git as-is.
 ## Adding a new secret
 
 1. Write a plaintext `SopsSecret` manifest under
-   `kubernetes/<platform-or-apps>/<component>/secrets/<name>.sops.yaml`:
+   `kubernetes/<platform-or-apps>/<component>/<NN>-<name>.sops.yaml` and list it in the kustomization's `resources:`:
 
    ```yaml
    apiVersion: isindir.github.com/v1alpha3
@@ -76,7 +91,7 @@ that key, comes back from git as-is.
 2. Encrypt it in place (matches `.sops.yaml`'s path rule, so plain `sops -e -i` finds the right key automatically):
 
    ```bash
-   sops --encrypt --in-place kubernetes/<path>/secrets/<name>.sops.yaml
+   sops --encrypt --in-place kubernetes/<path>/<NN>-<name>.sops.yaml
    ```
 
 3. Commit the now-encrypted file. `git diff` on it afterward shows ciphertext,
@@ -86,7 +101,7 @@ that key, comes back from git as-is.
    Application's source path) -- the operator creates the real `Secret`
    automatically.
 
-To edit an existing one: `sops kubernetes/<path>/secrets/<name>.sops.yaml`
+To edit an existing one: `sops kubernetes/<path>/<NN>-<name>.sops.yaml`
 opens it decrypted in `$EDITOR`, re-encrypts on save.
 
 ## Migrating the existing manual secrets
