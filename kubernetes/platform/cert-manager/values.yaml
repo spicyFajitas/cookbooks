@@ -3,3 +3,23 @@
 # of a separate `kubectl apply -f crds.yaml` step.
 crds:
   enabled: true
+
+resources:
+  requests:
+    memory: 80Mi
+  limits:
+    memory: 256Mi
+
+cainjector:
+  resources:
+    requests:
+      memory: 72Mi
+    limits:
+      memory: 256Mi
+
+webhook:
+  resources:
+    requests:
+      memory: 56Mi
+    limits:
+      memory: 192Mi
