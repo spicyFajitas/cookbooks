@@ -1,4 +1,4 @@
-# SpicyDocs Pages Boilerplate
+# FajitaDocs Pages Boilerplate
 
 # Topic
 

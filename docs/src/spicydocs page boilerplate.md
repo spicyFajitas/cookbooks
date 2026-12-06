@@ -1,7 +1,7 @@
-# SpicyDocs Pages Boilerplate
+# FajitaDocs Pages Boilerplate
 
 ```md
-# SpicyDocs Pages Boilerplate
+# FajitaDocs Pages Boilerplate
 
 # Topic
 
