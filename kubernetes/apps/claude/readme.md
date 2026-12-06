@@ -4,13 +4,7 @@ Always-on Claude Code box, reachable from the Claude mobile app or
 claude.ai/code through Remote Control. The pod only makes outbound
 connections, so it has no Service, Ingress or tunnel route.
 
-The container runs `claude remote-control` in `~/workspace`, which holds:
-
-| Dir         | Repo                                                      |
-| ----------- | --------------------------------------------------------- |
-| `cookbooks` | `spicyFajitas/cookbooks`                                  |
-| `calcguard` | `spicyFajitas/calcguard-notes`                            |
-| `devops`    | `CalcGuard/devops` (via the `github-afultoncg` SSH alias) |
+The container runs `claude remote-control` in `~/workspace`
 
 ## What lives where
 
