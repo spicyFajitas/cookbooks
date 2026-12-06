@@ -62,16 +62,22 @@ The pod gets no ServiceAccount token, so Claude has no cluster API access.
    package public (GitHub → Packages → claude → Settings); the image holds no
    secrets. Argo CD retries the pull until the image exists.
 
-3. Log in and trust the workspace once. Remote Control needs a claude.ai
-   subscription login, and it can't answer the trust prompt without a
-   terminal:
+3. Log in once. Remote Control needs a claude.ai subscription login:
 
    ```bash
-   kubectl -n claude exec -it deploy/claude -- bash -lc 'cd ~/workspace && claude'
+   kubectl -n claude exec -it deploy/claude -- bash -lc 'claude auth login'
    ```
 
-   Accept the trust prompt, run `/login` (same as `claude auth login`), open
-   the URL it prints, then exit.
+   Open the URL it prints. Within 30s the entrypoint loop restarts
+   `claude remote-control`, which then stops at a workspace trust prompt.
+   Attach and accept it (press Enter if the screen is blank; detach with
+   `Ctrl-p Ctrl-q`, not `Ctrl-c`):
+
+   ```bash
+   kubectl -n claude attach -it deploy/claude
+   ```
+
+   Both answers are saved on the PVC, so restarts don't ask again.
    The entrypoint loop retries `claude remote-control` every 30s and picks the
    login up without a restart.
 
