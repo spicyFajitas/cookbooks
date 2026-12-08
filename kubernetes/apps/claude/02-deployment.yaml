@@ -11,7 +11,7 @@ spec:
   template:
     spec:
       hostname: homelab-claude
-      automountServiceAccountToken: false
+      serviceAccountName: claude
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
