@@ -93,6 +93,12 @@
         "digest"
       ],
       "automerge": true
+    },
+    {
+      "matchFileNames": [
+        "kubernetes/apps/claude/image/**"
+      ],
+      "commitMessageSuffix": "in claude image"
     }
   ]
 }

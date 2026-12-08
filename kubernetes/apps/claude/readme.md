@@ -15,7 +15,9 @@ The container runs `claude remote-control` in `~/workspace`
   `1.0.<run number>`, and Image Updater
   (`kubernetes/platform/image-updater/02-claude.yaml`) rolls the pod onto the
   newest tag, so the tag in `02-deployment.yaml` is only the starting point.
-  A rollout recreates the pod, which ends any open session.
+  A rollout recreates the pod, which ends any open session. The workflow posts
+  the tag and commit subject to Discord using the `DISCORD_WEBHOOK_URL` GitHub
+  Actions secret.
 - **PVC** (`claude-home`, mounted as `/home/dev`): Claude Code itself
   (native install, self-updating), its login, the cloned repos, and git
   config. k8up backs it up like every other PVC.

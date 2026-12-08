@@ -34,3 +34,15 @@ jobs:
           tags: |
             ghcr.io/spicyfajitas/claude:1.0.${{ github.run_number }}
             ghcr.io/spicyfajitas/claude:sha-${{ github.sha }}
+
+      - name: Notify Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "::warning::DISCORD_WEBHOOK_URL is not set; skipping notification"
+            exit 0
+          fi
+          jq -n --arg content "⬆️ claude:1.0.${{ github.run_number }} built: $(git log -1 --format=%s)" \
+            '{content: $content, allowed_mentions: {parse: []}}' \
+            | curl -fsS -H 'Content-Type: application/json' -d @- "$DISCORD_WEBHOOK_URL"
