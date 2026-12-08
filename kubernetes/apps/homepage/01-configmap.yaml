@@ -30,10 +30,10 @@ data:
                 username: {{HOMEPAGE_VAR_PROXMOX_API_TOKEN_ID}}
                 password: {{HOMEPAGE_VAR_PROXMOX_API_KEY}}
 
-        - Alma Server Cockpit:
-            icon: alma-linux
-            href: https://10.100.10.9:9090
-            ping: https://10.100.10.9:9090
+        # - Alma Server Cockpit:
+        #     icon: alma-linux
+        #     href: https://10.100.10.9:9090
+        #     ping: https://10.100.10.9:9090
 
         - TrueNAS:
             icon: truenas-scale.png
