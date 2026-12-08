@@ -12,6 +12,7 @@ Want to render the docs site locally to preview changes before pushing? See [`do
 
 - [ ] Separate `hosts` playbook into separate playbooks (packages, SSH, etc)
 - [ ] Take separate playbooks and add as imports into other playbooks or dependencies in meta
+- [ ] Make Grafana/Discord notifications and GitHub PRs name the dependency updated in the Claude container image (e.g. PR says Helm, Discord only says Claude)
 
 ## Support
 

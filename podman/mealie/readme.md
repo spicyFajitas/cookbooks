@@ -64,13 +64,13 @@ Old Mealie is down from step 1 until step 4 (a few minutes).
 1. Stop the old stack (Mealie and its tunnel connector) and pull its data:
 
    ```bash
-   ssh root@$OLD 'cd /opt/mealie && docker compose down && tar -C /opt/mealie/data -czf - .' > mealie-data.tgz
+   ssh root@$OLD 'cd /opt/mealie && docker compose down && tar -C /opt/mealie/data -czf - .' > ~/mealie-data.tgz
    ```
 
 2. Load it into the new volume:
 
    ```bash
-   ssh -i ~/.ssh/mealie-deploy apps@$NEW 'podman volume create mealie-data && podman volume import mealie-data -' < mealie-data.tgz
+   ssh -i ~/.ssh/mealie-deploy apps@$NEW 'podman volume create mealie-data && podman volume import mealie-data -' < ~/mealie-data.tgz
    ssh -i ~/.ssh/mealie-deploy apps@$NEW 'podman unshare chown -R 1000:1000 "$(podman volume inspect mealie-data --format "{{.Mountpoint}}")"'
    ```
 
