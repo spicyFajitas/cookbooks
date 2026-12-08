@@ -83,29 +83,14 @@ data:
 
   bookmarks.yaml: |
     - Homelab:
-        - Documentation:
-            - abbr: Docs
-              href: https://spicyfajitas.github.io/cookbooks/
+        - GitHub Cookbooks:
+            - abbr: Cookbooks
+              href: https://github.com/spicyfajitas/cookbooks
 
         - MTU Shell Website:
-            - abbr: Shell
+            - abbr: Shell Blog
               href: https://shell.lug.mtu.edu/~adam/
 
-        - Twingate:
-            - abbr: TG
-              href: https://spicynetwork.twingate.com/
-
-        - Homepage Docs:
-            - abbr: hp.dev
-              href: https://gethomepage.dev/latest/
-
-        - Homepage Icons:
-            - abbr: icons
-              href: https://dashboardicons.com/
-
-        - Dashboard Icons:
-            - abbr: icons
-              href: https://dashboardicons.com/
   widgets.yaml: |
     - resources:
         cpu: true
