@@ -5,6 +5,26 @@ the `homepage` docker_service on `docker-host`
 (`ansible/roles/docker_services/`) -- part of the broader "gradually
 transition everything from Docker to k3s" goal. Migrated 2026-07.
 
+## Deprecated Links that I might want to add back in at some point
+
+```yaml
+        - Twingate:
+            - abbr: TG
+              href: https://spicynetwork.twingate.com/
+
+        - Homepage Docs:
+            - abbr: hp.dev
+              href: https://gethomepage.dev/latest/
+
+        - Homepage Icons:
+            - abbr: icons
+              href: https://dashboardicons.com/
+
+        - Dashboard Icons:
+            - abbr: icons
+              href: https://dashboardicons.com/
+```
+
 ## What's here
 
 Kustomize-managed (`kustomization.yaml`) -- see `kubernetes/apps/_template/`
