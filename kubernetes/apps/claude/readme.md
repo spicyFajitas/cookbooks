@@ -23,7 +23,12 @@ The container runs `claude remote-control` in `~/workspace`
 - **Secret** (`03-claude-ssh.sops.yaml`): `id_personal` and `id_work`
   SSH private keys.
 
-The pod gets no ServiceAccount token, so Claude has no cluster API access.
+The pod runs as the `claude` ServiceAccount (`04-rbac.yaml`), which has
+read-only cluster access: the built-in `view` role plus `claude-read` for
+nodes, PVs, CRDs, RBAC and the platform CRDs (Argo CD, cert-manager, Traefik,
+k8up, …). It can't read Secrets, exec into pods or change anything. `kubectl`
+inside the pod uses the mounted token automatically, so no kubeconfig file is
+needed.
 
 ## First-time setup
 
