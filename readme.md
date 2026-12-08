@@ -8,12 +8,6 @@ This repo contains all of my homelab cookbooks and documentation, from ansible r
 
 Want to render the docs site locally to preview changes before pushing? See [`docs/README.md`](docs/README.md) for setup and preview server instructions.
 
-## To Do / Project Ideas
-
-- [ ] Separate `hosts` playbook into separate playbooks (packages, SSH, etc)
-- [ ] Take separate playbooks and add as imports into other playbooks or dependencies in meta
-- [ ] Make Grafana/Discord notifications and GitHub PRs name the dependency updated in the Claude container image (e.g. PR says Helm, Discord only says Claude)
-
 ## Support
 
 If you are testing containers and create "development" containers with the default usernames, passwords, and configurations, you will need to completely remove the images once you are ready to create production containers with properly secure usernames, passwords, and configurations.
