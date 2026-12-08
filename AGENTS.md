@@ -9,6 +9,7 @@ Instructions for AI coding agents (Claude Code, Codex, Copilot, etc.) working in
 - **Never scale or resize infrastructure** (replicas, node counts, droplet sizes, PVCs) without explicit go-ahead, even mid-incident.
 - **Never commit or print secrets.** Don't read, cat, or echo `ansible/vault-pass.txt`, `certs/*.key`, `.env` files, `*.tfvars`, `*tfstate*`, the SOPS age key (`~/.config/sops/age/keys.txt`), or decrypted SOPS output. Kubernetes secrets are `*.sops.yaml` files under `kubernetes/` and must be SOPS-encrypted (see `.sops.yaml`).
 - **This repo is public.** Never add data exports, database dumps, backups or archives to it.
+- **Always abstract identifying information out of the code.** Use a generic description or placeholder for places, people, addresses and similar details, in code, config, comments and docs. For example, write "parents house" instead of the town name.
 
 ## Repo layout
 

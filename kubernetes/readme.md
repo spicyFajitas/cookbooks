@@ -6,32 +6,50 @@ The homelab cluster is k3s, single control-plane node (`k3s`,
 10.100.10.12, installed via `ansible/roles/k3s_server` -- see
 `.claude-plan.md` for the full topology and buildout plan).
 
-**Don't write cluster kubeconfigs to the default `~/.kube/config`** if you
-already use `kubectl` against another cluster (e.g. a work cluster with its
-own OIDC login) -- overwriting it replaces that context and you'll lose it.
-Use a separate file + `KUBECONFIG` env var per cluster instead:
+Keep one kubeconfig file per cluster in `~/.kube/`. Don't merge them.
 
 ```shell
 mkdir -p ~/.kube
 ssh root@10.100.10.12 "cat /etc/rancher/k3s/k3s.yaml" \
-  | sed 's/127.0.0.1/10.100.10.12/' > ~/.kube/k3s-homelab.yaml
+  | sed 's/127.0.0.1/10.100.10.12/; s/: default$/: k3s-homelab/' > ~/.kube/k3s-homelab.yaml
 chmod 600 ~/.kube/k3s-homelab.yaml
-
-# use it for one command:
-KUBECONFIG=~/.kube/k3s-homelab.yaml kubectl get nodes
-
-# or for a whole shell session:
-export KUBECONFIG=~/.kube/k3s-homelab.yaml
 ```
 
-To merge it into `kubectl`'s multi-context config instead of a standalone
-file (lets you `kubectl config use-context k3s-homelab` to switch):
+Travel lab clusters: [`travel/readme.md`](travel/readme.md).
 
-```shell
-KUBECONFIG=~/.kube/config:~/.kube/k3s-homelab.yaml kubectl config view --flatten > /tmp/merged
-mv /tmp/merged ~/.kube/config
-kubectl config rename-context default k3s-homelab
-```
+## Switch from kubectx to kubie
+
+[kubie](https://github.com/kubie-org/kubie) opens a shell per context, so switching in
+one terminal doesn't affect the others.
+
+1. Install, and remove kubectx:
+
+   ```shell
+   brew install kubie       # macOS
+   cargo install kubie      # Linux (needs Rust), or use a release binary
+   brew uninstall kubectx   # or: sudo apt remove kubectx
+   ```
+
+2. If `~/.kube/config` holds several contexts, export each to its own file:
+
+   ```shell
+   (umask 077; kubectl config view --minify --flatten --context=<name> > ~/.kube/<name>.yaml)
+   ```
+
+   Then move the old file aside so contexts aren't listed twice:
+
+   ```shell
+   mv ~/.kube/config ~/.kube/config.bak
+   ```
+
+3. Add completion to `~/.bashrc` or `~/.zshrc`:
+
+   ```shell
+   source <(kubie generate-completion)
+   ```
+
+Usage: `kubie ctx` picks a context, `kubie ns` picks a namespace, `exit` leaves.
+Context names must be unique across files.
 
 ## Layout
 
