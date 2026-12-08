@@ -19,7 +19,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: claude
-          image: ghcr.io/spicyfajitas/claude:1.0.1
+          image: ghcr.io/spicyfajitas/claude:1.0.4
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/etc/claude/config/entrypoint.sh"]
           stdin: true
