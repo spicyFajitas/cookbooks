@@ -3,7 +3,7 @@ Description=Cloudflare Tunnel connector for Mealie
 After=mealie.service
 
 [Container]
-Image=docker.io/cloudflare/cloudflared:2026.11.2
+Image=docker.io/cloudflare/cloudflared:2026.12.0
 ContainerName=cloudflared
 Pod=mealie.pod
 Exec=tunnel --no-autoupdate run
