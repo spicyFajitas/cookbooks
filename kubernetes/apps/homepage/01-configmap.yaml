@@ -84,7 +84,7 @@ data:
   bookmarks.yaml: |
     - Homelab:
         - GitHub Cookbooks:
-            - abbr: Cookbooks
+            - abbr: Cook Books
               href: https://github.com/spicyfajitas/cookbooks
 
         - MTU Shell Website:
