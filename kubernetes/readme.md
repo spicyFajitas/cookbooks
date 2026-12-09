@@ -16,6 +16,7 @@ chmod 600 ~/.kube/k3s-homelab.yaml
 ```
 
 Travel lab clusters: [`travel/readme.md`](travel/readme.md).
+Talos in Docker on a laptop: [`travel/talos-docker/readme.md`](travel/talos-docker/readme.md).
 
 ## Switch from kubectx to kubie
 
