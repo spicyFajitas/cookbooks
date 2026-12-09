@@ -47,6 +47,12 @@ git push origin v0.1.1
 
 ## Git Cleanup Alias
 
+### MacOS / Linux
+
+Delete all branches except main
+
+`for BRANCH in $(git branch | grep -vE "main|master"); do git branch -D $BRANCH; done`
+
 ### Windows
 
 `git fetch prune`
