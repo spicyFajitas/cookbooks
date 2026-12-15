@@ -26,7 +26,7 @@ metadata:
     external-dns.kubernetes.io/cloudflare-proxied: "true"
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: Grafana
-    gethomepage.dev/group: Homelab Services
+    gethomepage.dev/group: Homelab
     gethomepage.dev/pod-selector: app=grafana
     gethomepage.dev/icon: grafana.png
 spec:

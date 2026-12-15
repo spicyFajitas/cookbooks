@@ -14,7 +14,7 @@ data:
     mode: cluster
     ingress: true
   services.yaml: |
-    - Homelab Services:
+    - Homelab:
         - Home Assistant:
             icon: home-assistant.png
             href: http://10.100.10.5

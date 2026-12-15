@@ -81,7 +81,7 @@ metadata:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: Magic
     gethomepage.dev/description: EDHRec deck analyzer
-    gethomepage.dev/group: Homelab Services # merges into an existing services.yaml group by name
+    gethomepage.dev/group: Homelab # merges into an existing services.yaml group by name
     gethomepage.dev/icon: mtg
 ```
 
