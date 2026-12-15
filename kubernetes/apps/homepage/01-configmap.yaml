@@ -20,13 +20,6 @@ data:
             href: http://10.100.10.5
             ping: http://10.100.10.5
 
-    - Cloud Lab:
-        - Mealie:
-            icon: mealie.png
-            description: Recipes and meal planning
-            href: https://mealie.adfulton.com
-            siteMonitor: https://mealie.adfulton.com
-
     - Infrastructure:
         - Router:
             icon: asus-router.png
@@ -52,6 +45,12 @@ data:
             icon: truenas-scale.png
             href: https://truenas.spicyfajitas.com
             ping: https://truenas.spicyfajitas.com
+        - Cloud Lab:
+            - Mealie:
+                icon: mealie.png
+                description: Recipes and meal planning
+                href: https://mealie.adfulton.com
+                siteMonitor: https://mealie.adfulton.com
 
     # Minecraft is raw TCP with no Ingress, so annotation auto-discovery
     # can't see it -- static entry instead. namespace/podSelector still
