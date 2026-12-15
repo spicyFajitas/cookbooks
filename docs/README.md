@@ -21,7 +21,3 @@ While this is not necessary, it helps save on runtime minutes if your docs websi
 [My Docs](https://github.com/spicyFajitas/cookbooks/tree/master/docs)
 
 https://gitmoji.dev/, https://www.conventionalcommits.org/en/v1.0.0/#summary
-
-## To Do 
-
-- [x] changes in order to run CI linting

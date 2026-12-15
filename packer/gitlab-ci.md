@@ -4,10 +4,6 @@ There are multiple steps to getting this working. Let's hope I've not forgotten 
 
 Huge thanks to the guidance of this public repo: <https://gitlab.com/Saderi/packer-proxmox>
 
-## TO DO
-
-- change env variables to `PKR_VAR` variables and get rid of file templating
-
 ## API Key in Proxmox
 
 ## Packer

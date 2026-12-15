@@ -16,10 +16,29 @@ Run `docker-compose down -v` from the directory your `docker-compose.yml` file i
 
 ## Setup
 
+```shell
+git config --global user.name "John Doe"
+git config --global user.email johndoe@example.com
 ```
-$ git config --global user.name "John Doe"
-$ git config --global user.email johndoe@example.com
-```
+
+## To Do
+
+- [ ] SSO with [Authentik](https://goauthentik.io/)
+- [ ] To-do list app, see [task management & to-do lists](https://github.com/awesome-selfhosted/awesome-selfhosted/blob/master/README.md#task-management--to-do-lists) in awesome-selfhosted
+- [ ] k3s: back up the control-plane datastore (`k3s etcd-snapshot` or the SQLite file), single control plane is a SPOF
+- [ ] NFS storage provisioner pointed at TrueNAS (app PVCs use `local-path` for now)
+- [ ] Reloader ([stakater/Reloader](https://github.com/stakater/Reloader)) to roll out automatically when ConfigMaps/Secrets change
+- [ ] PR diff preview for Kubernetes changes (currently schema/render validation only)
+- [ ] Secrets management other that SOPS?
+- [ ] Dev Containers (docker)
+- [ ] Better DNS for homelab
+- [ ] Geo-ip blocking
+- [ ] Crowdsec and crowdsec-waf?
+
+Multi-lab To Do's
+
+- [ ] Argo CD: per-cluster targeting (cluster generator/ApplicationSet) instead of `directory.exclude` for cluster-specific platform components
+- [ ] Multi-cluster failover: decide what "failover" means long-term (the DOKS cutover was manual)
 
 ## Current Maintainers
 
