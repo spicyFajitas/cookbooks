@@ -21,10 +21,10 @@ data:
             ping: http://10.100.10.5
 
     - Infrastructure:
-    #     - Router:
-    #         icon: asus-router.png
-    #         href: http://10.100.10.1
-    #         ping: http://10.100.10.1
+        - Router:
+            icon: unifi.png
+            href: http://10.100.10.1
+            ping: http://10.100.10.1
 
         - Proxmox:
             icon: proxmox.png
