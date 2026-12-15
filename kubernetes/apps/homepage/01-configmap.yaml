@@ -37,8 +37,8 @@ data:
 
         - TrueNAS:
             icon: truenas-scale.png
-            href: https://10.100.10.15
-            ping: https://10.100.10.15
+            href: https://truenas.spicyfajitas.com
+            ping: https://truenas.spicyfajitas.com
 
         - Home Assistant:
             icon: home-assistant.png
