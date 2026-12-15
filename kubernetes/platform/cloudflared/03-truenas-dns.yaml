@@ -1,0 +1,17 @@
+apiVersion: externaldns.k8s.io/v1alpha1
+kind: DNSEndpoint
+metadata:
+  name: truenas
+  namespace: cloudflared
+  annotations:
+    external-dns-managed: "true"
+spec:
+  endpoints:
+    - dnsName: truenas.spicyfajitas.com
+      recordType: A
+      targets:
+        - 10.100.10.15
+      recordTTL: 300
+      providerSpecific:
+        - name: external-dns.alpha.kubernetes.io/cloudflare-proxied
+          value: "false"
