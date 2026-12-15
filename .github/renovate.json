@@ -7,6 +7,7 @@
   "schedule": [
     "* 1-5 * * *"
   ],
+  "prHourlyLimit": 0,
   "assignees": [
     "spicyFajitas"
   ],
