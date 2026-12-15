@@ -1,0 +1,9 @@
+[Unit]
+Description=Check for a pending reboot hourly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+
+[Install]
+WantedBy=timers.target

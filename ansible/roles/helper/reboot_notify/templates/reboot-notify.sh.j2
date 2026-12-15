@@ -1,0 +1,30 @@
+#!/bin/bash
+# Managed by ansible (helper/reboot_notify). Posts to Discord when
+# /var/run/reboot-required appears, or when the set of packages needing a
+# restart changes. Sends nothing for the same list twice.
+set -euo pipefail
+
+FLAG=/var/run/reboot-required
+PKGS=/var/run/reboot-required.pkgs
+STATE_DIR=/var/lib/reboot-notify
+STATE=$STATE_DIR/last-sent
+
+mkdir -p "$STATE_DIR"
+
+if [ ! -f "$FLAG" ]; then
+    rm -f "$STATE"
+    exit 0
+fi
+
+current=$({ cat "$FLAG"; cat "$PKGS" 2>/dev/null || true; } | sha256sum | cut -d' ' -f1)
+if [ -f "$STATE" ] && [ "$(cat "$STATE")" = "$current" ]; then
+    exit 0
+fi
+
+pkgs=$(paste -sd',' "$PKGS" 2>/dev/null | sed 's/,/, /g' | head -c 1500 || true)
+pkgs=${pkgs:-unknown}
+content="🔁 **$(hostname)** needs a reboot. Packages: ${pkgs}"
+payload=$(python3 -c 'import json,sys; print(json.dumps({"content": sys.argv[1]}))' "$content")
+
+curl -fsS -H 'Content-Type: application/json' -d "$payload" "$DISCORD_WEBHOOK_URL" > /dev/null
+echo "$current" > "$STATE"

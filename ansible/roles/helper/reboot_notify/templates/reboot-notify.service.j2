@@ -1,0 +1,7 @@
+[Unit]
+Description=Notify Discord when a reboot is required
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/reboot-notify.env
+ExecStart=/usr/local/sbin/reboot-notify

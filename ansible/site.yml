@@ -8,6 +8,9 @@
     - helper/packages
     - helper/ssh
     - helper/timezone
+    - helper/reboot_notify
+  vars_files:
+    - roles/helper/reboot_notify/vaults/production.yml
 
 - name: Configure Proxmox
   hosts: proxmox
