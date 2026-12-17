@@ -75,6 +75,16 @@
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+ARG \\w+=(?<currentValue>\\S+)"
       ]
+    },
+    {
+      "customType": "regex",
+      "description": "Tool versions in the devcontainer post-create script",
+      "managerFilePatterns": [
+        "/^\\.devcontainer/post-create\\.sh$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+\\w+=\"(?<currentValue>[^\"]+)\""
+      ]
     }
   ],
   "customDatasources": {
@@ -100,6 +110,12 @@
         "kubernetes/apps/claude/image/**"
       ],
       "commitMessageSuffix": "in claude image"
+    },
+    {
+      "matchFileNames": [
+        ".devcontainer/**"
+      ],
+      "commitMessageSuffix": "in devcontainer"
     }
   ]
 }

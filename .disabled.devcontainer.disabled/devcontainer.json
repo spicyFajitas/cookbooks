@@ -1,0 +1,85 @@
+{
+  "name": "cookbooks",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/terraform:1": {},
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
+      "minikube": "none"
+    },
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "containerEnv": {
+    "KUBECONFIG": "/home/vscode/.kube/k3s-homelab.yaml",
+    "SOPS_AGE_KEY_FILE": "/home/vscode/.config/sops/age/keys.txt",
+    "ANSIBLE_VAULT_PASSWORD_FILE": "${containerWorkspaceFolder}/ansible/vault-pass.txt"
+  },
+  "mounts": [
+    "source=${localEnv:HOME}/.kube/k3s.yaml,target=/home/vscode/.kube/k3s-homelab.yaml,type=bind,readonly",
+    "source=${localEnv:HOME}/.config/sops/age/keys.txt,target=/home/vscode/.config/sops/age/keys.txt,type=bind,readonly",
+    "source=${localEnv:HOME}/.claude,target=/home/vscode/.claude,type=bind"
+  ],
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "davidanson.vscode-markdownlint",
+        "jsynowiec.vscode-insertdatestring",
+        "maattdd.gitless",
+        "moshfeu.compare-folders",
+        "ms-python.debugpy",
+        "ms-python.python",
+        "sst-dev.opencode",
+        "streetsidesoftware.code-spell-checker",
+        "takumii.markdowntable",
+        "yzhang.markdown-all-in-one",
+        "elagil.pre-commit-helper",
+        "hashicorp.terraform",
+        "hashicorp.hcl",
+        "redhat.ansible",
+        "redhat.vscode-yaml",
+        "samuelcolvin.jinjahtml",
+        "github.vscode-github-actions",
+        "usernamehw.errorlens",
+        "mhutchie.git-graph",
+        "mechatroner.rainbow-csv",
+        "mermaidchart.vscode-mermaid-chart",
+        "vivaxy.vscode-conventional-commits"
+      ],
+      "settings": {
+        "explorer.confirmDelete": false,
+        "explorer.confirmDragAndDrop": false,
+        "git.ignoreMissingGitWarning": true,
+        "git.confirmSync": false,
+        "git.autofetch": true,
+        "git.enableSmartCommit": true,
+        "workbench.colorTheme": "Visual Studio Dark",
+        "workbench.startupEditor": "none",
+        "update.showReleaseNotes": false,
+        "diffEditor.maxComputationTime": 0,
+        "diffEditor.renderSideBySide": false,
+        "claudeCode.preferredLocation": "panel",
+        "claudeCode.hideOnboarding": true,
+        "[python]": {
+          "editor.formatOnType": true
+        },
+        "[markdown]": {
+          "editor.wordWrap": "on"
+        },
+        "files.associations": {
+          "**/ansible/**": "ansible",
+          "**/main.yml": "yaml"
+        },
+        "cSpell.userWords": [
+          "Rootcheck",
+          "Wazuh"
+        ],
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "ansible.python.interpreterPath": "/usr/local/bin/python3",
+        "python.terminal.activateEnvironment": false
+      }
+    }
+  }
+}
