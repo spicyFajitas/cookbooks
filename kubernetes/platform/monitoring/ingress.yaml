@@ -1,5 +1,5 @@
-# Grafana only -- Prometheus stays ClusterIP-only (03-grafana.yaml /
-# 01-prometheus.yaml), by deliberate choice: Prometheus has no
+# Grafana only -- Prometheus stays ClusterIP-only (grafana.yaml /
+# prometheus.yaml), by deliberate choice: Prometheus has no
 # authentication of its own, and Grafana already talks to it internally
 # via its datasource, so nothing is lost by not exposing it publicly.
 #
@@ -7,9 +7,9 @@
 # hostname is already claimed by a separate, unrelated cloud-hosted
 # Grafana instance (see kubernetes/platform/cloudflared/'s tunnel config).
 #
-# Same external-dns pattern as kubernetes/apps/homepage/04-ingress.yaml --
+# Same external-dns pattern as kubernetes/apps/homepage/ingress.yaml --
 # explicit target + cloudflare-proxied, not the *.spicyfajitas.com
-# wildcard (kubernetes/platform/cloudflared/02-wildcard-dns.yaml), which
+# wildcard (kubernetes/platform/cloudflared/wildcard-dns.yaml), which
 # didn't resolve at the time (2026-07) but does as of 2026-12.
 #
 # No auth in front of this beyond Grafana's own login -- fine for now,

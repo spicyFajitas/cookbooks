@@ -15,10 +15,10 @@ Livepatch) are never seen: they are published to separate private archives.
 - `config/packages.json`: the watch list. Both files are mounted at
   `/config` through `configMapGenerator`, so editing either one and merging
   is enough; the next run picks it up.
-- `01-pvc.yaml`: `/state/state.json`, the last version seen per package. Not
+- `pvc.yaml`: `/state/state.json`, the last version seen per package. Not
   backed up by k8up. If it's lost, the next run emails every package once as
   "first run" and then carries on.
-- `02-cronjob.yaml`
+- `cronjob.yaml`
 - `secrets/kernel-watch-smtp.sops.yaml`: Gmail SMTP credentials (see below).
 
 ## Watching more packages
@@ -48,7 +48,7 @@ Each `name`/`series`/`version_prefix` combination is tracked separately.
 Mail goes out the same way as Proxmox's postfix relay
 (`ansible/roles/proxmox/templates/main.cf.j2`, `docs/src/homelab/proxmox.md`'s
 "Email Alerts"): Gmail at `smtp.gmail.com:587` with STARTTLS, using an app
-password. `02-cronjob.yaml` sets `SMTP_HOST` and `SMTP_PORT`.
+password. `cronjob.yaml` sets `SMTP_HOST` and `SMTP_PORT`.
 
 The credentials are the same ones postfix uses, from
 `ansible/roles/proxmox/vaults/production.yml`:

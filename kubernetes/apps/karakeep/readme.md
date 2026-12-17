@@ -9,13 +9,13 @@ instead of a LoadBalancer.
 
 ## What's here
 
-- `01-pvc.yaml` -- `karakeep-data` (SQLite DB + archived assets, backed up
+- `pvc.yaml` -- `karakeep-data` (SQLite DB + archived assets, backed up
   by k8up) and `karakeep-meilisearch` (search index, not backed up).
-- `02-meilisearch.yaml` -- search backend, keyed with `MEILI_MASTER_KEY`.
-- `03-chrome.yaml` -- headless Chrome the crawler drives over CDP (:9222)
+- `meilisearch.yaml` -- search backend, keyed with `MEILI_MASTER_KEY`.
+- `chrome.yaml` -- headless Chrome the crawler drives over CDP (:9222)
   for screenshots and full-page archives.
-- `04-deployment.yaml` -- the web app + background workers (one container).
-- `05-ingress.yaml` -- through the tunnel wildcard, listed on homepage.
+- `deployment.yaml` -- the web app + background workers (one container).
+- `ingress.yaml` -- through the tunnel wildcard, listed on homepage.
 - `secrets/karakeep.sops.yaml` -- `NEXTAUTH_SECRET`, `MEILI_MASTER_KEY`,
   generated randomly and already encrypted.
 
@@ -26,7 +26,7 @@ sops-secrets-operator decrypts it into the `karakeep` Secret.
 
 Then sign up at <https://karakeep.spicyfajitas.com> -- **the first account
 becomes admin**. After that, set `DISABLE_SIGNUPS` to `"true"` in
-`04-deployment.yaml`; it's publicly reachable through the tunnel.
+`deployment.yaml`; it's publicly reachable through the tunnel.
 
 ## Optional: AI tagging / summaries
 

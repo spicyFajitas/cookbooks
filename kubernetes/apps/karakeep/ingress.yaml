@@ -1,5 +1,5 @@
 # DNS comes from the *.spicyfajitas.com tunnel wildcard -- no external-dns
-# annotations, same as speedtest-tracker/05-ingress.yaml.
+# annotations, same as speedtest-tracker/ingress.yaml.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:

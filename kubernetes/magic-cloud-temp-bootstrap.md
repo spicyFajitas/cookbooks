@@ -66,7 +66,7 @@ helm install sops-secrets-operator sops-secrets-operator/sops-secrets-operator \
 ```bash
 cd kubernetes/platform/cert-manager
 helm repo add jetstack https://charts.jetstack.io --force-update
-kubectl apply -f 00-namespace.yaml
+kubectl apply -f namespace.yaml
 helm install cert-manager jetstack/cert-manager \
   --namespace cert-manager \
   --version v1.21.0 \
@@ -76,7 +76,7 @@ helm install cert-manager jetstack/cert-manager \
 # secret + ClusterIssuer (reuses the same encrypted token as k3s, no
 # second copy needed)
 kubectl apply -f secrets/cloudflare-api-token.sops.yaml
-kubectl apply -f 01-clusterissuer.yaml
+kubectl apply -f clusterissuer.yaml
 kubectl get clusterissuer letsencrypt-dns   # should show READY True within a few seconds
 cd ../../..
 ```
@@ -103,7 +103,7 @@ helm install metrics-server metrics-server/metrics-server \
 
 ```bash
 cd kubernetes/platform/argocd
-kubectl apply -f 00-namespace.yaml
+kubectl apply -f namespace.yaml
 helm repo add argo https://argoproj.github.io/argo-helm --force-update
 helm install argocd argo/argo-cd \
   --namespace argocd \

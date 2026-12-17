@@ -1,5 +1,5 @@
 # Grafana alerting provisioning -- loaded from
-# /etc/grafana/provisioning/alerting/ on startup (03-grafana.yaml).
+# /etc/grafana/provisioning/alerting/ on startup (grafana.yaml).
 #
 # ${DISCORD_WEBHOOK_URL} is expanded by Grafana from the pod's environment
 # (secrets/grafana-discord.sops.yaml) -- the webhook URL is the credential,

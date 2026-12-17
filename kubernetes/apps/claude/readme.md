@@ -13,8 +13,8 @@ The container runs `claude remote-control` in `~/workspace`
   kubeconform, sops, helm, terraform, ansible-core, ansible-lint, yamllint and
   pre-commit. Renovate bumps the pinned versions. Every build is tagged
   `1.0.<run number>`, and Image Updater
-  (`kubernetes/platform/image-updater/02-claude.yaml`) rolls the pod onto the
-  newest tag, so the tag in `02-deployment.yaml` is only the starting point.
+  (`kubernetes/platform/image-updater/claude.yaml`) rolls the pod onto the
+  newest tag, so the tag in `deployment.yaml` is only the starting point.
   A rollout recreates the pod, which ends any open session. The workflow posts
   the tag and commit subject to Discord using the `DISCORD_WEBHOOK_URL` GitHub
   Actions secret.
@@ -22,10 +22,10 @@ The container runs `claude remote-control` in `~/workspace`
   (native install, self-updating), its login, the cloned repos, and git
   config. k8up backs it up like every other PVC.
 - **ConfigMap** (`config/`): entrypoint, SSH config, GitHub host key.
-- **Secret** (`03-claude-ssh.sops.yaml`): `id_personal` and `id_work`
+- **Secret** (`claude-ssh.sops.yaml`): `id_personal` and `id_work`
   SSH private keys.
 
-The pod runs as the `claude` ServiceAccount (`04-rbac.yaml`), which has
+The pod runs as the `claude` ServiceAccount (`rbac.yaml`), which has
 read-only cluster access: the built-in `view` role plus `claude-read` for
 nodes, PVs, CRDs, RBAC and the platform CRDs (Argo CD, cert-manager, Traefik,
 k8up, …). It can't read Secrets, exec into pods or change anything. `kubectl`
@@ -46,7 +46,7 @@ needed.
    secret, replacing both `REPLACE_ME` values:
 
    ```bash
-   sops kubernetes/apps/claude/03-claude-ssh.sops.yaml
+   sops kubernetes/apps/claude/claude-ssh.sops.yaml
    ```
 
    Keys are multi-line, so use a YAML block scalar:

@@ -57,7 +57,7 @@ moving to a second cluster means re-sealing everything against a new key.
 
    ```bash
    helm repo add sops-secrets-operator https://isindir.github.io/sops-secrets-operator/
-   kubectl apply -f 00-namespace.yaml
+   kubectl apply -f namespace.yaml
    helm install sops-secrets-operator sops-secrets-operator/sops-secrets-operator \
      --namespace sops-secrets-operator \
      --version 0.28.0 \

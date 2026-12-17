@@ -33,9 +33,9 @@ Not every app needs these -- add only what applies. `kubernetes/apps/magic/`
 is a real example of most of them:
 
 - **Persistent storage**: a `PersistentVolumeClaim` + `volumeMounts`/`volumes`
-  on the Deployment (see `magic/01-pvc.yaml` and its Deployment's `volumes:`)
+  on the Deployment (see `magic/pvc.yaml` and its Deployment's `volumes:`)
 - **A second port** (e.g. Prometheus metrics) that needs its own Service
-  type (see `magic/03-service.yaml`'s `edhrec-analyzer-metrics`, a NodePort
+  type (see `magic/service.yaml`'s `edhrec-analyzer-metrics`, a NodePort
   alongside the main ClusterIP) -- if the homelab Prometheus should scrape
   it, also add a job to
   `ansible/roles/docker_services/templates/grafana/prometheus.yml.j2`

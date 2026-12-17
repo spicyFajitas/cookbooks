@@ -9,7 +9,7 @@ git:
 helm repo add jetstack https://charts.jetstack.io --force-update
 helm repo update jetstack
 
-kubectl apply -f 00-namespace.yaml
+kubectl apply -f namespace.yaml
 
 helm install cert-manager jetstack/cert-manager \
   --namespace cert-manager \
@@ -20,7 +20,7 @@ helm install cert-manager jetstack/cert-manager \
 
 ## Secret
 
-The `ClusterIssuer` (`01-clusterissuer.yaml`) needs a Cloudflare API token
+The `ClusterIssuer` (`clusterissuer.yaml`) needs a Cloudflare API token
 (`Zone:Read` + `DNS:Edit`) as a Secret in the `cert-manager` namespace
 *before* it's applied. SOPS-encrypted and checked into git as of 2026-07
 (`secrets/cloudflare-api-token.sops.yaml`) -- see
@@ -36,7 +36,7 @@ kubectl apply -f kubernetes/platform/cert-manager/secrets/cloudflare-api-token.s
 ## Apply
 
 ```bash
-kubectl apply -f 01-clusterissuer.yaml
+kubectl apply -f clusterissuer.yaml
 ```
 
 Verify: `kubectl get clusterissuer letsencrypt-dns` should show `READY: True`.

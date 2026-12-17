@@ -5,7 +5,7 @@
 # automatically from provisioning/ on every start, no manual step.
 #
 # datasource uids MUST be "mimir" and "loki" exactly -- the dashboard
-# JSON (04-dashboard-configmap.yaml) hardcodes those uids on every panel,
+# JSON (dashboard-configmap.yaml) hardcodes those uids on every panel,
 # copied as-is from the magic app's own repo. The Prometheus one is
 # actually Prometheus; "mimir" is just the uid string carried over so the
 # dashboard JSON didn't need editing. Loki genuinely is Loki
@@ -44,7 +44,7 @@ data:
         options:
           path: /var/lib/grafana/dashboards
 ---
-# No storageClassName -- see 01-prometheus.yaml's prometheus-data PVC for
+# No storageClassName -- see prometheus.yaml's prometheus-data PVC for
 # why (same real incident, same fix).
 apiVersion: v1
 kind: PersistentVolumeClaim

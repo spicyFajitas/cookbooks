@@ -6,7 +6,7 @@
 # hostname.
 #
 # external-dns-managed: "true" -- opted in individually rather than relying
-# on the *.spicyfajitas.com wildcard (kubernetes/platform/cloudflared/02-wildcard-dns.yaml),
+# on the *.spicyfajitas.com wildcard (kubernetes/platform/cloudflared/wildcard-dns.yaml),
 # which didn't resolve when this was migrated (2026-07). The wildcard does
 # resolve as of 2026-12 (karakeep, speedtest-tracker rely on it).
 #
@@ -20,7 +20,7 @@
 # external-dns -- this is the first real test of external-dns creating a
 # tunnel-routed record, and the external-dns readme's old claim that
 # omitting cloudflare-proxied "defaults to proxied" was wrong, fixed there
-# too. target below is the same tunnel ID as 02-wildcard-dns.yaml.
+# too. target below is the same tunnel ID as wildcard-dns.yaml.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:

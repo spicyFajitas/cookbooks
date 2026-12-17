@@ -15,7 +15,7 @@
 # Adding a server: StatefulSet + Service both named `minecraft` (or any
 # matching name/serviceName pair), annotate the Service with its
 # hostname, and add the hostname to the DDNS updater's DOMAINS
-# (kubernetes/apps/minecraft/06-public-dns.yaml).
+# (kubernetes/apps/minecraft/public-dns.yaml).
 apiVersion: apps/v1
 kind: Deployment
 metadata:

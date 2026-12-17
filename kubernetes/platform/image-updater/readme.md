@@ -7,7 +7,7 @@ Now it's automatic -- new semver tag published, Image Updater notices
 within its poll interval and bumps the running Deployment.
 
 CRD-based config (v1.x, not the deprecated annotation-based v0.x model) --
-see `01-image-updater.yaml`'s own comments for the semver/`allowTags`
+see `image-updater.yaml`'s own comments for the semver/`allowTags`
 reasoning and why `argocd` write-back was chosen over `git` write-back
 (no auto-commits to this repo, at the cost of the deployed version not
 being recorded in git history -- see that file for the full tradeoff).
@@ -17,14 +17,14 @@ being recorded in git history -- see that file for the full tradeoff).
 - `values.yaml` -- chart defaults already do everything needed (in-cluster
   RBAC to patch Application objects directly); explicit file for the same
   reason every platform component here uses one instead of `--set` flags.
-- `01-image-updater.yaml` -- the `ImageUpdater` CR itself, targeting
+- `image-updater.yaml` -- the `ImageUpdater` CR itself, targeting
   `magic`'s Application by name.
 
 ## Install
 
 ```bash
 helm repo add argo https://argoproj.github.io/argo-helm --force-update
-kubectl apply -f 01-image-updater.yaml
+kubectl apply -f image-updater.yaml
 helm install argocd-image-updater argo/argocd-image-updater \
   --namespace argocd \
   --version 1.2.4 \
@@ -52,7 +52,7 @@ kubectl -n argocd get application magic -o jsonpath='{.spec.source.kustomize.ima
 
 ## Extending to other apps
 
-Add another `applicationRefs` entry to `01-image-updater.yaml` (one CR can
+Add another `applicationRefs` entry to `image-updater.yaml` (one CR can
 track multiple apps) -- `homepage` isn't wired in yet since it tracks
 `:latest` only (no semver releases, see its own repo/image), which this
 component deliberately doesn't try to auto-update (see `allowTags`'s

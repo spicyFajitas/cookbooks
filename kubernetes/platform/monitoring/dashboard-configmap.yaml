@@ -9,8 +9,8 @@
 # fully.
 #
 # kubernetes-cluster.json is hand-built for this repo (2026-07, added
-# alongside 06-kube-state-metrics.yaml and the kubernetes-cadvisor scrape
-# job in 01-prometheus.yaml) -- not a copy of a well-known community
+# alongside kube-state-metrics.yaml and the kubernetes-cadvisor scrape
+# job in prometheus.yaml) -- not a copy of a well-known community
 # dashboard. The obvious well-known one (grafana.com dashboard 6417,
 # "Kubernetes cluster monitoring") is schemaVersion 16 with
 # singlestat/graph panels -- deprecated panel types actively being phased

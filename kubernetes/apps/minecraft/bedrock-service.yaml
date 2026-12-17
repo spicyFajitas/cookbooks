@@ -5,7 +5,7 @@
 # UDP 19132 forward there.
 #
 # No mc-router annotations on purpose: this Service is invisible to
-# mc-router. That's why 03-service.yaml turns off scale-to-zero for this
+# mc-router. That's why service.yaml turns off scale-to-zero for this
 # server -- mc-router can't see Bedrock players.
 apiVersion: v1
 kind: Service

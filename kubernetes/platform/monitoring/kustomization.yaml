@@ -7,14 +7,14 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - 00-namespace.yaml
-  - 01-prometheus.yaml
-  # - 02-pve-exporter.yaml
-  - 03-grafana.yaml
-  - 04-dashboard-configmap.yaml
-  - 05-ingress.yaml
-  - 06-kube-state-metrics.yaml
-  - 07-grafana-discord.sops.yaml
+  - namespace.yaml
+  - prometheus.yaml
+  # - pve-exporter.yaml
+  - grafana.yaml
+  - dashboard-configmap.yaml
+  - ingress.yaml
+  - kube-state-metrics.yaml
+  - grafana-discord.sops.yaml
 
 # Grafana alerting provisioning (contact point, notification policy, alert
 # rules). Generated rather than a plain ConfigMap so the hash suffix

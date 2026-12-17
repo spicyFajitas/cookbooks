@@ -14,8 +14,8 @@ a hostname risks colliding with that.
 
 ## What's here
 
-- `00-namespace.yaml`
-- `01-prometheus.yaml` -- ConfigMap (`prometheus.yml`) + PVC (10Gi,
+- `namespace.yaml`
+- `prometheus.yaml` -- ConfigMap (`prometheus.yml`) + PVC (10Gi,
   30d retention) + Deployment + Service. Scrape targets: itself, Proxmox
   (via `pve-exporter`, now an in-cluster Service instead of docker-host's
   IP:port), and `magic` (unchanged, same NodePort target as before).
@@ -24,20 +24,20 @@ a hostname risks colliding with that.
   worth preserving) and `extra.yml.j2`'s `calcguard` job (confirmed dead
   even in the docker-compose version -- rendered to disk but never
   actually mounted into the prometheus container, never really scraped).
-- `02-pve-exporter.yaml` -- Deployment + Service. Its whole config
+- `pve-exporter.yaml` -- Deployment + Service. Its whole config
   (`pve.yml`) is just the Proxmox API token, so it lives entirely in the
   Secret (`secrets/pve-token.sops.yaml`) rather than splitting token vs.
   non-secret config across a ConfigMap + Secret.
-- `03-grafana.yaml` -- ConfigMap (datasource + dashboard-provider configs)
+- `grafana.yaml` -- ConfigMap (datasource + dashboard-provider configs)
   + PVC (1Gi) + Deployment + NodePort Service (`:30300`).
 - `alerting/` + `secrets/grafana-discord.sops.yaml` -- Grafana alert rules,
   Discord contact point, webhook URL. See [Alerting](#alerting).
-- `04-dashboard-configmap.yaml` -- the EDHRec dashboard JSON, copied from
+- `dashboard-configmap.yaml` -- the EDHRec dashboard JSON, copied from
   `ansible/roles/docker_services/files/edhrec-grafana-dashboard.json`
   (itself from the magic app's own repo). **Now auto-provisioned** --
   the docker-compose version required manually clicking through Grafana's
   UI to import it (see that file's neighboring `files/README.md`); here it
-  loads automatically on every start via `03-grafana.yaml`'s
+  loads automatically on every start via `grafana.yaml`'s
   `dashboard-provider.yaml`. Re-copy from the magic repo by hand if it's
   updated there -- no sync automation for that.
   - The dashboard's "App Logs" panel (datasource `uid: loki`) won't work --
@@ -91,7 +91,7 @@ Access Grafana at `http://<k3s-node-ip>:30300` -- first login is Grafana's
 own default (`admin`/`admin`, forces a password change), same fresh-start
 experience as any new Grafana install. Prometheus itself is ClusterIP-only
 today (no direct LAN access) -- ordinarily reached through Grafana's
-datasource; add a NodePort to `01-prometheus.yaml`'s Service if direct
+datasource; add a NodePort to `prometheus.yaml`'s Service if direct
 access is ever needed.
 
 ## Alerting

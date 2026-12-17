@@ -23,7 +23,7 @@ directly and show them offline while asleep. To keep one awake, annotate
 its Service `mc-router.itzg.me/autoScaleDown: "false"`.
 
 Public DNS for all three is the DDNS updater in
-`kubernetes/apps/minecraft/06-public-dns.yaml` (one A record per name to
+`kubernetes/apps/minecraft/public-dns.yaml` (one A record per name to
 the WAN IP, DNS-only).
 
 Java only. Bedrock (UDP) can't be routed by hostname, which is why

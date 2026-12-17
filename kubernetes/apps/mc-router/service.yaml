@@ -3,7 +3,7 @@
 # k3s's built-in ServiceLB (same mechanism as svclb-traefik), which binds
 # 25565 on the k3s node itself -- players reach it via the router's
 # 25565 port forward to 10.100.10.12, using whichever hostname picks
-# their server (see 01-deployment.yaml's MAPPING).
+# their server (see deployment.yaml's MAPPING).
 #
 # This is the only thing that should hold :25565 on the node; the
 # servers themselves are ClusterIP.

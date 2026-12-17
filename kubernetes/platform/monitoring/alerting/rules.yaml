@@ -1,5 +1,5 @@
 # "Is an app down?" rules, all from kube-state-metrics / Prometheus's own
-# `up` series (01-prometheus.yaml, 06-kube-state-metrics.yaml). Every rule
+# `up` series (prometheus.yaml, kube-state-metrics.yaml). Every rule
 # returns one series per workload, so each alert carries `namespace` plus
 # `deployment` / `statefulset` / `pod` / `job` labels.
 #
@@ -10,7 +10,7 @@
 # gives a cold Minecraft start (world load, plugin init) time to finish.
 #
 # datasourceUid is `mimir` -- that's this repo's Prometheus datasource uid
-# (see 03-grafana.yaml for why it isn't `prometheus`).
+# (see grafana.yaml for why it isn't `prometheus`).
 apiVersion: 1
 groups:
   - orgId: 1
@@ -135,7 +135,7 @@ groups:
             model:
               refId: A
               instant: true
-              # job!="pve": 02-pve-exporter.yaml is commented out of
+              # job!="pve": pve-exporter.yaml is commented out of
               # kustomization.yaml, so that target is down by design.
               # Drop this filter once pve-exporter is deployed.
               expr: up{job!="pve"}

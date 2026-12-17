@@ -1,6 +1,6 @@
 # No external-dns annotations -- DNS comes from the *.spicyfajitas.com
-# tunnel wildcard (kubernetes/platform/cloudflared/02-wildcard-dns.yaml),
-# same as kubernetes/apps/magic/04-ingress.yaml. Tried monitoring's
+# tunnel wildcard (kubernetes/platform/cloudflared/wildcard-dns.yaml),
+# same as kubernetes/apps/magic/ingress.yaml. Tried monitoring's
 # external-dns-managed + tunnel `target` pattern first (2026-11): the
 # running external-dns ignores the target annotation and publishes the
 # Ingress's LAN address (10.100.10.12) as an unproxied A record instead.

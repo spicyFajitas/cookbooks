@@ -2,10 +2,10 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - 00-namespace.yaml
-  - 01-pvc.yaml
-  - 02-meilisearch.yaml
-  - 03-chrome.yaml
-  - 04-deployment.yaml
-  - 05-ingress.yaml
-  - 06-karakeep.sops.yaml
+  - namespace.yaml
+  - pvc.yaml
+  - meilisearch.yaml
+  - chrome.yaml
+  - deployment.yaml
+  - ingress.yaml
+  - karakeep.sops.yaml

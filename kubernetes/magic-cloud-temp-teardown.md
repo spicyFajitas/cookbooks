@@ -111,7 +111,7 @@ single worker node, and every PVC on it -- including `monitoring`'s
 metrics is expected/fine, same disposable-cache reasoning as `magic`'s
 data. Losing `grafana-data` means losing anything not provisioned as code
 (a changed admin password, any dashboard/alert created by hand in the UI
-rather than added to `04-dashboard-configmap.yaml`) -- both dashboards
+rather than added to `dashboard-configmap.yaml`) -- both dashboards
 shipped in that ConfigMap reprovision automatically on k3s regardless, so
 only genuinely ad-hoc UI changes are at risk. Check before destroying if
 that matters.
@@ -124,11 +124,11 @@ previously did in the same file.
 **Not destroyed, and shouldn't be -- all portability fixes proven by
 actually running on a second real cluster, not DOKS-specific hacks:**
 
-- `kubernetes/apps/magic/01-pvc.yaml` and
-  `kubernetes/platform/monitoring/{01-prometheus,03-grafana}.yaml`'s
+- `kubernetes/apps/magic/pvc.yaml` and
+  `kubernetes/platform/monitoring/{prometheus,grafana}.yaml`'s
   removed `storageClassName` -- works on any cluster's own default
   StorageClass. Keep as-is.
-- `01-prometheus.yaml`/`03-grafana.yaml`'s `securityContext.fsGroup` --
+- `prometheus.yaml`/`grafana.yaml`'s `securityContext.fsGroup` --
   fixes a real permission-denied crash-loop that only surfaced on DOKS's
   actual `do-block-storage` CSI driver (k3s's `local-path` had been
   silently masking the same ownership mismatch). Keep as-is.
@@ -147,7 +147,7 @@ actually running on a second real cluster, not DOKS-specific hacks:**
   nothing to fix, just confirm they're back to rendering real data now
   that `homepage` is on k3s again.
 - `monitoring`'s `pve` (Proxmox) Prometheus target was disabled for the
-  same reason (`02-pve-exporter.yaml` commented out of
+  same reason (`pve-exporter.yaml` commented out of
   `kubernetes/platform/monitoring/kustomization.yaml`) -- uncomment it and
   reapply once back on k3s with real Proxmox/LAN access again.
 - `monitoring` itself needs no manual redeploy step on k3s -- `root.yaml`

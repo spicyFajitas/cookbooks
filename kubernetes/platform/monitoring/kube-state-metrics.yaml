@@ -3,7 +3,7 @@
 # together, otherwise unmodified. Exposes Kubernetes *object state*
 # metrics (pod phase, deployment replica counts, restarts, node
 # conditions, ...) for Prometheus to scrape -- distinct from cAdvisor
-# (01-prometheus.yaml's kubernetes-cadvisor job), which gives actual
+# (prometheus.yaml's kubernetes-cadvisor job), which gives actual
 # container resource *usage* (CPU/memory), not object state.
 apiVersion: v1
 automountServiceAccountToken: false

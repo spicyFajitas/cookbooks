@@ -13,20 +13,20 @@ load-balance across every connector on one tunnel). Source repo:
 Kustomize-managed (`kustomization.yaml`) -- see `kubernetes/apps/_template/`
 for the pattern this follows if you're scaffolding a new app:
 
-- `00-namespace.yaml`
-- `01-pvc.yaml` -- `cache/` and `output/` from the app, on k3s's built-in
+- `namespace.yaml`
+- `pvc.yaml` -- `cache/` and `output/` from the app, on k3s's built-in
   `local-path` StorageClass. Fine for a single-node cluster; move to NFS
   (TrueNAS, per `.claude-plan.md`'s storage plan) if this ever needs to
   survive a node rebuild or scale beyond one replica. Losing this data
   isn't a real incident either way -- it's just re-fetched from
   EDHRec/Scryfall.
-- `02-deployment.yaml` -- 1 replica (RWO PVCs + a UI don't benefit from HA
+- `deployment.yaml` -- 1 replica (RWO PVCs + a UI don't benefit from HA
   here), health probes on Streamlit's built-in `/_stcore/health`.
-- `03-service.yaml` -- two Services: `edhrec-analyzer` (ClusterIP, what the
+- `service.yaml` -- two Services: `edhrec-analyzer` (ClusterIP, what the
   Ingress routes to) and `edhrec-analyzer-metrics` (NodePort `:30852` --
   the external homelab Prometheus scrapes the node IP:port directly, see
   `ansible/roles/docker_services/templates/grafana/prometheus.yml.j2`).
-- `04-ingress.yaml` -- `magic.spicyfajitas.com` (production) and
+- `ingress.yaml` -- `magic.spicyfajitas.com` (production) and
   `magic-k3s.spicyfajitas.com` (kept as a secondary host for direct-to-cluster
   testing that doesn't depend on Cloudflare's edge). No
   `external-dns-managed` annotation -- DNS for both is handled by

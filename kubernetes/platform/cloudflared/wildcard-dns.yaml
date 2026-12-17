@@ -1,4 +1,4 @@
-# The tunnel's Public Hostname route (01-deployment.yaml's readme, "*" /
+# The tunnel's Public Hostname route (deployment.yaml's readme, "*" /
 # spicyfajitas.com -> Traefik) is a *routing* rule inside Cloudflare's
 # tunnel config -- it does NOT itself create a DNS record. Found 2026-07
 # migrating homepage: magic.spicyfajitas.com resolved fine (it has its own

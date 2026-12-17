@@ -66,7 +66,7 @@ itself needs to know about.
 ## Argo CD UI
 
 <https://argocd.spicyfajitas.com> (LAN-only, not on the public wildcard
-route -- see `kubernetes/platform/argocd/01-ingress.yaml`). Login `admin` /
+route -- see `kubernetes/platform/argocd/ingress.yaml`). Login `admin` /
 initial password from:
 
 ```bash

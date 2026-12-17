@@ -30,8 +30,8 @@ transition everything from Docker to k3s" goal. Migrated 2026-07.
 Kustomize-managed (`kustomization.yaml`) -- see `kubernetes/apps/_template/`
 for the pattern this follows if you're scaffolding a new app:
 
-- `00-namespace.yaml`
-- `01-configmap.yaml` -- `services.yaml`, `bookmarks.yaml`, `widgets.yaml`,
+- `namespace.yaml`
+- `configmap.yaml` -- `services.yaml`, `bookmarks.yaml`, `widgets.yaml`,
   ported from `ansible/roles/docker_services/templates/homepage/*.yaml.j2`.
   Secret values that used to be Jinja2 vars (`{{ proxmox_api_key }}` etc)
   are now homepage's own `{{HOMEPAGE_VAR_x}}` substitution syntax, resolved
@@ -40,17 +40,17 @@ for the pattern this follows if you're scaffolding a new app:
   Editing this ConfigMap doesn't auto-restart the pod (no configMapGenerator
   here, to keep one pattern with the rest of `kubernetes/apps/`) --
   `kubectl -n homepage rollout restart deployment/homepage` after a change.
-- `02-deployment.yaml` -- port 3000, `envFrom` the `homepage-vars` Secret
+- `deployment.yaml` -- port 3000, `envFrom` the `homepage-vars` Secret
   (below), config mounted from the ConfigMap at `/app/config`,
   `serviceAccountName: homepage` for Kubernetes auto-discovery (RBAC in
-  `05-rbac.yaml`). No `docker.sock` mount (unlike the old docker-compose
+  `rbac.yaml`). No `docker.sock` mount (unlike the old docker-compose
   version) -- nothing here uses Docker auto-discovery, and k3s nodes run
   containerd anyway. Health probes hit `/api/healthcheck` with an explicit
   `Host` header override matching the public hostname, since
   `HOMEPAGE_ALLOWED_HOSTS` would otherwise reject kubelet's pod-IP probe
   requests with a 403 and the pod would never go Ready.
-- `03-service.yaml` -- ClusterIP, port 3000.
-- `04-ingress.yaml` -- `homepage.spicyfajitas.com`. Has its own
+- `service.yaml` -- ClusterIP, port 3000.
+- `ingress.yaml` -- `homepage.spicyfajitas.com`. Has its own
   `external-dns-managed: "true"` record (see the file's own comment for
   why, and `kubernetes/platform/external-dns/readme.md`'s "Opting an
   Ingress/Service in" for the `target`/`cloudflare-proxied` annotations
@@ -59,8 +59,8 @@ for the pattern this follows if you're scaffolding a new app:
   can view live Proxmox/Uptime-Kuma stats; the admin UIs it links to
   (Proxmox, TrueNAS, Cockpit) stay LAN-only regardless, since those are
   plain LAN IPs unreachable from outside.
-- `05-rbac.yaml` -- ServiceAccount + ClusterRole + ClusterRoleBinding for
-  Kubernetes auto-discovery (`kubernetes.yaml` in `01-configmap.yaml`:
+- `rbac.yaml` -- ServiceAccount + ClusterRole + ClusterRoleBinding for
+  Kubernetes auto-discovery (`kubernetes.yaml` in `configmap.yaml`:
   `mode: cluster`, `ingress: true`). Cluster-scoped by necessity (needs
   read access to Ingresses in every namespace, not just `homepage`'s own)
   -- the only cluster-scoped resources anywhere under `kubernetes/apps/`.
@@ -72,7 +72,7 @@ for the pattern this follows if you're scaffolding a new app:
 
 Any app's Ingress can opt in and show up on the dashboard automatically,
 above the static `services.yaml` entries -- no homepage-side config needed
-per app. See `kubernetes/apps/magic/04-ingress.yaml` for a real, working
+per app. See `kubernetes/apps/magic/ingress.yaml` for a real, working
 example:
 
 ```yaml

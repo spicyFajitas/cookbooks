@@ -78,7 +78,7 @@ spec:
           ports:
             - name: minecraft
               containerPort: 25565
-            # Geyser's Bedrock listener (04-bedrock-service.yaml).
+            # Geyser's Bedrock listener (bedrock-service.yaml).
             - name: bedrock
               containerPort: 19132
               protocol: UDP

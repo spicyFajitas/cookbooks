@@ -2,7 +2,7 @@
 # letsencrypt-dns-staging) while debugging Ingress/DNS-01 issues, so retries
 # don't count against the production endpoint's rate limits. Staging certs
 # aren't browser-trusted (self-signed root), so switch back to
-# `letsencrypt-dns` (01-clusterissuer.yaml) once things actually work.
+# `letsencrypt-dns` (clusterissuer.yaml) once things actually work.
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
 metadata:

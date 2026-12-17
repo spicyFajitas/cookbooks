@@ -1,7 +1,7 @@
 # loki (+ Alloy)
 
 Closes the last gap from the original monitoring migration: the EDHRec
-dashboard's "App Logs" panel (`kubernetes/platform/monitoring/04-dashboard-configmap.yaml`)
+dashboard's "App Logs" panel (`kubernetes/platform/monitoring/dashboard-configmap.yaml`)
 has referenced a `loki` datasource since it was first copied from the
 magic app's own repo, but nothing provided one until now.
 
@@ -17,7 +17,7 @@ magic app's own repo, but nothing provided one until now.
   without it) and `write`/`read`/`backend` all default to `replicas: 3`
   regardless of `deploymentMode`, so `SingleBinary` mode requires
   explicitly zeroing those out or the chart also hard-fails.
-- `02-alloy.yaml` -- ServiceAccount + ClusterRole + ClusterRoleBinding +
+- `alloy.yaml` -- ServiceAccount + ClusterRole + ClusterRoleBinding +
   ConfigMap (the actual `.alloy` config) + Deployment + Service. Ships
   container logs to Loki using `loki.source.kubernetes`, which tails logs
   through the Kubernetes API server (the same mechanism `kubectl logs`
@@ -27,7 +27,7 @@ magic app's own repo, but nothing provided one until now.
   to miss -- `pods` get/list/watch alone only sees metadata, actually
   reading log content needs that subresource explicitly.
 
-`kubernetes/platform/monitoring/03-grafana.yaml`'s datasource
+`kubernetes/platform/monitoring/grafana.yaml`'s datasource
 provisioning was updated alongside this -- `uid: loki` there matches what
 the dashboard JSON already hardcodes, same reasoning as the `mimir` uid
 for Prometheus.
@@ -43,7 +43,7 @@ helm install loki grafana/loki \
   -f values.yaml \
   --wait --timeout 180s
 
-kubectl apply -f 02-alloy.yaml
+kubectl apply -f alloy.yaml
 ```
 
 Once committed and pushed, Argo CD's `loki`/`loki-config` Applications

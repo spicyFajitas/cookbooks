@@ -6,7 +6,7 @@ operator. The k8s side doesn't need storage built for it: k8up mounts each
 PVC in a backup Job and pushes it with restic.
 
 - **What gets backed up:** every PVC in a namespace that has a `Schedule` in
-  `01-schedules.yaml`, unless the PVC is annotated `k8up.io/backup: "false"`.
+  `schedules.yaml`, unless the PVC is annotated `k8up.io/backup: "false"`.
   Each namespace has its own bucket and restic repository, `k8up-<namespace>`.
 - **Postgres** (speedtest-tracker) is backed up with `pg_dump` through the
   pod annotation `k8up.io/backupcommand`, not as raw files.

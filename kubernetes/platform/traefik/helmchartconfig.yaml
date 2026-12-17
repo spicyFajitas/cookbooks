@@ -19,7 +19,7 @@ spec:
   valuesContent: |-
     logs:
       access:
-        # JSON to stdout -> Alloy (kubernetes/platform/loki/02-alloy.yaml)
+        # JSON to stdout -> Alloy (kubernetes/platform/loki/alloy.yaml)
         # already ships every pod's logs to Loki, so these land there with
         # no extra plumbing. Query with `{namespace="kube-system",
         # container="traefik"} | json`.
@@ -46,7 +46,7 @@ spec:
         # k3s already runs Traefik with --metrics.prometheus=true on :9100,
         # but no Service exposes that port. This adds a ClusterIP
         # `traefik-metrics` Service so Prometheus can use a static target
-        # (kubernetes/platform/monitoring/01-prometheus.yaml's `traefik`
+        # (kubernetes/platform/monitoring/prometheus.yaml's `traefik`
         # job), same style as every other scrape job there.
         service:
           enabled: true

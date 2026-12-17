@@ -41,7 +41,7 @@ kubectl apply -f kubernetes/platform/external-dns/secrets/cloudflare-api-token.s
 helm repo add external-dns https://kubernetes-sigs.github.io/external-dns/ --force-update
 helm repo update external-dns
 
-kubectl apply -f 00-namespace.yaml
+kubectl apply -f namespace.yaml
 
 helm install external-dns external-dns/external-dns \
   --namespace external-dns \
@@ -56,7 +56,7 @@ helm install external-dns external-dns/external-dns \
 `DNSEndpoint` object declare an exact DNS record with no backing
 Ingress/Service. Used for exactly one thing right now: the
 `*.spicyfajitas.com` wildcard tunnel record
-(`kubernetes/platform/cloudflared/02-wildcard-dns.yaml`). Same
+(`kubernetes/platform/cloudflared/wildcard-dns.yaml`). Same
 `annotationFilter` opt-in applies to it (needs
 `external-dns-managed: "true"` on the `DNSEndpoint` itself).
 
@@ -84,7 +84,7 @@ LoadBalancer IP (a private `10.x` address) and creates an unproxied `A`
 record pointing at it -- resolves fine on the LAN, completely unreachable
 from the public internet, since Cloudflare's edge can't dial a private IP
 regardless of proxy status. Found 2026-07 the hard way migrating
-`kubernetes/apps/homepage/`: see that app's `04-ingress.yaml` for a real,
+`kubernetes/apps/homepage/`: see that app's `ingress.yaml` for a real,
 working example.
 
 ```yaml

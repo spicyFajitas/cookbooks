@@ -48,7 +48,7 @@ If a tool isn't installed, say the check was skipped.
 - One namespace per app, named after its directory. `kustomization.yaml` sets the namespace and the `app: <name>` label and selectors.
 - Ingress: `ingressClassName: traefik`, annotation `cert-manager.io/cluster-issuer: letsencrypt-dns`, host `<name>.spicyfajitas.com`.
 - PVCs omit `storageClassName`.
-- Backups: a namespace with data worth keeping needs a `Schedule` in `kubernetes/platform/k8up/01-schedules.yaml`. Annotate rebuildable PVCs `k8up.io/backup: "false"`. Back up Postgres with a `k8up.io/backupcommand` pod annotation.
+- Backups: a namespace with data worth keeping needs a `Schedule` in `kubernetes/platform/k8up/schedules.yaml`. Annotate rebuildable PVCs `k8up.io/backup: "false"`. Back up Postgres with a `k8up.io/backupcommand` pod annotation.
 
 ## Adding a new Kubernetes app
 
@@ -61,7 +61,7 @@ If a tool isn't installed, say the check was skipped.
 
 ## Secrets workflow
 
-- Kubernetes app secrets (`SopsSecret`) live at the top level of the app's folder, e.g. `kubernetes/apps/<app>/03-<name>.sops.yaml`, not in a `secrets/` subfolder, and must be listed in the app's `kustomization.yaml` `resources:` so Argo CD applies them.
+- Kubernetes app secrets (`SopsSecret`) live at the top level of the app's folder, e.g. `kubernetes/apps/<app>/<name>.sops.yaml`, not in a `secrets/` subfolder, and must be listed in the app's `kustomization.yaml` `resources:` so Argo CD applies them.
 
 - New secret: write the `SopsSecret` with placeholder values, then `sops --encrypt --in-place <file>`. The maintainer sets real values with `sops <file>`. See `kubernetes/platform/sops-secrets-operator/readme.md`.
 - `kubernetes/platform/k8up/secrets/k8up-global.sops.yaml` is applied by hand.

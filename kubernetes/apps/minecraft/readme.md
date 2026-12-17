@@ -14,10 +14,10 @@ The other two servers on the cluster are their own apps:
 Geyser + Floodgate let Bedrock players (Xbox, phone, Windows Bedrock)
 join this server only, on UDP 19132 at the same hostname. That port
 skips mc-router, so this server is excluded from scale-to-zero (the
-`autoScaleDown: "false"` annotation in `03-service.yaml`) and stays up.
+`autoScaleDown: "false"` annotation in `service.yaml`) and stays up.
 
 - Router: forward **UDP 19132** to 10.100.10.12 (ServiceLB, see
-  `04-bedrock-service.yaml`), next to the existing TCP 25565 forward.
+  `bedrock-service.yaml`), next to the existing TCP 25565 forward.
 - Whitelist: Bedrock players have their own UUIDs, so they're added from
   the console with `/fwhitelist add <gamertag>` (floodgate), not via the
   `WHITELIST` env. `EXISTING_WHITELIST_FILE: MERGE` keeps them.
@@ -30,6 +30,6 @@ skips mc-router, so this server is excluded from scale-to-zero (the
   `plugins/Geyser-Spigot/extensions/mcxboxbroadcast/` on the PVC. Players
   add that account as a friend; it friends them back automatically.
 
-`06-public-dns.yaml` is the DDNS updater for **all** Minecraft hostnames,
+`public-dns.yaml` is the DDNS updater for **all** Minecraft hostnames,
 not just this server's -- it lives here for history, see mc-router's
 readme for the full hostname list.

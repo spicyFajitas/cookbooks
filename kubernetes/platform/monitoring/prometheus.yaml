@@ -52,14 +52,14 @@ data:
         # Ingress backend (`service` label, e.g.
         # magic-edhrec-analyzer-web@kubernetes). The traefik-metrics
         # Service only exists because of
-        # kubernetes/platform/traefik/01-helmchartconfig.yaml; k3s doesn't
+        # kubernetes/platform/traefik/helmchartconfig.yaml; k3s doesn't
         # create one by default.
         scrape_interval: 15s
         static_configs:
           - targets: ['traefik-metrics.kube-system.svc.cluster.local:9100']
       - job_name: 'kube-state-metrics'
         # Kubernetes *object state* (pod phase, deployment replicas,
-        # restarts, node conditions, ...) -- 06-kube-state-metrics.yaml.
+        # restarts, node conditions, ...) -- kube-state-metrics.yaml.
         # clusterIP: None (headless) + a single replica means DNS resolves
         # directly to the one pod IP, no extra service-discovery needed.
         static_configs:
@@ -92,7 +92,7 @@ data:
             replacement: /api/v1/nodes/$1/proxy/metrics/cadvisor
 ---
 # No storageClassName -- deliberately omitted, same reasoning and same
-# real incident as kubernetes/apps/magic/01-pvc.yaml: hardcoded
+# real incident as kubernetes/apps/magic/pvc.yaml: hardcoded
 # `local-path` (k3s's default) left this PVC permanently Pending on the
 # temporary DOKS cluster, which has no StorageClass by that name. Omitting
 # the field lets each cluster use its own default (k3s: local-path, DOKS:

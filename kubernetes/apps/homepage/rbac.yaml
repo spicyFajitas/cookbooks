@@ -1,8 +1,8 @@
-# Kubernetes auto-discovery (kubernetes.yaml in 01-configmap.yaml):
+# Kubernetes auto-discovery (kubernetes.yaml in configmap.yaml):
 # discovered services from annotated Ingress objects across the whole
 # cluster show up above services.yaml's static entries automatically. Adds
 # `gethomepage.dev/enabled: "true"` (+ name/description/icon/group) to an
-# app's own Ingress to opt in -- see kubernetes/apps/magic/04-ingress.yaml
+# app's own Ingress to opt in -- see kubernetes/apps/magic/ingress.yaml
 # for a real example.
 #
 # ClusterRole/ClusterRoleBinding are cluster-scoped by nature (need read

@@ -15,10 +15,10 @@ that k3s merges over its own chart values. Argo CD syncs it via
   public traffic arrives through the tunnel, so it isn't useful.
 - **A `traefik-metrics` Service** (`:9100`) in front of the Prometheus
   metrics k3s already enables, scraped by the `traefik` job in
-  `kubernetes/platform/monitoring/01-prometheus.yaml`.
+  `kubernetes/platform/monitoring/prometheus.yaml`.
 
 Both feed the "Magic Traffic" Grafana dashboard
-(`kubernetes/platform/monitoring/04-dashboard-configmap.yaml`).
+(`kubernetes/platform/monitoring/dashboard-configmap.yaml`).
 
 ## Applying a change
 
