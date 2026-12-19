@@ -125,7 +125,7 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: "{{ .Labels.job }} unreachable"
+          summary: "{{ .Labels.job }} unreachable on {{ if .Labels.node }}{{ .Labels.node }}{{ else }}{{ .Labels.instance }}{{ end }}"
         data:
           - refId: A
             relativeTimeRange:

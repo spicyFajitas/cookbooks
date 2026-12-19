@@ -90,6 +90,11 @@ data:
             regex: (.+)
             target_label: __metrics_path__
             replacement: /api/v1/nodes/$1/proxy/metrics/cadvisor
+          # Every node is scraped via the API server address, so `instance`
+          # is identical (kubernetes.default.svc:443) for all of them.
+          # Expose the node name explicitly so alerts can say which one.
+          - source_labels: [__meta_kubernetes_node_name]
+            target_label: node
 ---
 # No storageClassName -- deliberately omitted, same reasoning and same
 # real incident as kubernetes/apps/magic/pvc.yaml: hardcoded
