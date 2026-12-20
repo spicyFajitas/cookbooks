@@ -1,0 +1,59 @@
+{
+  "distSpecVersion": "1.1.1",
+  "storage": {
+    "rootDirectory": "/var/lib/registry",
+    "gc": true,
+    "gcDelay": "1h",
+    "gcInterval": "24h",
+    "retention": {
+      "delay": "24h",
+      "policies": [
+        {
+          "repositories": ["**"],
+          "deleteUntagged": true,
+          "keepTags": [{ "patterns": [".*"], "pulledWithin": "720h" }]
+        }
+      ]
+    }
+  },
+  "http": {
+    "address": "0.0.0.0",
+    "port": "5000",
+    "compat": ["docker2s2"],
+    "accessControl": {
+      "repositories": {
+        "**": { "anonymousPolicy": ["read"] }
+      }
+    }
+  },
+  "log": { "level": "info" },
+  "extensions": {
+    "search": { "enable": true },
+    "ui": { "enable": true },
+    "sync": {
+      "enable": true,
+      "registries": [
+        {
+          "urls": ["https://registry-1.docker.io"],
+          "onDemand": true, "tlsVerify": true, "preserveDigest": true,
+          "content": [{ "prefix": "**", "destination": "/docker.io" }]
+        },
+        {
+          "urls": ["https://ghcr.io"],
+          "onDemand": true, "tlsVerify": true, "preserveDigest": true,
+          "content": [{ "prefix": "**", "destination": "/ghcr.io" }]
+        },
+        {
+          "urls": ["https://registry.k8s.io"],
+          "onDemand": true, "tlsVerify": true, "preserveDigest": true,
+          "content": [{ "prefix": "**", "destination": "/registry.k8s.io" }]
+        },
+        {
+          "urls": ["https://lscr.io"],
+          "onDemand": true, "tlsVerify": true, "preserveDigest": true,
+          "content": [{ "prefix": "**", "destination": "/lscr.io" }]
+        }
+      ]
+    }
+  }
+}

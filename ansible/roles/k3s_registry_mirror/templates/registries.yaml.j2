@@ -1,0 +1,8 @@
+mirrors:
+{% for registry in k3s_registry_mirror_registries %}
+  {{ registry }}:
+    endpoint:
+      - "{{ k3s_registry_mirror_endpoint }}"
+    rewrite:
+      "^(.*)$": "{{ registry }}/$1"
+{% endfor %}

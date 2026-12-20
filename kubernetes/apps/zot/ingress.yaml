@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: zot
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-dns
+    external-dns-managed: "true"
+    external-dns.kubernetes.io/cloudflare-proxied: "false"
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - zot.spicyfajitas.com
+      secretName: zot-tls
+  rules:
+    - host: zot.spicyfajitas.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: zot
+                port:
+                  name: web
