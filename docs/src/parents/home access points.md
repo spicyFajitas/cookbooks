@@ -1,13 +1,13 @@
-# Home Access Points
+# Home Network
 
-Status lights for router/access points:
+Parents' site (amber) runs all UniFi:
 
-![](../file/tp_link_deco_status_LEDs.png)
+| Device       | Count | Role                                                 |
+| ------------ | :---: | ---------------------------------------------------- |
+| UniFi Express |  1   | Gateway/router. Built-in ad blocking, so no Pi-hole or AdGuard |
+| UniFi Express |  2   | Wi-Fi access points, wired to the backbone           |
+| UniFi U6 Lite |  1   | Wi-Fi access point, wired to the backbone            |
 
-![](../file/tp_link_deco_status_LEDs_2.png)
+The site-to-site link to the homelab is UniFi SD-WAN (Site Magic), configured in the UniFi UI. No Tailscale or WireGuard.
 
-Manual pages:
-
-[Version 4.6](https://www.tp-link.com/us/support/download/deco-m4/v4.6/)
-
-[Version 3](https://www.tp-link.com/us/support/download/deco-m4/v3/)
+The `amber` node plugs into the spare Ethernet port on one of the Expresses.

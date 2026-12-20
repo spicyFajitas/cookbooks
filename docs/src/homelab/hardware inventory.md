@@ -27,7 +27,7 @@ Checked items are currently in use.
 
 | In Use | Host              | Use / Future Plans            |
 | :----: | :---------------- | ----------------------------- |
-|  [ ]   | Thinkcentre M93p  | Proxmox Backup Server         |
+|  [ ]   | Thinkcentre M93p  | amber: k3s agent at parents' site (128GB SSD) |
 |  [X]   | Thinkcentre M93p  | Alma/Rocky                    |
 |  [X]   | Beelink SER5 Mini | Proxmox Virtualization Server |
 

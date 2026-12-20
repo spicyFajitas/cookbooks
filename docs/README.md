@@ -1,23 +1,28 @@
-# fajitaDocs
+# Fajita Docs
 
-## Overview
+## Local preview
 
-This ~~is~~ used to be the repo for my documentation - now it's merged with my main cookbooks repo for a monolithic repo structure! The aim is to keep it up to date with my homelab and to allow others to learn from the publicly hosted docs and config files when they ask about my homelab.
+**Prerequisites:** Python 3 with `venv`. On macOS, install it with `brew install python3`. On Ubuntu, use `sudo apt install python3 python3-venv`.
 
-## Installation
+From the `cookbooks` repository root:
 
-Markdown documentation files are stored in the `cookbooks/docs/src/` folder. Run `docs/bin/setup.sh` to set up a python virtual environment, then run `docs/bin/preview.sh` to view changes locally before pushing to your repo. Both scripts work from any working directory and are tested on macOS and Ubuntu.
+```sh
+./docs/bin/setup.sh    # First run or after requirements change
+./docs/bin/preview.sh  # Start the live-reloading server
+```
 
-`preview.sh` accepts `-c` to clean the build directory first, and `-t <seconds>` to auto-stop the preview server after a timeout.
+Open <http://127.0.0.1:8000/cookbooks/>. Edit Markdown in [`docs/src/`](src/) and the browser will refresh as you save. Press **Ctrl+C** in the terminal to stop the server.
 
-While this is not necessary, it helps save on runtime minutes if your docs website is run through a "freemium" CI pipeline. I.E. I have my website deployed to GitHub Pages through a GitHub Actions CI pipeline. Free GitHub accounts receive 2000 minutes to run GitHub Actions, so viewing changes locally helps cut down on re-running CI just to view a typo change. Running the preview server can also allow you to view changes instantly instead of having to wait for the CI pipeline to finish.
+### Useful options
 
-## Links
+| To… | Run from the repository root |
+| --- | --- |
+| Stop automatically after 10 minutes | `./docs/bin/preview.sh -t 600` |
+| Use port 8001 if 8000 is busy | `./docs/env/bin/mkdocs serve --dirty -f mkdocs.yml -a 127.0.0.1:8001` |
+| Rebuild every page on each save, useful when changing navigation or shared content | `./docs/env/bin/mkdocs serve -f mkdocs.yml` |
 
-[GitHub Actions](https://github.com/features/actions)
+The preview script uses MkDocs’ incremental rebuilds for faster edits. MkDocs builds the preview in a fresh temporary directory each time, so you can skip `preview.sh -c` for routine previews; it runs a separate build before starting the server.
 
-[GitHub Pages](https://pages.github.com/)
+## Published site
 
-[My Docs](https://github.com/spicyFajitas/cookbooks/tree/master/docs)
-
-https://gitmoji.dev/, https://www.conventionalcommits.org/en/v1.0.0/#summary
+[Fajita Docs](https://spicyfajitas.github.io/cookbooks/) is built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) and published to GitHub Pages by the [docs workflow](../.github/workflows/docs.yml).

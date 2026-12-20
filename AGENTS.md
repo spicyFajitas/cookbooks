@@ -70,7 +70,6 @@ If a tool isn't installed, say the check was skipped.
 ## Environment notes
 
 - Cluster: k3s, control-plane node `k3s` (10.100.10.12). Proxmox is 10.100.10.10; the NAS (MinIO, backup target) is 10.100.10.15.
-- Use `KUBECONFIG=~/.kube/k3s-homelab.yaml`; never overwrite `~/.kube/config`.
 - GitHub-hosted CI has no LAN access.
 - `*.spicyfajitas.com` routes through a Cloudflare Tunnel to Traefik, so assume a new Ingress is public. LAN-only hosts need their own record (see `kubernetes/platform/external-dns/readme.md`).
 - Mealie runs on a DigitalOcean droplet at `mealie.adfulton.com`, not in the cluster (`podman/mealie/readme.md`).
