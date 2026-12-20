@@ -1,0 +1,40 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: speedtest-tracker-amber
+
+resources:
+  - ../../../base/speedtest-tracker
+  - namespace.yaml
+  - speedtest-tracker.sops.yaml
+  - podconfig.yaml
+
+patches:
+  - target:
+      kind: Deployment
+    patch: |-
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value:
+          kubernetes.io/hostname: amber
+      - op: add
+        path: /spec/template/spec/tolerations
+        value:
+          - key: site
+            operator: Equal
+            value: parents
+            effect: NoSchedule
+  - path: patch-env.yaml
+  - target:
+      kind: Service
+      name: speedtest-tracker
+    patch: |-
+      - op: replace
+        path: /spec/type
+        value: NodePort
+      - op: add
+        path: /spec/externalTrafficPolicy
+        value: Local
+      - op: add
+        path: /spec/ports/0/nodePort
+        value: 30802

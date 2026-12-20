@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: zot-homelab
+  name: zot
   annotations:
     k8up.io/backup: "false"
 spec:

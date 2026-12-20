@@ -1,4 +1,6 @@
-# AI Models Around $20 a Month
+# AI Hosted
+
+AI Models Around $20 a Month
 
 Quick picks for U.S. personal subscriptions, checked December 20, 2026. Included models are subject to plan limits, and the picker can vary during rollouts.
 

@@ -1,0 +1,10 @@
+# secrets/speedtest-tracker.sops.yaml deliberately NOT listed -- applied by hand.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: speedtest-tracker
+
+resources:
+  - ../../../base/speedtest-tracker
+  - namespace.yaml
+  - ingress.yaml

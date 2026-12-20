@@ -1,0 +1,14 @@
+apiVersion: k8up.io/v1
+kind: PodConfig
+metadata:
+  name: amber
+spec:
+  template:
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: amber
+      tolerations:
+        - key: site
+          operator: Equal
+          value: parents
+          effect: NoSchedule

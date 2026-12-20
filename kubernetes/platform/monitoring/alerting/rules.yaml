@@ -192,3 +192,39 @@ groups:
                 - evaluator:
                     type: gt
                     params: [0]
+
+  - orgId: 1
+    name: uptime
+    folder: Kubernetes
+    interval: 1m
+    rules:
+      - uid: amber-probe-failing
+        title: Probe from amber failing
+        condition: C
+        for: 5m
+        noDataState: NoData
+        execErrState: Error
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ .Labels.instance }} unreachable from amber"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: mimir
+            model:
+              refId: A
+              instant: true
+              expr: probe_success{job=~"blackbox-amber-http|blackbox-amber-tcp"}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: lt
+                    params: [1]

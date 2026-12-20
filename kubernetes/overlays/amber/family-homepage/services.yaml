@@ -1,0 +1,13 @@
+- Internet:
+    - Speed Test:
+        icon: speedtest-tracker.png
+        description: Internet speed history
+        href: http://10.100.20.5:30802
+        siteMonitor: http://10.100.20.5:30802
+
+- Recipes:
+    - Mealie:
+        icon: mealie.png
+        description: Recipes and meal planning
+        href: https://mealie.adfulton.com
+        siteMonitor: https://mealie.adfulton.com

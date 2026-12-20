@@ -1,0 +1,8 @@
+- datetime:
+    text_size: xl
+    format:
+      timeStyle: short
+      dateStyle: medium
+- search:
+    provider: duckduckgo
+    target: _blank

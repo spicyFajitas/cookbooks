@@ -13,7 +13,6 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: speedtest-tracker
-  namespace: speedtest-tracker
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-dns
     gethomepage.dev/enabled: "true"

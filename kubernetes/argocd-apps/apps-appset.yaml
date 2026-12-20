@@ -12,6 +12,7 @@ spec:
           - path: kubernetes/apps/*
           - path: kubernetes/apps/_template
             exclude: true
+          - path: kubernetes/overlays/k3s/*
   ignoreApplicationDifferences:
     - jsonPointers:
         - /spec/source/kustomize

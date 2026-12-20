@@ -51,6 +51,14 @@ jobs:
             fi
           done
 
+      - name: Validate per-site overlays
+        run: |
+          set -euo pipefail
+          for dir in kubernetes/overlays/*/*/; do
+            echo "== validating $dir =="
+            kubectl kustomize "$dir" | kubeconform -strict -summary -ignore-missing-schemas
+          done
+
       - name: Validate flat-manifest platform/argocd-apps directories
         run: |
           set -euo pipefail

@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: apps-amber
+  namespace: argocd
+spec:
+  generators:
+    - git:
+        repoURL: https://github.com/spicyFajitas/cookbooks.git
+        revision: HEAD
+        directories:
+          - path: kubernetes/overlays/amber/*
+  ignoreApplicationDifferences:
+    - jsonPointers:
+        - /spec/source/kustomize
+        - /spec/syncPolicy
+  template:
+    metadata:
+      name: "{{path.basename}}-amber"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/spicyFajitas/cookbooks.git
+        targetRevision: main
+        path: "{{path}}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{path.basename}}-amber"
+      syncPolicy:
+        automated: {}
+        syncOptions:
+          - CreateNamespace=true

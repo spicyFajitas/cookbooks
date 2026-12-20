@@ -1,25 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: speedtest-tracker-db
-  namespace: speedtest-tracker
+  name: paperless-db
   labels:
-    app: speedtest-tracker-db
+    app: paperless-db
 spec:
   replicas: 1
   strategy:
-    type: Recreate # RWO PVC, and two postgres processes on one data dir corrupts it
+    type: Recreate
   selector:
     matchLabels:
-      app: speedtest-tracker-db
+      app: paperless-db
   template:
     metadata:
       labels:
-        app: speedtest-tracker-db
+        app: paperless-db
       annotations:
-        # k8up runs this in the pod during the nightly backup and stores
-        # stdout as speedtest-tracker-db.sql in the restic repository.
-        # Restore: `restic dump` that file, then pipe it into psql.
         k8up.io/backupcommand: sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists'
         k8up.io/file-extension: .sql
     spec:
@@ -29,10 +25,6 @@ spec:
       containers:
         - name: postgres
           image: postgres:18
-          # The node's default containerd AppArmor profile blocks signals
-          # between processes inside the container, so crash recovery dies
-          # with "could not signal for checkpoint: Permission denied" and
-          # the pod crash-loops forever (seen 2026-11, Ubuntu 26.04 node).
           securityContext:
             appArmorProfile:
               type: Unconfined
@@ -41,14 +33,14 @@ spec:
               containerPort: 5432
           env:
             - name: POSTGRES_DB
-              value: speedtest_tracker
+              value: paperless
             - name: POSTGRES_USER
-              value: speedy
+              value: paperless
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: speedtest-tracker
-                  key: DB_PASSWORD
+                  name: paperless-ngx
+                  key: PAPERLESS_DBPASS
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql
@@ -60,30 +52,27 @@ spec:
               memory: 512Mi
           readinessProbe:
             exec:
-              command: ["pg_isready", "-U", "speedy", "-d", "speedtest_tracker"]
+              command: ["pg_isready", "-U", "paperless", "-d", "paperless"]
             initialDelaySeconds: 5
             periodSeconds: 10
           livenessProbe:
             exec:
-              command: ["pg_isready", "-U", "speedy", "-d", "speedtest_tracker"]
+              command: ["pg_isready", "-U", "paperless", "-d", "paperless"]
             initialDelaySeconds: 30
             periodSeconds: 20
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: speedtest-tracker-db
+            claimName: paperless-db
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: speedtest-tracker-db
-  namespace: speedtest-tracker
-  labels:
-    app: speedtest-tracker-db
+  name: paperless-db
 spec:
   type: ClusterIP
   selector:
-    app: speedtest-tracker-db
+    app: paperless-db
   ports:
     - name: postgres
       port: 5432

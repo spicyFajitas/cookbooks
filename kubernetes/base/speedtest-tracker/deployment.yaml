@@ -23,7 +23,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: speedtest-tracker
-  namespace: speedtest-tracker
   labels:
     app: speedtest-tracker
 spec:

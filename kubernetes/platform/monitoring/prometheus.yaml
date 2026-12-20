@@ -95,6 +95,41 @@ data:
           # Expose the node name explicitly so alerts can say which one.
           - source_labels: [__meta_kubernetes_node_name]
             target_label: node
+      - job_name: 'blackbox-amber-http'
+        # Probes run FROM amber (the parents' ISP), so they catch outages
+        # the in-cluster homelab monitoring can't see. The exporter is
+        # kubernetes/overlays/amber/blackbox-exporter/.
+        metrics_path: /probe
+        params:
+          module: [http_2xx]
+        static_configs:
+          - targets:
+              - https://www.cloudflare.com
+              - https://mealie.adfulton.com
+              - https://homepage.spicyfajitas.com
+        relabel_configs:
+          - source_labels: [__address__]
+            target_label: __param_target
+          - source_labels: [__param_target]
+            target_label: instance
+          - target_label: __address__
+            replacement: blackbox-exporter.blackbox-exporter-amber.svc.cluster.local:9115
+      - job_name: 'blackbox-amber-tcp'
+        metrics_path: /probe
+        params:
+          module: [tcp_connect]
+        static_configs:
+          - targets:
+              # Homelab control plane and NAS over the UniFi SD-WAN link.
+              - 10.100.10.12:6443
+              - 10.100.10.15:30320
+        relabel_configs:
+          - source_labels: [__address__]
+            target_label: __param_target
+          - source_labels: [__param_target]
+            target_label: instance
+          - target_label: __address__
+            replacement: blackbox-exporter.blackbox-exporter-amber.svc.cluster.local:9115
 ---
 # No storageClassName -- deliberately omitted, same reasoning and same
 # real incident as kubernetes/apps/magic/pvc.yaml: hardcoded

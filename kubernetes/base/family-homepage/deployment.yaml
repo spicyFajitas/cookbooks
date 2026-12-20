@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: family-homepage
+  labels:
+    app: family-homepage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: family-homepage
+  template:
+    metadata:
+      labels:
+        app: family-homepage
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: homepage
+          image: ghcr.io/gethomepage/homepage:v2.10.0
+          ports:
+            - name: web
+              containerPort: 3000
+          env:
+            - name: HOMEPAGE_ALLOWED_HOSTS
+              value: localhost:3000
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+            - name: config-map
+              mountPath: /app/config/services.yaml
+              subPath: services.yaml
+            - name: config-map
+              mountPath: /app/config/bookmarks.yaml
+              subPath: bookmarks.yaml
+            - name: config-map
+              mountPath: /app/config/widgets.yaml
+              subPath: widgets.yaml
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              memory: 384Mi
+          livenessProbe:
+            tcpSocket:
+              port: web
+            periodSeconds: 30
+          readinessProbe:
+            tcpSocket:
+              port: web
+            periodSeconds: 10
+      volumes:
+        - name: config
+          emptyDir: {}
+        - name: config-map
+          configMap:
+            name: family-homepage-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: family-homepage
+spec:
+  type: ClusterIP
+  selector:
+    app: family-homepage
+  ports:
+    - name: web
+      port: 3000
+      targetPort: web

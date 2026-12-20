@@ -50,6 +50,8 @@ spec:
     namespace: k8up
   syncPolicy:
     automated: {}
+    retry:
+      limit: 5
     syncOptions:
       # Schedules need k8up's CRDs, which the other Application installs.
       # Without this, the first sync fails its dry run until they exist.

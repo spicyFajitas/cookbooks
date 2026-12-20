@@ -19,7 +19,7 @@
   changed_when: true
 
 - name: Wait for the k3s node to be Ready
-  ansible.builtin.command: "{{ k3s_install_bin }} kubectl wait --for=condition=Ready node --all --timeout=180s"
+  ansible.builtin.command: "{{ k3s_install_bin }} kubectl wait --for=condition=Ready node/{{ ansible_facts['hostname'] }} --timeout=180s"
   changed_when: false
 
 - name: Wait for the node token to be written

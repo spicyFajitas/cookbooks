@@ -1,4 +1,6 @@
-# Local AI Assistant Setup (MacBook Air M4)
+# AI
+
+Local AI assistant setup (MacBook Air M4)
 
 For hosted models, see [AI Models Around $20 a Month](ai-models.md).
 
