@@ -86,13 +86,23 @@ starts the server.
 
 ### Postgres (speedtest-tracker)
 
-Use restic directly. The password is in the `k8up-global` Secret.
+Use restic directly from a private recovery directory outside this repo.
+The password is in the `k8up-global` Secret. Choose a known-good snapshot
+from before the incident and verify the dump path with `restic ls`. Test
+against an isolated database first. The dump includes `DROP` statements.
 
 ```sh
 export RESTIC_REPOSITORY=s3:http://10.100.10.15:30320/k8up-speedtest-tracker
 export RESTIC_PASSWORD=... AWS_ACCESS_KEY_ID=... AWS_SECRET_ACCESS_KEY=...
 restic snapshots
-restic dump latest /speedtest-tracker-postgres.sql > dump.sql
-kubectl -n speedtest-tracker exec -i deploy/speedtest-tracker-db -- \
-  sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < dump.sql
+restic ls "${SNAPSHOT_ID:?Set the verified snapshot ID}"
+umask 077
+restic dump "$SNAPSHOT_ID" "${DUMP_PATH:?Set the SQL path from restic ls}" > dump.sql
+```
+
+After a successful dump, import into a fresh, isolated PostgreSQL database
+with the original database role available. Check the result before cutover.
+
+```sh
+psql -X -v ON_ERROR_STOP=1 --dbname="${TEST_DATABASE:?Set the isolated test database}" -f dump.sql
 ```

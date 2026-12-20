@@ -4,6 +4,8 @@ metadata:
   name: apps
   namespace: argocd
 spec:
+  syncPolicy:
+    preserveResourcesOnDeletion: true
   generators:
     - git:
         repoURL: https://github.com/spicyFajitas/cookbooks.git

@@ -32,6 +32,8 @@ repoServer:
       memory: 512Mi
 
 applicationSet:
+  extraArgs:
+    - --policy=create-update
   resources:
     requests:
       memory: 64Mi

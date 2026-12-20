@@ -5,6 +5,7 @@ metadata:
 spec:
   template:
     spec:
+      containers: []
       nodeSelector:
         kubernetes.io/hostname: amber
       tolerations:

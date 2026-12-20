@@ -91,9 +91,33 @@ traffic fails, check the Flannel backend and its inter-node traffic (UDP
 8472 for VXLAN) over SD-WAN. From the homelab context, confirm
 `kubectl get node amber -o wide` reports `Ready` and the reserved address.
 
-### 3. Layout + zot-amber
-1. Merge. The existing `apps` set updates the homelab source paths in
-   place; `apps-amber` creates the new Applications.
+### 3. Protect existing workloads before moving paths
+
+1. Deploy the controller policy and both ApplicationSet safeguards **before**
+   moving any directories. Check the running controller for `--policy=create-update`
+   and both sets for `preserveResourcesOnDeletion: true`. The controller will
+   leave obsolete Applications in place for manual review. Disabling automated
+   pruning alone does not prevent ApplicationSet deletion. Existing Applications
+   may still have deletion finalizers; never delete them to force a refresh.
+
+   ```sh
+   kubectl -n argocd get pods -l app.kubernetes.io/name=argocd-applicationset-controller \
+     -o custom-columns='POD:.metadata.name,READY:.status.containerStatuses[*].ready,ARGS:.spec.containers[*].args'
+   kubectl -n argocd get applicationsets -o custom-columns='SET:.metadata.name,PRESERVE:.spec.syncPolicy.preserveResourcesOnDeletion'
+   ```
+
+   Verify a restorable backup. Record the Application UID, namespace UID, PVC
+   UIDs and bound PV names before and after each move. Keep the same generator,
+   basename, namespace and claim names. Stop if any UID or volume changes.
+   A new claim with the same name can bind to an empty volume.
+
+   ```sh
+   app=speedtest-tracker
+   kubectl -n argocd get applications.argoproj.io "$app" -o custom-columns='UID:.metadata.uid,PATH:.spec.source.path,SYNC:.status.sync.status,HEALTH:.status.health.status'
+   kubectl get namespace "$app" -o custom-columns='UID:.metadata.uid'
+   kubectl -n "$app" get pvc -o custom-columns='NAME:.metadata.name,UID:.metadata.uid,PV:.spec.volumeName,PHASE:.status.phase'
+   ```
+
 2. Check `argocd app diff zot` and `speedtest-tracker`: expect the Service
    selector in zot to gain `site: homelab`, nothing else.
 3. Confirm amber zot is Ready in `zot-amber` and that `/v2/` responds on
@@ -101,8 +125,19 @@ traffic fails, check the Flannel backend and its inter-node traffic (UDP
    `ansible-playbook -i inventory/static.yml site.yml --tags k3s-registry-mirror --limit amber`
    (restarts `k3s-agent` on amber).
 4. Rollback: restore amber's prior registry configuration before removing
-   its mirror deployment. If reverting only the homelab paths, the existing
-   ApplicationSet updates the same Applications back to their old paths.
+   its mirror deployment. Revert path moves separately from controller
+   safeguards. A Git revert cannot recover deleted storage.
+
+#### Speedtest recovery after claim replacement
+
+Keep the application offline until recovery is verified. Before the next
+scheduled prune, preserve a known-good pre-migration snapshot of
+`k8up-speedtest-tracker` or a separate VM backup. Verify the snapshot contains
+both the config data and a nonempty PostgreSQL dump. Test the restore in
+isolation using the original credentials. Check historical results before
+cutover. The homelab overlay excludes its Secret, so Argo sync alone cannot
+start the service. Restore access under controlled conditions only after the
+data recovery plan is ready. See [K8up recovery](platform/k8up/readme.md#postgres-speedtest-tracker).
 
 ### 4. Observability + backups
 1. Deploy `blackbox-exporter-amber` (automatic) and confirm Prometheus targets
