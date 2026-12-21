@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zot-homelab
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      site: homelab
+  template:
+    metadata:
+      labels:
+        site: homelab
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: k3s
+      containers:
+        - name: zot
+          image: ghcr.io/project-zot/zot:v2.1.24
+          ports:
+            - name: registry
+              containerPort: 5000
+              hostPort: 5000
+          volumeMounts:
+            - name: config
+              mountPath: /etc/zot
+              readOnly: true
+            - name: data
+              mountPath: /var/lib/registry
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
+          startupProbe:
+            tcpSocket:
+              port: registry
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket:
+              port: registry
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: registry
+            periodSeconds: 30
+      volumes:
+        - name: config
+          configMap:
+            name: zot-config
+        - name: data
+          persistentVolumeClaim:
+            claimName: zot-homelab

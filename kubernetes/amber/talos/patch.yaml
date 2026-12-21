@@ -1,0 +1,48 @@
+machine:
+  certSANs:
+    - 192.168.0.2
+  network:
+    hostname: amber
+    interfaces:
+      - deviceSelector:
+          physical: true
+        addresses:
+          - 192.168.0.2/24
+        routes:
+          - network: 0.0.0.0/0
+            gateway: 192.168.0.1
+    nameservers:
+      - 192.168.0.1
+      - 1.1.1.1
+  kubelet:
+    extraMounts:
+      - destination: /var/local-path-provisioner
+        type: bind
+        source: /var/local-path-provisioner
+        options:
+          - bind
+          - rshared
+          - rw
+  registries:
+    mirrors:
+      docker.io:
+        endpoints:
+          - http://192.168.0.2:5000/v2/docker.io
+        overridePath: true
+      ghcr.io:
+        endpoints:
+          - http://192.168.0.2:5000/v2/ghcr.io
+        overridePath: true
+      registry.k8s.io:
+        endpoints:
+          - http://192.168.0.2:5000/v2/registry.k8s.io
+        overridePath: true
+      lscr.io:
+        endpoints:
+          - http://192.168.0.2:5000/v2/lscr.io
+        overridePath: true
+cluster:
+  allowSchedulingOnControlPlanes: true
+  apiServer:
+    certSANs:
+      - 192.168.0.2

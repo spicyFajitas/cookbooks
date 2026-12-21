@@ -55,3 +55,8 @@ ynab.md
 **/__pycache__
 
 *.tgz
+
+# Talos generated configs and kubeconfigs
+_out/
+kubeconfig
+talosconfig

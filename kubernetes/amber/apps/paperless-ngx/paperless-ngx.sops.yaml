@@ -1,0 +1,28 @@
+apiVersion: isindir.github.com/v1alpha3
+kind: SopsSecret
+metadata:
+    name: paperless-ngx
+    namespace: paperless-ngx
+spec:
+    secretTemplates:
+        - name: paperless-ngx
+          stringData:
+            PAPERLESS_DBPASS: ENC[AES256_GCM,data:vPv2bbtLIF4=,iv:aHGk+ieXPA+x2/arxIBrKarKH7rCF0Z2C0bmIztJKgc=,tag:4zOvWHw/ZL9gWieiUoQ+yA==,type:str]
+            PAPERLESS_SECRET_KEY: ENC[AES256_GCM,data:hmebNIif76M=,iv:3PUnq8BfCNRCvi27pzepyWB2HHbfvwkda72vZx0o8p4=,tag:k1Z460yJtf+g2unBWaDi1g==,type:str]
+            PAPERLESS_ADMIN_USER: ENC[AES256_GCM,data:dFu/KV+s6gg=,iv:R7rv1z55yjSRK8CC0wBz0Gf9tIaII3buXwRxWc20fZw=,tag:tirZHLthDGS0zleWn1o6Sg==,type:str]
+            PAPERLESS_ADMIN_PASSWORD: ENC[AES256_GCM,data:6a5mxPIDcJA=,iv:IiSrbAYEcWRbAWOoPd/9PfQ2cagmsV1uh+31sBAjeE0=,tag:nP+vZIJGj41i78ptDMoVSg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBjYzEvdDJCM0hGL0R1VVNp
+            UHp3em9qaVNjcDBrM3k4ZDc0bmcyR0hpTDJnCnZxSHVZMHdXRmNyOWVUMHhONWtq
+            cDNEZ1ZhdmdNVm1WUWQyWG9QeHo0c0EKLS0tIHNMSGF5a3FyNG9FYy9oeGFkekli
+            OG80Z2twbDVQZXp1RXlhaXFmZEcrV0UKq2mT8/4fUMiYFs12jLDHBYGrEDh/drlY
+            PTurQRXwYR6Von+oeBHyawny84ggbG1DjfTxz1WVH/SAc+dIkFSDvw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1a4v9rkhc0lmv9ju0yzsp5gmas7hu982q23jrq4y44dhuqgcsua4qe3wl9x
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-20T07:13:42Z"
+    mac: ENC[AES256_GCM,data:UCNxIDzeWr6GpNrwUbDh7yVd3BjUoRAPfkgqkjSFuVGMpFVuwAA4HDDmcW/qghgf96Kfqn+bYwbFBTCVLdYe5UK+Urp+PBXI5p7unl512H3czSAsU2FMl9+XwIWFKfj3T8B24crB/qxyY3zH29oMolsBYv3ZuBdUibV38w0gEJw=,iv:Dosta1FdiB9sDDiZujSlKd7tsreKOUY9Vcwcbz2Cw5o=,tag:9tFuGhmRbHrdERWXidIkyg==,type:str]
+    version: 3.13.3

@@ -19,7 +19,7 @@
   },
   "kubernetes": {
     "managerFilePatterns": [
-      "/^kubernetes/(apps|base|platform)/.+\\.ya?ml$/"
+      "/^kubernetes/(apps|amber|platform)/.+\\.ya?ml$/"
     ]
   },
   "argocd": {

@@ -1,0 +1,26 @@
+apiVersion: isindir.github.com/v1alpha3
+kind: SopsSecret
+metadata:
+    name: speedtest-tracker
+    namespace: speedtest-tracker
+spec:
+    secretTemplates:
+        - name: speedtest-tracker
+          stringData:
+            DB_PASSWORD: ENC[AES256_GCM,data:9dNFiqCgBvk=,iv:3Zfy6zdpxoHKbGMHatiSfJuxt8Y0g0fkaPWrbsf1u9c=,tag:gZw7lRi46rzQDnIgzf7VmQ==,type:str]
+            APP_KEY: ENC[AES256_GCM,data:rxov03ESMhU=,iv:UheMbNdLBaISlr8D+DCF6VVu1NFQHq+SgmiEOEyNlJQ=,tag:K2oKMivft4u0PRf9wVpbyQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBWQnVSZmdoc3FvQmFPQmx1
+            TGZCeGtJT0tROU95bDVpQmxTYTJNTlkvZzBjCi80VlQ4VThOQ2NjVlh4N2R1SEhY
+            N2lHekQvVzltYUtXY2g5Q0FtcUNKb00KLS0tIElScHk2b1ZmeVRLSzl6Vk9yT3Jv
+            SDJxTzZuSXlWUnpjSW9sK0xKV0RnV3MKKYLOIZLjru3V+An0ANj4HP5XX4Dnja7i
+            wLPEYp6PluFPziPDwRjsk4kEcHDyOYiKeUYgRHtTc9FEeISHwVYGBg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1a4v9rkhc0lmv9ju0yzsp5gmas7hu982q23jrq4y44dhuqgcsua4qe3wl9x
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-20T07:13:25Z"
+    mac: ENC[AES256_GCM,data:xpNbHvvEsbHw3W4K9y94Ia0/R6dpAtb8VT8EnKvfwUjub8LbU9ABOJlUBD5mkKNrdbg6wFT4KI/qPdUonIQEutmSA4asiXAyP8rcuJjxVBQLd37BtGnL2F8hLHXMZiamj6HHaoG+XvTvfvT+SsZu1qmroVPCDS6D9fMkgW4sTpw=,iv:z0lTVQR58Rsh9bL7pUKzSc8pCa2IOyTfm3UKM9sAxHA=,tag:JQxgOLs4YYh0d9qKWytPxw==,type:str]
+    version: 3.13.3
