@@ -18,7 +18,7 @@ Instructions for AI coding agents (Claude Code, Codex, Copilot, etc.) working in
 | `kubernetes/apps/` | Per-app Kustomize dirs. Start new apps from `_template/` |
 | `kubernetes/platform/` | Cluster platform: argocd, traefik, cert-manager, external-dns, cloudflared, monitoring, loki, k8up, sops-secrets-operator, image-updater |
 | `kubernetes/argocd-apps/` | Argo CD `Application`/`ApplicationSet` definitions (app-of-apps via `root.yaml`) |
-| `kubernetes/talos/` | Talos setup notes and patch. The homelab cluster is k3s |
+| `kubernetes/amber/` | Standalone Talos cluster, including setup notes and patches. The homelab cluster is k3s |
 | `terraform/` | `digital_ocean/`, `proxmox/` |
 | `podman/` | Podman/quadlet services (e.g. `mealie/`) |
 | `packer/` | VM image templates for Proxmox |

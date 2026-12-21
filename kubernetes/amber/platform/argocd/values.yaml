@@ -1,0 +1,17 @@
+configs:
+  params:
+    server.insecure: true
+
+server:
+  ingress:
+    enabled: false
+
+applicationSet:
+  extraArgs:
+    - --policy=create-update
+
+dex:
+  enabled: false
+
+notifications:
+  enabled: false

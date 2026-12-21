@@ -1,0 +1,152 @@
+# amber
+
+Standalone single-node Talos Linux cluster at the parents' site (ThinkCentre
+M93p), with its own Argo CD. Nothing depends on the homelab cluster or the
+SD-WAN link, except k8up backups to the NAS.
+
+## Install
+
+Run from the repository root on the parents' LAN. Keep generated credentials
+in the ignored `_out/` directory. Check that the gateway in `talos/patch.yaml`
+matches the LAN (`192.168.0.1`).
+
+1. Boot the Talos v1.14.7 metal ISO. Set `MAINTENANCE_IP` to the address on
+   the console. Confirm the install disk before continuing.
+
+   ```sh
+   MAINTENANCE_IP=192.168.0.2
+   talosctl version --client
+   talosctl get disks --insecure --nodes "$MAINTENANCE_IP"
+   ```
+
+1. For a fresh install, generate credentials and validate the config. The installer patch pins the stock Image Factory metal image to
+   v1.14.7. The two control-plane patches replace the generated hostname, taints and kubelet settings
+   in order. If the first apply was rejected and `_out/` still exists,
+   preserve it with `mv _out "_out-backup-$(date +%s)"` first. For an
+   existing cluster, retain its credentials and skip fresh generation.
+
+   ```sh
+   talosctl gen config amber https://192.168.0.2:6443 --output _out \
+     --talos-version v1.14.7 \
+     --install-disk /dev/sda \
+     --config-patch @kubernetes/amber/talos/installer.yaml \
+     --config-patch-control-plane @kubernetes/amber/talos/remove-defaults.yaml \
+     --config-patch-control-plane @kubernetes/amber/talos/patch.yaml
+   talosctl validate --mode metal --strict --config _out/controlplane.yaml
+   ```
+
+1. After validation passes, apply the config to the maintenance address.
+   This installs Talos on the selected disk and erases its contents.
+
+   ```sh
+   talosctl apply-config --insecure --nodes "$MAINTENANCE_IP" --file _out/controlplane.yaml
+   ```
+
+1. Wait for the node to reboot from disk at `192.168.0.2`. Confirm the
+   server reports v1.14.7 before bootstrapping etcd once.
+
+   ```sh
+   export TALOSCONFIG="$PWD/_out/talosconfig"
+   talosctl config endpoint 192.168.0.2
+   talosctl config node 192.168.0.2
+   talosctl version
+   ```
+
+   ```sh
+   talosctl bootstrap
+   talosctl kubeconfig _out/kubeconfig
+   export KUBECONFIG="$PWD/_out/kubeconfig"
+   ```
+
+1. Confirm that `KUBECONFIG` points to Amber. Bootstrap the operator with
+   Amber's age key before installing Argo CD.
+
+   ```sh
+   kubectl config current-context
+   kubectl apply -f kubernetes/platform/sops-secrets-operator/namespace.yaml
+   kubectl -n sops-secrets-operator create secret generic sops-age-key \
+     --from-file=keys.txt="$HOME/.config/sops/age/amber.txt"
+   ```
+
+1. Install Argo CD, then apply the root app after the manifests reach main:
+
+   ```sh
+   helm repo add argo https://argoproj.github.io/argo-helm
+   helm install argocd argo/argo-cd --version 10.20.12 -n argocd --create-namespace \
+     -f kubernetes/amber/platform/argocd/values.yaml
+   kubectl apply -f kubernetes/amber/argocd-apps/root.yaml
+   ```
+
+1. Argo CD installs the SOPS and K8up operators using the shared platform
+   values. Once the operator Applications have synced, bootstrap the global
+   backup credentials by hand. K8up needs this Secret to start.
+
+   ```sh
+   kubectl wait --for=condition=Established --timeout=180s crd/sopssecrets.isindir.github.com crd/schedules.k8up.io
+   kubectl apply -f kubernetes/amber/platform/k8up/secrets/k8up-global.sops.yaml
+   kubectl -n k8up wait --for=create secret/k8up-global --timeout=180s
+   kubectl -n k8up get pods
+   kubectl get storageclass
+   ```
+
+## Retry a failed installer pull
+
+If the initial install failed pulling `ghcr.io/siderolabs/installer`, keep
+the existing credentials. Talos 1.14 uses Image Factory. Patch the local
+config and validate it before replacing the original.
+
+```sh
+talosctl machineconfig patch _out/controlplane.yaml \
+  --patch @kubernetes/amber/talos/installer.yaml \
+  --output _out/controlplane-fixed.yaml &&
+talosctl validate --mode metal --strict --config _out/controlplane-fixed.yaml &&
+mv _out/controlplane-fixed.yaml _out/controlplane.yaml
+```
+
+If the console still shows maintenance mode, repeat the install step using
+the current maintenance IP. If the node already accepted the config and
+requires authentication, use the original client credentials instead.
+
+```sh
+export TALOSCONFIG="$PWD/_out/talosconfig"
+talosctl apply-config --endpoints 192.168.0.2 --nodes 192.168.0.2 --file _out/controlplane.yaml
+```
+
+Continue with bootstrap only after installation and reboot succeed.
+
+## Enable Paperless and Speedtest Tracker
+
+The ApplicationSet excludes both apps during bootstrap. Confirm K8up is
+running, the NAS is reachable and `local-path` is the default StorageClass.
+Edit each app's encrypted placeholders locally before enabling it.
+
+```sh
+export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/amber.txt"
+sops kubernetes/amber/apps/paperless-ngx/paperless-ngx.sops.yaml
+sops kubernetes/amber/apps/speedtest-tracker/speedtest-tracker.sops.yaml
+```
+
+Replace every `CHANGEME`. For a restore, reuse the original database
+passwords and application keys. For a fresh Speedtest Tracker install,
+use a Laravel `APP_KEY` with the `base64:` prefix and 32 random bytes
+encoded as base64. Remove only the ready app's path and `exclude: true`
+pair in `argocd-apps/apps-appset.yaml` alongside its encrypted update.
+Verify the first backup succeeds after sync.
+
+## Layout
+
+- `talos/`: machine config patches.
+- `argocd-apps/`: root app, `apps` ApplicationSet (one Application per `apps/*`
+  directory, namespace = directory name), Argo CD and local-path-provisioner.
+- `apps/<app>/`: plain Kustomize, no shared base.
+- `platform/`: values for cluster components.
+
+## Access
+
+Homepage `192.168.0.2:30801` and Speedtest Tracker `192.168.0.2:30802`. Keep these on trusted networks in UniFi. Paperless is
+ClusterIP only until HTTPS is set up (port-forward `svc/paperless-ngx 8000`).
+
+## Not set up yet
+
+- cert-manager and cloudflared for `spicylab.dev`
+- Monitoring: blackbox-exporter runs, but nothing scrapes it

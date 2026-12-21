@@ -51,10 +51,10 @@ jobs:
             fi
           done
 
-      - name: Validate per-site overlays
+      - name: Validate amber app directories
         run: |
           set -euo pipefail
-          for dir in kubernetes/overlays/*/*/; do
+          for dir in kubernetes/amber/apps/*/; do
             echo "== validating $dir =="
             kubectl kustomize "$dir" | kubeconform -strict -summary -ignore-missing-schemas
           done
@@ -62,5 +62,5 @@ jobs:
       - name: Validate flat-manifest platform/argocd-apps directories
         run: |
           set -euo pipefail
-          find kubernetes/platform kubernetes/argocd-apps -name "*.yaml" ! -name "values.yaml" ! -path "*/alerting/*" -print0 \
+          find kubernetes/platform kubernetes/argocd-apps kubernetes/amber/argocd-apps kubernetes/amber/platform -name "*.yaml" ! -name "values.yaml" ! -path "*/alerting/*" -print0 \
             | xargs -0 kubeconform -strict -summary -ignore-missing-schemas

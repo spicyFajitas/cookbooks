@@ -1,0 +1,38 @@
+---
+# One-off: undo the zot pull-through registry on the homelab k3s node.
+# Delete this file once it has run.
+#
+# Merge the removal of kubernetes/apps/zot first, or the apps ApplicationSet
+# recreates the Application. The zot cache is rebuildable (PVC not backed up).
+#
+#   ansible-playbook -i inventory/static.yml oneoff/remove-zot.yml
+- name: Remove zot and its registry mirror config from the k3s node
+  hosts: k3s_server
+  become: true
+  become_method: ansible.builtin.sudo
+  tasks:
+    - name: Remove the registry mirror config
+      ansible.builtin.file:
+        path: /etc/rancher/k3s/registries.yaml
+        state: absent
+      register: registries_removed
+
+    - name: Restart k3s so containerd drops the mirrors
+      ansible.builtin.systemd_service:
+        name: k3s
+        state: restarted
+      when: registries_removed.changed
+
+    - name: Wait for the k3s node to be Ready
+      ansible.builtin.command: "/usr/local/bin/k3s kubectl wait --for=condition=Ready node/{{ ansible_facts['hostname'] }} --timeout=180s"
+      changed_when: false
+
+    - name: Delete the zot Argo CD Application
+      ansible.builtin.command: "/usr/local/bin/k3s kubectl -n argocd delete application zot --ignore-not-found --wait=true --timeout=300s"
+      register: zot_app
+      changed_when: "'deleted' in zot_app.stdout"
+
+    - name: Delete the zot namespace
+      ansible.builtin.command: "/usr/local/bin/k3s kubectl delete namespace zot --ignore-not-found --wait=true --timeout=300s"
+      register: zot_ns
+      changed_when: "'deleted' in zot_ns.stdout"

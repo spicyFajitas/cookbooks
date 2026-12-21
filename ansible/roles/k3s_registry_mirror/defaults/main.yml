@@ -1,7 +1,0 @@
----
-k3s_registry_mirror_endpoint: "http://{{ ansible_host }}:5000"
-k3s_registry_mirror_registries:
-  - docker.io
-  - ghcr.io
-  - registry.k8s.io
-  - lscr.io

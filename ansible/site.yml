@@ -26,16 +26,6 @@
   hosts: k3s_server
   become: true
   become_method: ansible.builtin.sudo
+  tags: [k3s-server]
   roles:
-    - role: k3s_server
-      tags: [k3s-server]
-    - role: k3s_registry_mirror
-      tags: [k3s-server, k3s-registry-mirror]
-
-- name: Point amber at its local zot
-  hosts: k3s_agent
-  become: true
-  become_method: ansible.builtin.sudo
-  roles:
-    - role: k3s_registry_mirror
-      tags: [k3s-agent, k3s-registry-mirror]
+    - k3s_server

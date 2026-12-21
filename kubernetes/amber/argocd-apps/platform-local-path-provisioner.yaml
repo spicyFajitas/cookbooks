@@ -1,0 +1,49 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: local-path-provisioner
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/rancher/local-path-provisioner.git
+    targetRevision: v0.0.39
+    path: deploy
+    kustomize:
+      patches:
+        - target:
+            kind: StorageClass
+            name: local-path
+          patch: |-
+            - op: add
+              path: /metadata/annotations
+              value:
+                storageclass.kubernetes.io/is-default-class: "true"
+        - target:
+            kind: Namespace
+            name: local-path-storage
+          patch: |-
+            - op: add
+              path: /metadata/labels
+              value:
+                pod-security.kubernetes.io/enforce: privileged
+        - target:
+            kind: ConfigMap
+            name: local-path-config
+          patch: |-
+            - op: replace
+              path: /data/config.json
+              value: |-
+                {
+                  "nodePathMap": [
+                    {
+                      "node": "DEFAULT_PATH_FOR_NON_LISTED_NODES",
+                      "paths": ["/var/local-path-provisioner"]
+                    }
+                  ]
+                }
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: local-path-storage
+  syncPolicy:
+    automated: {}

@@ -24,12 +24,6 @@ all:
         pve: {}
       vars:
         ansible_user: root
-    k3s_agent:
-      # parents' site (ThinkCentre M93p), joined as a tainted worker
-      # (taint site=parents:NoSchedule). Already running, so this group only
-      # drives the registry-mirror role, not the k3s_agent install role.
-      hosts:
-        amber: {}
     k3s_server:
       # k3s control plane VM on Proxmox (Beelink) -- see .claude-plan.md.
       # terraform/proxmox/main.tf already declares this VM tagged
