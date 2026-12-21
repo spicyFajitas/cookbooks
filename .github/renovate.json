@@ -24,7 +24,7 @@
   },
   "argocd": {
     "managerFilePatterns": [
-      "/^kubernetes/argocd-apps/.+\\.ya?ml$/"
+      "/^kubernetes/(amber/)?argocd-apps/.+\\.ya?ml$/"
     ]
   },
   "customManagers": [

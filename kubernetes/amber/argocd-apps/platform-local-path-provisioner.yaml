@@ -12,6 +12,14 @@ spec:
     kustomize:
       patches:
         - target:
+            kind: StorageClass
+            name: local-path
+          patch: |-
+            - op: add
+              path: /metadata/annotations
+              value:
+                storageclass.kubernetes.io/is-default-class: "true"
+        - target:
             kind: Namespace
             name: local-path-storage
           patch: |-

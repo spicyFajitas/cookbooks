@@ -1,19 +1,6 @@
 machine:
   certSANs:
     - 192.168.0.2
-  network:
-    hostname: amber
-    interfaces:
-      - deviceSelector:
-          physical: true
-        addresses:
-          - 192.168.0.2/24
-        routes:
-          - network: 0.0.0.0/0
-            gateway: 192.168.0.1
-    nameservers:
-      - 192.168.0.1
-      - 1.1.1.1
   kubelet:
     extraMounts:
       - destination: /var/local-path-provisioner
@@ -23,8 +10,33 @@ machine:
           - bind
           - rshared
           - rw
-cluster:
-  allowSchedulingOnControlPlanes: true
-  apiServer:
-    certSANs:
-      - 192.168.0.2
+  network:
+    interfaces:
+      - deviceSelector:
+          physical: true
+        addresses:
+          - 192.168.0.2/24
+        routes:
+          - network: 0.0.0.0/0
+            gateway: 192.168.0.1
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+  - address: 192.168.0.1
+  - address: 1.1.1.1
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+hostname: amber
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  node-role.kubernetes.io/control-plane: ""
+  node.kubernetes.io/exclude-from-external-load-balancers: ""
+---
+apiVersion: v1alpha1
+kind: KubeAPIServerConfig
+certExtraSANs:
+  - 192.168.0.2
