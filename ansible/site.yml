@@ -26,8 +26,6 @@
   hosts: k3s_server
   become: true
   become_method: ansible.builtin.sudo
+  tags: [k3s-server]
   roles:
-    - role: k3s_server
-      tags: [k3s-server]
-    - role: k3s_registry_mirror
-      tags: [k3s-server, k3s-registry-mirror]
+    - k3s_server

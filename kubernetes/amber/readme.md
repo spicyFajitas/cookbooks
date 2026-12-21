@@ -40,9 +40,7 @@ gitignored. Don't commit it.
    kubectl apply -f kubernetes/amber/argocd-apps/root.yaml
    ```
 
-The `talos/patch.yaml` gateway (`192.168.0.1`) and the zot registry mirrors
-(containerd falls back to upstream until zot is running) must match the
-parents' network.
+The `talos/patch.yaml` gateway (`192.168.0.1`) must match the parents' network.
 
 ## Layout
 
@@ -54,8 +52,7 @@ parents' network.
 
 ## Access
 
-Homepage `192.168.0.2:30801`, Speedtest Tracker `192.168.0.2:30802`, zot
-`192.168.0.2:5000`. Keep these on trusted networks in UniFi. Paperless is
+Homepage `192.168.0.2:30801` and Speedtest Tracker `192.168.0.2:30802`. Keep these on trusted networks in UniFi. Paperless is
 ClusterIP only until HTTPS is set up (port-forward `svc/paperless-ngx 8000`).
 
 ## Not set up yet

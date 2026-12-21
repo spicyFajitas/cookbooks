@@ -23,24 +23,6 @@ machine:
           - bind
           - rshared
           - rw
-  registries:
-    mirrors:
-      docker.io:
-        endpoints:
-          - http://192.168.0.2:5000/v2/docker.io
-        overridePath: true
-      ghcr.io:
-        endpoints:
-          - http://192.168.0.2:5000/v2/ghcr.io
-        overridePath: true
-      registry.k8s.io:
-        endpoints:
-          - http://192.168.0.2:5000/v2/registry.k8s.io
-        overridePath: true
-      lscr.io:
-        endpoints:
-          - http://192.168.0.2:5000/v2/lscr.io
-        overridePath: true
 cluster:
   allowSchedulingOnControlPlanes: true
   apiServer:
