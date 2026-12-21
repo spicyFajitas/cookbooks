@@ -31,7 +31,7 @@ patches:
             effect: NoSchedule
       - op: replace
         path: /spec/template/spec/containers/0/env/0/value
-        value: 10.100.20.5:30801,192.168.0.208:30801
+        value: 192.168.0.2:30801
   - target:
       kind: Service
     patch: |-

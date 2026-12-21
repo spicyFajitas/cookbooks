@@ -9,8 +9,8 @@ spec:
         - name: speedtest-tracker
           env:
             - name: APP_URL
-              value: http://10.100.20.5:30802
+              value: http://192.168.0.2:30802
             - name: ASSET_URL
-              value: http://10.100.20.5:30802
+              value: http://192.168.0.2:30802
             - name: SPEEDTEST_SERVERS
               $patch: delete

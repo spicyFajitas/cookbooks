@@ -2,8 +2,8 @@
 
 One k3s cluster, two sites. `amber` is a wired agent with taint
 `site=parents:NoSchedule` and zone label `topology.kubernetes.io/zone=parents`.
-The overlays and Ansible inventory expect its wired address to be `10.100.20.5`
-on the parents' network, routed over UniFi SD-WAN.
+The overlays and Ansible inventory expect its wired address (`eno1`) to be
+`192.168.0.2` on the parents' default network, routed over UniFi SD-WAN.
 
 ## Layout
 
@@ -64,14 +64,24 @@ inventory.md` corrected.
 
 ### 2. Verify the wired agent
 
-SSH to `adam@10.100.20.5` works over Ethernet (`eno1`). The wired profile
-currently has a `/8` prefix, while UniFi DHCP advertises `10.100.20.0/24`
-with gateway `10.100.20.1`. The `/8` makes amber try to reach the homelab
-directly on its Ethernet segment, so the k3s agent cannot reach the API and
-its node lease is stale. In `nmtui`, set `Wired connection 1` to
-`10.100.20.5/24` and gateway `10.100.20.1`, then reconnect the profile from
-the local console. If a different LAN or address is intentional, update
+SSH to `adam@192.168.0.2` works over Ethernet (`eno1`). Set the wired profile
+to `192.168.0.2/24` in `nmtui`. Amber's Wi-Fi (`wlp2s0`) can also join the
+`10.100.20.0/24` VLAN, so keep it off the default route or disconnect it.
+Two active interfaces on different subnets make k3s pick the wrong node IP.
+If a different LAN or address is intentional, update
 `ansible/inventory/host_vars/amber.yml` and the amber UI URLs together.
+
+Pin the agent to the wired interface in `/etc/rancher/k3s/config.yaml` (the
+file must be named `config.yaml`), then restart it:
+
+```yaml
+node-ip: 192.168.0.2
+flannel-iface: eno1
+```
+
+```sh
+sudo systemctl restart k3s-agent
+```
 
 From amber's local console, check the address and route:
 
@@ -82,14 +92,15 @@ systemctl is-active k3s-agent
 sudo journalctl -u k3s-agent -n 50 --no-pager
 ```
 
-The route to the control plane should show `via 10.100.20.1 dev eno1 src
-10.100.20.5`. Verify UniFi SD-WAN can route between both sites and that
-amber can reach `10.100.10.12:6443`. If the agent was pinned to its previous
-IP or NIC, update its `node-ip` and, if set, `flannel-iface` on the existing
-agent; there's no need to rejoin. If node registration works but pod
-traffic fails, check the Flannel backend and its inter-node traffic (UDP
-8472 for VXLAN) over SD-WAN. From the homelab context, confirm
-`kubectl get node amber -o wide` reports `Ready` and the reserved address.
+The route to the control plane should leave through `eno1` with
+`src 192.168.0.2`. Verify UniFi SD-WAN can route between both sites and that
+amber can reach `10.100.10.12:6443`. SD-WAN must also allow UDP 8472 (Flannel
+VXLAN) both ways between the nodes, and TCP 10250 from the control plane to
+amber. If pods on amber cannot resolve service names, Flannel is not
+reaching CoreDNS on the control plane. Check `node-ip`,
+`flannel-iface` and those ports. Do not edit the Node object with
+`kubectl edit`: the agent overwrites it. From the homelab context, confirm
+`kubectl get node amber -o wide` reports `Ready` and `192.168.0.2`.
 
 ### 3. Protect existing workloads before moving paths
 
@@ -121,7 +132,7 @@ traffic fails, check the Flannel backend and its inter-node traffic (UDP
 2. Check `argocd app diff zot` and `speedtest-tracker`: expect the Service
    selector in zot to gain `site: homelab`, nothing else.
 3. Confirm amber zot is Ready in `zot-amber` and that `/v2/` responds on
-   `10.100.20.5:5000`. Confirm the SSH user in inventory, then from `ansible/`:
+   `192.168.0.2:5000`. Confirm the SSH user in inventory, then from `ansible/`:
    `ansible-playbook -i inventory/static.yml site.yml --tags k3s-registry-mirror --limit amber`
    (restarts `k3s-agent` on amber).
 4. Rollback: restore amber's prior registry configuration before removing

@@ -2,8 +2,8 @@
     - Speed Test:
         icon: speedtest-tracker.png
         description: Internet speed history
-        href: http://10.100.20.5:30802
-        siteMonitor: http://10.100.20.5:30802
+        href: http://192.168.0.2:30802
+        siteMonitor: http://192.168.0.2:30802
 
 - Recipes:
     - Mealie:
