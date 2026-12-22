@@ -1,10 +1,18 @@
+global:
+  domain: argocd.spicylab.dev
+
 configs:
   params:
     server.insecure: true
 
 server:
   ingress:
-    enabled: false
+    enabled: true
+    ingressClassName: traefik
+    annotations:
+      cert-manager.io/cluster-issuer: letsencrypt-dns
+      traefik.ingress.kubernetes.io/router.entrypoints: lan
+    tls: true
 
 applicationSet:
   extraArgs:

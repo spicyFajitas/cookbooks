@@ -15,9 +15,37 @@ spec:
         service:
           spec:
             type: ClusterIP
+          additionalServices:
+            lan:
+              spec:
+                type: ClusterIP
+                externalIPs:
+                  - 192.168.0.2
+                externalTrafficPolicy: Local
+        ports:
+          lan:
+            port: 8444
+            exposedPort: 443
+            expose:
+              default: false
+              lan: true
+            http:
+              tls:
+                enabled: true
+              middlewares:
+                - amber-lan@file
         ingressClass:
           isDefaultClass: false
         providers:
+          file:
+            enabled: true
+            content:
+              http:
+                middlewares:
+                  amber-lan:
+                    ipAllowList:
+                      sourceRange:
+                        - 192.168.0.0/24
           kubernetesCRD:
             enabled: false
   destination:

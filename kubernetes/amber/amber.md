@@ -151,6 +151,27 @@ Keep NodePorts on trusted networks in UniFi. Speedtest Tracker generates
 links and assets using its HTTPS hostname. Homepage links to both apps and
 checks their Services internally. They may appear offline during initial sync.
 
+### LAN-only Argo CD
+
+In UniFi DNS, create a local A record for `argocd.spicylab.dev` pointing
+to `192.168.0.2`. Clients must use this DNS override. Leave the Cloudflare
+tunnel unchanged. Public wildcard DNS still resolves the name, but the
+tunnel's `websecure` listener has no Argo CD route.
+
+Traefik's separate `lan` listener accepts HTTPS from `192.168.0.0/24`.
+The `traefik-lan` Service uses the node's existing IP via
+[`externalIPs`](https://kubernetes.io/blog/2026/05/14/kubernetes-v1-36-deprecation-and-removal-of-service-externalips/).
+Migrate this Service before upgrading to a kube-proxy version that disables
+that field.
+
+After sync and certificate issuance, verify the LAN login page and check
+that the public path does not serve Argo CD.
+
+```sh
+curl -I --resolve argocd.spicylab.dev:443:192.168.0.2 https://argocd.spicylab.dev/
+curl -I --resolve "argocd.spicylab.dev:443:$(dig +short @1.1.1.1 argocd.spicylab.dev A | head -1)" https://argocd.spicylab.dev/
+```
+
 ## Certificates and Cloudflare Tunnel
 
 Before merging, replace both encrypted `CHANGEME` values from the repo root.
