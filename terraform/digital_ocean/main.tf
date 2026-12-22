@@ -4,7 +4,7 @@ variable "mealie_deploy_ssh_public_key" {
 }
 
 locals {
-  fcos_version = "45.20261118.3.1"
+  fcos_version = "45.20261201.3.2"
 }
 
 resource "digitalocean_custom_image" "fcos" {
