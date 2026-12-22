@@ -9,9 +9,15 @@ spec:
     - repoURL: ghcr.io/home-operations/charts
       chart: tuppr
       targetRevision: 0.5.16
+      helm:
+        valueFiles:
+          - $values/kubernetes/amber/platform/tuppr/values.yaml
     - repoURL: https://github.com/spicyFajitas/cookbooks.git
       targetRevision: main
+      ref: values
       path: kubernetes/amber/platform/tuppr
+      directory:
+        exclude: values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: system-upgrade
