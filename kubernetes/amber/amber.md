@@ -131,9 +131,65 @@ Keep the database passwords and application keys for restores. Verify
 the first K8up backup for each namespace after sync. Speedtest Tracker
 allows public dashboard access through the wildcard tunnel.
 
+## Machine config with TOPF
+
+`topf/` holds the machine config as small patches. `topf render` should match
+the running node, apart from the Talos API access for tuppr and
+`auto: "off"` on the hostname. Run from `kubernetes/amber/topf`. Talos
+credentials stay out of git unless SOPS-encrypted.
+
+1. Take over the existing credentials. Run this once, with `SOPS_AGE_KEY_FILE`
+   set to the Amber key. `.sops.yaml` here encrypts `secrets.yaml`.
+
+   ```sh
+   export TALOSCONFIG="$PWD/../_out/talosconfig"
+   talosctl -n 192.168.0.2 get machineconfig -o jsonpath='{.spec}' > /tmp/controlplane.yaml
+   talosctl gen secrets --from-controlplane-config /tmp/controlplane.yaml -o secrets.yaml
+   rm /tmp/controlplane.yaml
+   sops encrypt --in-place secrets.yaml
+   ```
+
+1. Review, then apply. `--dry-run` shows the diff and changes nothing.
+
+   ```sh
+   topf render
+   topf apply --dry-run
+   topf apply
+   ```
+
+Keep `talosVersion` and `kubernetesVersion` in `topf.yaml` equal to what the
+node runs. tuppr does the upgrades, so bump them after each one. `topf apply`
+does not upgrade Talos.
+
+## Automated upgrades with tuppr
+
+`platform/tuppr/` holds a `TalosUpgrade` and a `KubernetesUpgrade`. Argo CD
+installs the controller into `system-upgrade`. The upgrade resources are
+cluster-scoped, so they use no namespace. tuppr runs one upgrade at a time and
+reboots the single node. Apps are down until it returns.
+
+Order matters. The controller authenticates to the Talos API through
+`machine.features.kubernetesTalosAPIAccess`, which is in
+`topf/all/05-tuppr-api-access.yaml`. Apply the TOPF config before merging
+`argocd-apps/platform-tuppr.yaml`. Without it, the chart cannot create its
+Talos `ServiceAccount` and every upgrade fails at the node.
+
+Upgrading means editing the version in `platform/tuppr/` and merging.
+tuppr does not enforce Talos's one-minor-at-a-time path, though the
+admission webhook rejects unsupported jumps. Renovate opens PRs for both
+versions without automerge, so each upgrade needs a manual merge.
+
+```sh
+kubectl --context admin@amber -n system-upgrade get pods
+kubectl --context admin@amber get talosupgrade,kubernetesupgrade -w
+talosctl --talosconfig _out/talosconfig version
+```
+
 ## Layout
 
-- `talos/`: machine config patches.
+- `talos/`: machine config patches used by the initial install above.
+- `topf/`: [TOPF](https://postfinance.github.io/topf/) cluster config for ongoing
+  machine config changes.
 - `argocd-apps/`: root app, `apps` ApplicationSet (one Application per `apps/*`
   directory, namespace = directory name), Argo CD and local-path-provisioner.
 - `apps/<app>/`: plain Kustomize, no shared base.

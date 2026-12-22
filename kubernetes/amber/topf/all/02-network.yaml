@@ -1,0 +1,18 @@
+machine:
+  certSANs:
+    - 192.168.0.2
+  network:
+    interfaces:
+      - deviceSelector:
+          physical: true
+        addresses:
+          - 192.168.0.2/24
+        routes:
+          - network: 0.0.0.0/0
+            gateway: 192.168.0.1
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+  - address: 192.168.0.1
+  - address: 1.1.1.1

@@ -106,6 +106,14 @@
       "automerge": true
     },
     {
+      "matchPackageNames": [
+        "ghcr.io/siderolabs/talos",
+        "ghcr.io/siderolabs/kubelet"
+      ],
+      "separateMinorPatch": true,
+      "automerge": false
+    },
+    {
       "matchFileNames": [
         "kubernetes/k3s-homelab/apps/claude/image/**"
       ],
