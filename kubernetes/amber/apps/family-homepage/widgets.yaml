@@ -1,8 +1,16 @@
-- datetime:
-    text_size: xl
-    format:
-      timeStyle: short
-      dateStyle: medium
+- resources:
+    cpu: true
+    memory: true
+    disk: /
+
 - search:
     provider: duckduckgo
     target: _blank
+
+- openmeteo:
+    label: Scottville, MI
+    latitude: 43.95417
+    longitude: -86.28167
+    timezone: America/Detroit
+    units: imperial
+    cache: 20
