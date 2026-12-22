@@ -2,4 +2,4 @@ ansible==15.1.0
 ansible-lint==26.11.1
 yamllint==1.38.0
 pre-commit==4.7.0
-mkdocs-material==9.8.2
+mkdocs-material==9.8.3
