@@ -17,10 +17,10 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - homelab-grafana.spicyfajitas.com
+        - grafana.spicyfajitas.com
       secretName: grafana-tls
   rules:
-    - host: homelab-grafana.spicyfajitas.com
+    - host: grafana.spicyfajitas.com
       http:
         paths:
           - path: /

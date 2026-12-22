@@ -9,6 +9,7 @@ resources:
   - prometheus.yaml
   - kube-state-metrics.yaml
   - grafana.yaml
+  - ingress.yaml
 
 configMapGenerator:
   - name: grafana-alerting
