@@ -9,6 +9,10 @@ data:
     ingress: true
   services.yaml: |
     - Homelab:
+        - Amber Homepage:
+            icon: homepage.png
+            href: https://home.spicylab.dev
+
         - Home Assistant:
             icon: home-assistant.png
             href: http://10.100.10.5

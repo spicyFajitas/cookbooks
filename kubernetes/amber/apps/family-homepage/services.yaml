@@ -1,4 +1,7 @@
 - Services:
+    - k3s Homepage:
+        icon: homepage.png
+        href: https://homepage.spicyfajitas.com
     - Speed Test:
         icon: speedtest-tracker.png
         description: Internet speed history
