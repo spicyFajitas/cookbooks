@@ -12,6 +12,9 @@
 # datasourceUid is `mimir` -- that's this repo's Prometheus datasource uid
 # (see grafana.yaml for why it isn't `prometheus`).
 apiVersion: 1
+deleteRules:
+  - orgId: 1
+    uid: amber-probe-failing
 groups:
   - orgId: 1
     name: workloads

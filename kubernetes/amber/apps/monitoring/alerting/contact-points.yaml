@@ -1,0 +1,22 @@
+apiVersion: 1
+contactPoints:
+  - orgId: 1
+    name: discord
+    receivers:
+      - uid: discord
+        type: discord
+        settings:
+          url: ${DISCORD_WEBHOOK_URL}
+          use_discord_username: true
+          title: '{{ .CommonLabels.alertname }}'
+          message: '{{ template "short" . }}'
+        disableResolveMessage: false
+templates:
+  - orgId: 1
+    name: short
+    template: |
+      {{ define "short" -}}
+      {{ range .Alerts -}}
+      {{ if eq .Status "resolved" }}✅ Fixed:{{ else if .Labels.rulename }}⚠️{{ else }}🔴{{ end }} {{ if .Labels.rulename }}Alert check failing: {{ .Labels.rulename }}{{ else if eq .Status "resolved" }}{{ reReplaceAll " [(].*" "" .Annotations.summary }}{{ else }}{{ .Annotations.summary }}{{ end }}
+      {{ end -}}
+      {{ end }}
