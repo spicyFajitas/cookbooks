@@ -13,6 +13,10 @@ data:
             icon: homepage.png
             href: https://home.spicylab.dev
 
+        - Amber Grafana:
+            icon: grafana.png
+            href: https://grafana.spicylab.dev
+
         - Home Assistant:
             icon: home-assistant.png
             href: http://10.100.10.5

@@ -1,18 +1,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: family-homepage
+  name: homepage
   labels:
-    app: family-homepage
+    app: homepage
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: family-homepage
+      app: homepage
   template:
     metadata:
       labels:
-        app: family-homepage
+        app: homepage
     spec:
       securityContext:
         runAsUser: 1000
@@ -57,16 +57,16 @@ spec:
           emptyDir: {}
         - name: config-map
           configMap:
-            name: family-homepage-config
+            name: homepage-config
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: family-homepage
+  name: homepage
 spec:
   type: ClusterIP
   selector:
-    app: family-homepage
+    app: homepage
   ports:
     - name: web
       port: 3000
