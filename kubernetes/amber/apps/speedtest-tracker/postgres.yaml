@@ -28,13 +28,6 @@ spec:
       containers:
         - name: postgres
           image: postgres:18
-          # The node's default containerd AppArmor profile blocks signals
-          # between processes inside the container, so crash recovery dies
-          # with "could not signal for checkpoint: Permission denied" and
-          # the pod crash-loops forever (seen 2026-11, Ubuntu 26.04 node).
-          securityContext:
-            appArmorProfile:
-              type: Unconfined
           ports:
             - name: postgres
               containerPort: 5432

@@ -25,9 +25,6 @@ spec:
       containers:
         - name: postgres
           image: postgres:18
-          securityContext:
-            appArmorProfile:
-              type: Unconfined
           ports:
             - name: postgres
               containerPort: 5432
