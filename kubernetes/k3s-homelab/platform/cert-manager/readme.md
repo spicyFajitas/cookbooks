@@ -24,13 +24,13 @@ The `ClusterIssuer` (`clusterissuer.yaml`) needs a Cloudflare API token
 (`Zone:Read` + `DNS:Edit`) as a Secret in the `cert-manager` namespace
 *before* it's applied. SOPS-encrypted and checked into git as of 2026-07
 (`secrets/cloudflare-api-token.sops.yaml`) -- see
-`kubernetes/platform/sops-secrets-operator/readme.md` for how that works.
+`kubernetes/k3s-homelab/platform/sops-secrets-operator/readme.md` for how that works.
 To (re)populate it with the real value:
 
 ```bash
-sops kubernetes/platform/cert-manager/secrets/cloudflare-api-token.sops.yaml
+sops kubernetes/k3s-homelab/platform/cert-manager/secrets/cloudflare-api-token.sops.yaml
 # edit the api-token value, save, quit -- re-encrypts automatically
-kubectl apply -f kubernetes/platform/cert-manager/secrets/cloudflare-api-token.sops.yaml
+kubectl apply -f kubernetes/k3s-homelab/platform/cert-manager/secrets/cloudflare-api-token.sops.yaml
 ```
 
 ## Apply

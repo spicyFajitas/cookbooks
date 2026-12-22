@@ -1,10 +1,3 @@
-# Official upstream manifests (kubernetes/kube-state-metrics, examples/standard/),
-# namespace changed from kube-system to monitoring to keep the whole stack
-# together, otherwise unmodified. Exposes Kubernetes *object state*
-# metrics (pod phase, deployment replica counts, restarts, node
-# conditions, ...) for Prometheus to scrape -- distinct from cAdvisor
-# (prometheus.yaml's kubernetes-cadvisor job), which gives actual
-# container resource *usage* (CPU/memory), not object state.
 apiVersion: v1
 automountServiceAccountToken: false
 kind: ServiceAccount

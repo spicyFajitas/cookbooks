@@ -27,7 +27,7 @@ transition everything from Docker to k3s" goal. Migrated 2026-07.
 
 ## What's here
 
-Kustomize-managed (`kustomization.yaml`) -- see `kubernetes/apps/_template/`
+Kustomize-managed (`kustomization.yaml`) -- see `kubernetes/k3s-homelab/apps/_template/`
 for the pattern this follows if you're scaffolding a new app:
 
 - `namespace.yaml`
@@ -38,7 +38,7 @@ for the pattern this follows if you're scaffolding a new app:
   from env vars at container start (works in any config file, see
   [gethomepage's docs](https://github.com/gethomepage/homepage/discussions/3403)).
   Editing this ConfigMap doesn't auto-restart the pod (no configMapGenerator
-  here, to keep one pattern with the rest of `kubernetes/apps/`) --
+  here, to keep one pattern with the rest of `kubernetes/k3s-homelab/apps/`) --
   `kubectl -n homepage rollout restart deployment/homepage` after a change.
 - `deployment.yaml` -- port 3000, `envFrom` the `homepage-vars` Secret
   (below), config mounted from the ConfigMap at `/app/config`,
@@ -52,7 +52,7 @@ for the pattern this follows if you're scaffolding a new app:
 - `service.yaml` -- ClusterIP, port 3000.
 - `ingress.yaml` -- `homepage.spicyfajitas.com`. Has its own
   `external-dns-managed: "true"` record (see the file's own comment for
-  why, and `kubernetes/platform/external-dns/readme.md`'s "Opting an
+  why, and `kubernetes/k3s-homelab/platform/external-dns/readme.md`'s "Opting an
   Ingress/Service in" for the `target`/`cloudflare-proxied` annotations
   that actually make a tunnel-routed record work). No auth in front of it
   (your call, made explicitly when migrating this) -- anyone with the URL
@@ -63,7 +63,7 @@ for the pattern this follows if you're scaffolding a new app:
   Kubernetes auto-discovery (`kubernetes.yaml` in `configmap.yaml`:
   `mode: cluster`, `ingress: true`). Cluster-scoped by necessity (needs
   read access to Ingresses in every namespace, not just `homepage`'s own)
-  -- the only cluster-scoped resources anywhere under `kubernetes/apps/`.
+  -- the only cluster-scoped resources anywhere under `kubernetes/k3s-homelab/apps/`.
   Only `ingress: true` is enabled -- no Traefik `IngressRoute` CRD or
   Gateway API support, since nothing in this repo uses those, every app is
   a plain `networking.k8s.io/v1` Ingress.
@@ -72,7 +72,7 @@ for the pattern this follows if you're scaffolding a new app:
 
 Any app's Ingress can opt in and show up on the dashboard automatically,
 above the static `services.yaml` entries -- no homepage-side config needed
-per app. See `kubernetes/apps/magic/ingress.yaml` for a real, working
+per app. See `kubernetes/k3s-homelab/apps/magic/ingress.yaml` for a real, working
 example:
 
 ```yaml
@@ -90,45 +90,22 @@ metadata:
 Four values move from `ansible/roles/docker_services/vaults/production.yml`'s
 `docker_services_secrets.homepage` into a SOPS-encrypted `SopsSecret`:
 `HOMEPAGE_VAR_PROXMOX_API_TOKEN_ID`, `HOMEPAGE_VAR_PROXMOX_API_KEY`, `HOMEPAGE_VAR_KUMA_DOMAIN` -- see
-`kubernetes/platform/sops-secrets-operator/readme.md` for how the encrypt
-flow works. `secrets/homepage-vars.sops.yaml` currently has
-`REPLACE_WITH_REAL_VALUE` placeholders for all four. To populate real values
-(get them from the ansible vault: `ansible-vault view
-roles/docker_services/vaults/production.yml` from `ansible/`, or decrypt
-just this once and copy):
+`kubernetes/k3s-homelab/platform/sops-secrets-operator/readme.md` for how the encrypt
+flow works. Edit the encrypted values from the repository root.
 
 ```bash
-# edit the REPLACE_WITH_REAL_VALUE placeholders to the real values, save, quit
-sops kubernetes/apps/homepage/secrets/homepage-vars.sops.yaml
-```
-
-It won't decrypt cleanly on the first edit (no sops metadata yet on a
-hand-written placeholder file) -- encrypt in place first if that happens:
-
-```bash
-sops --encrypt --in-place kubernetes/apps/homepage/secrets/homepage-vars.sops.yaml
-# then sops <file> again for any further edits
+sops kubernetes/k3s-homelab/apps/homepage/homepage-vars.sops.yaml
 ```
 
 ## Deploy / update
 
-```bash
-export KUBECONFIG=~/.kube/k3s-homelab.yaml   # see kubernetes/readme.md
-kubectl apply -k kubernetes/apps/homepage/
-kubectl apply -f kubernetes/apps/homepage/secrets/homepage-vars.sops.yaml
-kubectl -n homepage rollout status deployment/homepage
-```
-
-Once this is committed and pushed, Argo CD's `apps` ApplicationSet
-(`kubernetes/argocd-apps/apps-appset.yaml`) picks up `kubernetes/apps/homepage/`
-automatically -- the `kubectl apply -k` step above goes away, but the
-`SopsSecret` still needs applying by hand (or a first Argo CD sync), same as
-every other secret in this repo (kustomize deliberately never lists
-`secrets/*.sops.yaml` as a resource, see `kustomization.yaml`'s comment).
+The [apps ApplicationSet](../../argocd-apps/apps-appset.yaml) discovers
+Homepage automatically. Kustomize includes the encrypted SopsSecret in
+the same sync as the Deployment.
 
 ## Cutover checklist
 
-1. Apply everything above, confirm `homepage.spicyfajitas.com` loads and
+1. After sync, confirm `homepage.spicyfajitas.com` loads and
    every widget (Proxmox, Uptime Kuma) renders real data, not just a
    blank/errored card.
 2. Update Cloudflare DNS / anything still pointing at the old

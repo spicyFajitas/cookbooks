@@ -1,26 +1,25 @@
 # argocd-apps
 
-App-of-apps root. `root.yaml` is the only manifest in this whole
-`kubernetes/` tree that needs a manual `kubectl apply` ever again --
-everything else, including the rest of this directory, becomes
-self-managing once it's applied.
+## Bootstrap and directory migration
 
-## Bootstrap (one-time)
+After the move to `kubernetes/k3s-homelab/` reaches `main`, repeat this
+bootstrap once on the existing k3s cluster. The installed root watches
+the previous directory and cannot discover its new path on its own.
 
 ```bash
 export KUBECONFIG=~/.kube/k3s-homelab.yaml
-kubectl apply -f kubernetes/argocd-apps/root.yaml
+kubectl apply -f kubernetes/k3s-homelab/argocd-apps/root.yaml
 ```
 
 From that point on:
 
-- `root.yaml` watches this directory (`kubernetes/argocd-apps/`) -- any
+- `root.yaml` watches this directory (`kubernetes/k3s-homelab/argocd-apps/`) -- any
   other `Application`/`ApplicationSet` manifest added here becomes
   self-managing automatically. Adding a new platform component means
   adding its `platform-<name>.yaml` here, same "add a file, open a PR"
   workflow apps get via `apps-appset.yaml`.
-- `apps-appset.yaml` watches `kubernetes/apps/*` -- any new app directory
-  (see `kubernetes/apps/_template/`) becomes an Application automatically.
+- `apps-appset.yaml` watches `kubernetes/k3s-homelab/apps/*` -- any new app directory
+  (see `kubernetes/k3s-homelab/apps/_template/`) becomes an Application automatically.
 - `platform-*.yaml` -- one pair of Applications per platform component
   (Helm chart + values from git as one Application, any plain manifests
   alongside it as a second) for cert-manager, external-dns, cloudflared,
@@ -39,7 +38,7 @@ the least aggressive form of auto-sync:
   `kubectl delete`, not just "it's not in git anymore." Safer default while
   this is still new -- revisit once trust in the pipeline is established.
 - **No self-heal**: manual `kubectl` changes (debugging, live
-  troubleshooting -- see `kubernetes/apps/magic/readme.md`'s DNS/tunnel
+  troubleshooting -- see `kubernetes/k3s-homelab/apps/magic/readme.md`'s DNS/tunnel
   debugging story, entirely done via direct `kubectl`/`helm` commands)
   don't get silently reverted by Argo CD mid-investigation. Argo CD will
   just show the Application as "OutOfSync" until the next git-driven sync
@@ -58,15 +57,15 @@ pipeline enough that "matches git exactly, always" is worth more than
 `spicyFajitas/cookbooks` is a public repo -- every source above is a plain
 HTTPS URL (this repo, or a public Helm chart repo), no deploy key, no
 GitHub token, nothing. The only secrets anywhere in this cluster are the
-Cloudflare API tokens (`kubernetes/platform/cert-manager/readme.md`,
-`kubernetes/platform/external-dns/readme.md`) and the tunnel token
-(`kubernetes/platform/cloudflared/readme.md`), none of which Argo CD
+Cloudflare API tokens (`kubernetes/k3s-homelab/platform/cert-manager/readme.md`,
+`kubernetes/k3s-homelab/platform/external-dns/readme.md`) and the tunnel token
+(`kubernetes/k3s-homelab/platform/cloudflared/readme.md`), none of which Argo CD
 itself needs to know about.
 
 ## Argo CD UI
 
 <https://argocd.spicyfajitas.com> (LAN-only, not on the public wildcard
-route -- see `kubernetes/platform/argocd/ingress.yaml`). Login `admin` /
+route -- see `kubernetes/k3s-homelab/platform/argocd/ingress.yaml`). Login `admin` /
 initial password from:
 
 ```bash

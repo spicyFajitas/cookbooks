@@ -14,7 +14,7 @@ spec:
       targetRevision: 1.5.3
       helm:
         valueFiles:
-          - $values/kubernetes/platform/image-updater/values.yaml
+          - $values/kubernetes/k3s-homelab/platform/image-updater/values.yaml
     - repoURL: https://github.com/spicyFajitas/cookbooks.git
       targetRevision: main
       ref: values
@@ -36,7 +36,7 @@ spec:
   source:
     repoURL: https://github.com/spicyFajitas/cookbooks.git
     targetRevision: main
-    path: kubernetes/platform/image-updater
+    path: kubernetes/k3s-homelab/platform/image-updater
     directory:
       exclude: "values.yaml"
   destination:

@@ -1,13 +1,3 @@
-# Ships container logs to Loki. Uses loki.source.kubernetes, which tails
-# logs through the Kubernetes API server (the same mechanism `kubectl
-# logs` uses) rather than reading /var/log/pods directly on each node --
-# no hostPath mounts, no DaemonSet needed, works correctly regardless of
-# node count. A single replica is enough at this scale.
-#
-# pods/log (not just pods) is the RBAC permission that's easy to miss
-# here -- `pods` get/list/watch alone only sees pod metadata; actually
-# reading log content needs the pods/log subresource explicitly, same as
-# `kubectl logs` itself needs it.
 apiVersion: v1
 kind: ServiceAccount
 metadata:

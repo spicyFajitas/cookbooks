@@ -15,7 +15,7 @@ spec:
       targetRevision: 10.20.12
       helm:
         valueFiles:
-          - $values/kubernetes/platform/argocd/values.yaml
+          - $values/kubernetes/k3s-homelab/platform/argocd/values.yaml
     - repoURL: https://github.com/spicyFajitas/cookbooks.git
       targetRevision: main
       ref: values
@@ -38,7 +38,7 @@ spec:
   source:
     repoURL: https://github.com/spicyFajitas/cookbooks.git
     targetRevision: main
-    path: kubernetes/platform/argocd
+    path: kubernetes/k3s-homelab/platform/argocd
     directory:
       exclude: "values.yaml"
   destination:

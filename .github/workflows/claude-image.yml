@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "kubernetes/apps/claude/image/**"
+      - "kubernetes/k3s-homelab/apps/claude/image/**"
       - ".github/workflows/claude-image.yml"
   workflow_dispatch:
 
@@ -28,7 +28,7 @@ jobs:
 
       - uses: docker/build-push-action@v7.4.0
         with:
-          context: kubernetes/apps/claude/image
+          context: kubernetes/k3s-homelab/apps/claude/image
           platforms: linux/amd64
           push: true
           tags: |

@@ -1,7 +1,7 @@
 # Plain-directory source, same shape as cloudflared/loki-config. Only
 # carries the HelmChartConfig override for k3s's bundled Traefik -- Argo CD
 # doesn't install or own Traefik itself, k3s's HelmChart controller does
-# (see kubernetes/platform/traefik/readme.md). No CreateNamespace:
+# (see kubernetes/k3s-homelab/platform/traefik/readme.md). No CreateNamespace:
 # kube-system always exists.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -13,7 +13,7 @@ spec:
   source:
     repoURL: https://github.com/spicyFajitas/cookbooks.git
     targetRevision: main
-    path: kubernetes/platform/traefik
+    path: kubernetes/k3s-homelab/platform/traefik
   destination:
     server: https://kubernetes.default.svc
     namespace: kube-system

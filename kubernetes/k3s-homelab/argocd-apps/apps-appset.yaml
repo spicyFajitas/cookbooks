@@ -11,8 +11,8 @@ spec:
         repoURL: https://github.com/spicyFajitas/cookbooks.git
         revision: HEAD
         directories:
-          - path: kubernetes/apps/*
-          - path: kubernetes/apps/_template
+          - path: kubernetes/k3s-homelab/apps/*
+          - path: kubernetes/k3s-homelab/apps/_template
             exclude: true
   ignoreApplicationDifferences:
     - jsonPointers:
@@ -30,7 +30,7 @@ spec:
       destination:
         server: https://kubernetes.default.svc
         namespace: "{{path.basename}}"
-      # mc-router (kubernetes/apps/mc-router/) scales the Minecraft
+      # mc-router (kubernetes/k3s-homelab/apps/mc-router/) scales the Minecraft
       # servers' StatefulSets between 0 and 1 on demand. Their manifests
       # don't set replicas, and this keeps Argo (selfHeal or a sync) from
       # ever treating mc-router's value as drift -- same idea as

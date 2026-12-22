@@ -3,7 +3,7 @@
 # returns one series per workload, so each alert carries `namespace` plus
 # `deployment` / `statefulset` / `pod` / `job` labels.
 #
-# Minecraft StatefulSets: mc-router (kubernetes/apps/mc-router/) scales
+# Minecraft StatefulSets: mc-router (kubernetes/k3s-homelab/apps/mc-router/) scales
 # them between 0 and 1 on demand. The statefulset rule compares *desired*
 # vs ready, so an idle server at 0/0 is healthy and never alerts; only a
 # server that was asked to start and didn't come up does. `for: 10m`

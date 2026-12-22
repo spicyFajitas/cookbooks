@@ -22,19 +22,19 @@ component.
 
    (Originally set up per-app instead of wildcard -- that caused a real,
    multi-hour debugging session during the `magic` cutover, see
-   `kubernetes/apps/magic/readme.md`'s "DNS/tunnel debugging story". Don't
+   `kubernetes/k3s-homelab/apps/magic/readme.md`'s "DNS/tunnel debugging story". Don't
    repeat that; one wildcard route is simpler and correct.)
 
 ## 2. Secret
 
 SOPS-encrypted and checked into git as of 2026-07
 (`secrets/cloudflare-tunnel-token.sops.yaml`) -- see
-`kubernetes/platform/sops-secrets-operator/readme.md` for how that works.
+`kubernetes/k3s-homelab/platform/sops-secrets-operator/readme.md` for how that works.
 To (re)populate it with the real value:
 
 ```bash
-sops kubernetes/platform/cloudflared/secrets/cloudflare-tunnel-token.sops.yaml
-kubectl apply -f kubernetes/platform/cloudflared/secrets/cloudflare-tunnel-token.sops.yaml
+sops kubernetes/k3s-homelab/platform/cloudflared/secrets/cloudflare-tunnel-token.sops.yaml
+kubectl apply -f kubernetes/k3s-homelab/platform/cloudflared/secrets/cloudflare-tunnel-token.sops.yaml
 ```
 
 ## 3. Deploy
@@ -72,10 +72,10 @@ wildcard).
 ## Status
 
 - `magic.spicyfajitas.com` cut over from DigitalOcean to this tunnel,
-  2026-07 -- see `kubernetes/apps/magic/readme.md`.
+  2026-07 -- see `kubernetes/k3s-homelab/apps/magic/readme.md`.
 - 1 replica (down from an original 2) -- each replica is its own connector
   in the Cloudflare dashboard, and running 2 was more dashboard noise than
   redundancy was worth for a personal app. Bump back up if that tradeoff
   changes.
-- Secrets now SOPS-encrypted in git (`kubernetes/platform/sops-secrets-operator/`),
+- Secrets now SOPS-encrypted in git (`kubernetes/k3s-homelab/platform/sops-secrets-operator/`),
   no longer manual-create-only.

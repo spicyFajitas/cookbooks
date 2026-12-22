@@ -1,4 +1,4 @@
-# BlueMap viewer for Grass Gang (kubernetes/apps/minecraft-grass-gang) -> https://map-gg.spicyfajitas.com
+# BlueMap viewer for Grass Gang (kubernetes/k3s-homelab/apps/minecraft-grass-gang) -> https://map-gg.spicyfajitas.com
 # nginx reads the server's own PVC read-only (local-path RWO is fine:
 # single node, so it can be mounted alongside the server pod).
 apiVersion: apps/v1

@@ -1,11 +1,3 @@
-# Migrated from ansible/roles/docker_services/templates/grafana/ (2026-07).
-# Dropped from the original scrape_configs: `docker-host` (node_exporter on
-# docker-host itself -- docker-host is going away soon, not worth
-# preserving host-level monitoring for it) and the `calcguard` job from
-# extra.yml.j2 (dead config even in the docker-compose version -- rendered
-# to disk but never actually mounted into the prometheus container or
-# referenced by prometheus.yml, so it was never really being scraped;
-# confirmed unused, dropped rather than carried forward).
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -40,7 +32,7 @@ data:
         # node address) meant this target was always down on DOKS despite
         # magic running there too, and the EDHRec dashboard showed no data
         # as a result. Prometheus now lives in-cluster on both clusters
-        # (kubernetes/platform/monitoring/), so it can reach magic's own
+        # (kubernetes/k3s-homelab/platform/monitoring/), so it can reach magic's own
         # metrics Service directly, portable across either one -- no
         # per-cluster IP, no Prometheus Operator/ServiceMonitor needed for
         # a single app.
@@ -52,7 +44,7 @@ data:
         # Ingress backend (`service` label, e.g.
         # magic-edhrec-analyzer-web@kubernetes). The traefik-metrics
         # Service only exists because of
-        # kubernetes/platform/traefik/helmchartconfig.yaml; k3s doesn't
+        # kubernetes/k3s-homelab/platform/traefik/helmchartconfig.yaml; k3s doesn't
         # create one by default.
         scrape_interval: 15s
         static_configs:
@@ -97,7 +89,7 @@ data:
             target_label: node
 ---
 # No storageClassName -- deliberately omitted, same reasoning and same
-# real incident as kubernetes/apps/magic/pvc.yaml: hardcoded
+# real incident as kubernetes/k3s-homelab/apps/magic/pvc.yaml: hardcoded
 # `local-path` (k3s's default) left this PVC permanently Pending on the
 # temporary DOKS cluster, which has no StorageClass by that name. Omitting
 # the field lets each cluster use its own default (k3s: local-path, DOKS:

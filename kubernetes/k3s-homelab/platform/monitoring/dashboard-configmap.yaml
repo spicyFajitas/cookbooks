@@ -1,30 +1,4 @@
-# edhrec-analyzer.json copied verbatim from
-# ansible/roles/docker_services/files/edhrec-grafana-dashboard.json (itself
-# copied from the magic app's own repo,
-# monitoring/grafana/provisioning/dashboards/edhrec.json) -- re-copy from
-# there if it's updated upstream, same as the old manual-import version
-# required. One panel ("App Logs", uid: loki) won't work -- this migration
-# doesn't include Loki (out of scope, see .claude-plan.md's "No
-# observability yet" note). Every other panel (Prometheus-backed) works
-# fully.
-#
-# kubernetes-cluster.json is hand-built for this repo (2026-07, added
-# alongside kube-state-metrics.yaml and the kubernetes-cadvisor scrape
-# job in prometheus.yaml) -- not a copy of a well-known community
-# dashboard. The obvious well-known one (grafana.com dashboard 6417,
-# "Kubernetes cluster monitoring") is schemaVersion 16 with
-# singlestat/graph panels -- deprecated panel types actively being phased
-# out of current Grafana, real risk of not rendering correctly. This one
-# matches edhrec-analyzer.json's modern schemaVersion 39 style instead,
-# scoped to exactly the two metrics sources actually wired up here
-# (kube-state-metrics for object state, cAdvisor for CPU/memory usage).
-#
-# magic-traffic.json is hand-built too (2026-10): who is using magic and
-# for what. Three sources -- Traefik's metrics/access log
-# (kubernetes/platform/traefik/), the app's own edhrec_* counters, and the
-# app's JSON event log lines in Loki (session_start/analysis events, with
-# the visitor IP/country from Cloudflare's headers). Generated as JSON by
-# a script, not exported from the Grafana UI -- edit it directly.
+# Refresh edhrec-analyzer.json from ansible/roles/docker_services/files/edhrec-grafana-dashboard.json.
 apiVersion: v1
 kind: ConfigMap
 metadata:

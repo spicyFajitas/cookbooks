@@ -9,7 +9,7 @@ spec:
   source:
     repoURL: https://github.com/spicyFajitas/cookbooks.git
     targetRevision: main
-    path: kubernetes/platform/cloudflared
+    path: kubernetes/k3s-homelab/platform/cloudflared
   destination:
     server: https://kubernetes.default.svc
     namespace: cloudflared

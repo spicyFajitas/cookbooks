@@ -1,5 +1,5 @@
 # Multi-source: chart comes from jetstack's repo, values.yaml comes from
-# our own git repo (the same file kubernetes/platform/cert-manager/readme.md's
+# our own git repo (the same file kubernetes/k3s-homelab/platform/cert-manager/readme.md's
 # manual `helm install` command uses) -- one source of truth for the
 # values, not duplicated into this Application.
 apiVersion: argoproj.io/v1alpha1
@@ -15,7 +15,7 @@ spec:
       targetRevision: v1.22.0
       helm:
         valueFiles:
-          - $values/kubernetes/platform/cert-manager/values.yaml
+          - $values/kubernetes/k3s-homelab/platform/cert-manager/values.yaml
     - repoURL: https://github.com/spicyFajitas/cookbooks.git
       targetRevision: main
       ref: values
@@ -27,7 +27,7 @@ spec:
     syncOptions:
       - CreateNamespace=true
 ---
-# The ClusterIssuers (kubernetes/platform/cert-manager/*.yaml) are plain
+# The ClusterIssuers (kubernetes/k3s-homelab/platform/cert-manager/*.yaml) are plain
 # manifests, separate from the Helm chart above -- own Application since
 # they're a different source type (git path vs. Helm chart).
 apiVersion: argoproj.io/v1alpha1
@@ -40,13 +40,13 @@ spec:
   source:
     repoURL: https://github.com/spicyFajitas/cookbooks.git
     targetRevision: main
-    path: kubernetes/platform/cert-manager
+    path: kubernetes/k3s-homelab/platform/cert-manager
     directory:
       exclude: "values.yaml"
       # recurse intentionally NOT set (defaults false): secrets/ (SopsSecret
       # manifests) must never be auto-applied by Argo CD -- populating them
       # with real values is a deliberate manual step
-      # (kubernetes/platform/sops-secrets-operator/readme.md), not something
+      # (kubernetes/k3s-homelab/platform/sops-secrets-operator/readme.md), not something
       # that should happen just because a placeholder file landed in git.
   destination:
     server: https://kubernetes.default.svc

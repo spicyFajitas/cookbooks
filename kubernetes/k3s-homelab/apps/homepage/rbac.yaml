@@ -1,18 +1,3 @@
-# Kubernetes auto-discovery (kubernetes.yaml in configmap.yaml):
-# discovered services from annotated Ingress objects across the whole
-# cluster show up above services.yaml's static entries automatically. Adds
-# `gethomepage.dev/enabled: "true"` (+ name/description/icon/group) to an
-# app's own Ingress to opt in -- see kubernetes/apps/magic/ingress.yaml
-# for a real example.
-#
-# ClusterRole/ClusterRoleBinding are cluster-scoped by nature (need read
-# access to Ingresses in every namespace, not just homepage's own) -- the
-# only cluster-scoped resources anywhere under kubernetes/apps/. Only
-# `ingress: true` is enabled in kubernetes.yaml (traefik IngressRoute CRDs
-# and Gateway API aren't used anywhere in this repo -- every app here is a
-# plain networking.k8s.io/v1 Ingress, per kubernetes/apps/_template), so
-# only the matching rules are included here rather than the full example
-# from https://gethomepage.dev/installation/k8s/.
 apiVersion: v1
 kind: ServiceAccount
 metadata:

@@ -1,6 +1,6 @@
 # image-updater (Argo CD Image Updater)
 
-Closes a real gap flagged in `kubernetes/apps/magic/readme.md`: pushing a
+Closes a real gap flagged in `kubernetes/k3s-homelab/apps/magic/readme.md`: pushing a
 new `magic` release to `ghcr.io` never auto-deployed, needed a manual
 `kubectl -n magic rollout restart deployment/edhrec-analyzer` every time.
 Now it's automatic -- new semver tag published, Image Updater notices

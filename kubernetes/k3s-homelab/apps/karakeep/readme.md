@@ -30,7 +30,7 @@ becomes admin**. After that, set `DISABLE_SIGNUPS` to `"true"` in
 
 ## Optional: AI tagging / summaries
 
-Add `OPENAI_API_KEY` to the SopsSecret (`sops kubernetes/apps/karakeep/secrets/karakeep.sops.yaml`),
+Add `OPENAI_API_KEY` to the SopsSecret (`sops kubernetes/k3s-homelab/apps/karakeep/karakeep.sops.yaml`),
 or point `OPENAI_BASE_URL` / `INFERENCE_TEXT_MODEL` / `INFERENCE_IMAGE_MODEL`
 at an Ollama-compatible endpoint. See
 <https://docs.karakeep.com/configuration/environment-variables>.

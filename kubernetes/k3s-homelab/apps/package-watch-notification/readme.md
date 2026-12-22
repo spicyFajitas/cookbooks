@@ -19,7 +19,7 @@ Livepatch) are never seen: they are published to separate private archives.
   backed up by k8up. If it's lost, the next run emails every package once as
   "first run" and then carries on.
 - `cronjob.yaml`
-- `secrets/kernel-watch-smtp.sops.yaml`: Gmail SMTP credentials (see below).
+- `kernel-watch-smtp.sops.yaml`: Gmail SMTP credentials (see below).
 
 ## Watching more packages
 
@@ -64,11 +64,11 @@ The credentials are the same ones postfix uses, from
 # from ansible/
 ansible-vault view roles/proxmox/vaults/production.yml
 # copy values into the placeholders, then
-sops --encrypt --in-place kubernetes/apps/kernel-watch/secrets/kernel-watch-smtp.sops.yaml
+sops --encrypt --in-place kubernetes/k3s-homelab/apps/package-watch-notification/kernel-watch-smtp.sops.yaml
 ```
 
 Same `SopsSecret` flow as the rest of the repo, see
-`kubernetes/platform/sops-secrets-operator/readme.md`.
+`kubernetes/k3s-homelab/platform/sops-secrets-operator/readme.md`.
 
 Gmail only keeps the custom From address if it's set up as a "Send mail as"
 alias on that account; otherwise Gmail replaces it with the account's own

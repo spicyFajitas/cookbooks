@@ -13,13 +13,13 @@ sources:
   - ingress
   # crd: lets a plain DNSEndpoint object declare an exact DNS record with
   # no backing Ingress/Service -- used for the wildcard tunnel record, see
-  # kubernetes/platform/cloudflared/wildcard-dns.yaml. RBAC for it is
+  # kubernetes/k3s-homelab/platform/cloudflared/wildcard-dns.yaml. RBAC for it is
   # granted automatically by the chart once this is in sources (conditional
   # on `has "crd" .Values.sources` in its ClusterRole template).
   - crd
 
 # Only touch zones this cluster actually uses -- the token itself is scoped
-# to "all zones" (broader than necessary, see kubernetes/platform/cert-manager/readme.md),
+# to "all zones" (broader than necessary, see kubernetes/k3s-homelab/platform/cert-manager/readme.md),
 # so this is the actual safety boundary. Add other zones here if/when
 # something on another domain moves onto k3s.
 domainFilters:

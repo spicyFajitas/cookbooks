@@ -1,9 +1,3 @@
-# Same split pattern as cert-manager: chart from upstream, values.yaml
-# from our own git repo, Alloy (the log-shipping agent) as a separate
-# Application since it's a different source type (plain manifests, not a
-# Helm chart). Both target the `monitoring` namespace -- already created
-# by platform-monitoring.yaml's Application, CreateNamespace=true here is
-# just idempotent safety, not a real ordering dependency.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -17,7 +11,7 @@ spec:
       targetRevision: 7.7.0
       helm:
         valueFiles:
-          - $values/kubernetes/platform/loki/values.yaml
+          - $values/kubernetes/k3s-homelab/platform/loki/values.yaml
     - repoURL: https://github.com/spicyFajitas/cookbooks.git
       targetRevision: main
       ref: values
@@ -39,7 +33,7 @@ spec:
   source:
     repoURL: https://github.com/spicyFajitas/cookbooks.git
     targetRevision: main
-    path: kubernetes/platform/loki
+    path: kubernetes/k3s-homelab/platform/loki
     directory:
       exclude: "values.yaml"
   destination:

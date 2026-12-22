@@ -8,7 +8,7 @@ last service in that ansible role too (`homepage` migrated first).
 LAN-only, same as the docker-compose version -- no Ingress, no public
 hostname. Deliberately kept that way: there's already a *separate*,
 unrelated `grafana.spicyfajitas.com` Cloudflare Tunnel route pointing at a
-different, cloud-hosted Grafana (see `kubernetes/platform/cloudflared/`'s
+different, cloud-hosted Grafana (see `kubernetes/k3s-homelab/platform/cloudflared/`'s
 tunnel config) -- this instance has never been tunnel-exposed and giving it
 a hostname risks colliding with that.
 
@@ -53,12 +53,12 @@ a hostname risks colliding with that.
 
 One value moves from `ansible/roles/docker_services/vaults/production.yml`'s
 `docker_services_secrets.grafana.pve_token_value` into a SOPS-encrypted
-`SopsSecret` -- see `kubernetes/platform/sops-secrets-operator/readme.md`
+`SopsSecret` -- see `kubernetes/k3s-homelab/platform/sops-secrets-operator/readme.md`
 for how the encrypt flow works. `secrets/pve-token.sops.yaml` currently has
 a `REPLACE_WITH_REAL_VALUE` placeholder. To populate it:
 
 ```bash
-sops kubernetes/platform/monitoring/secrets/pve-token.sops.yaml
+sops kubernetes/k3s-homelab/platform/monitoring/secrets/pve-token.sops.yaml
 # edit the token_value placeholder to the real value, save, quit
 ```
 
@@ -66,7 +66,7 @@ Won't decrypt cleanly on the first edit (no sops metadata yet on a
 hand-written placeholder file) -- encrypt in place first if that happens:
 
 ```bash
-sops --encrypt --in-place kubernetes/platform/monitoring/secrets/pve-token.sops.yaml
+sops --encrypt --in-place kubernetes/k3s-homelab/platform/monitoring/secrets/pve-token.sops.yaml
 # then sops <file> again for any further edits
 ```
 
@@ -74,15 +74,15 @@ sops --encrypt --in-place kubernetes/platform/monitoring/secrets/pve-token.sops.
 
 ```bash
 export KUBECONFIG=~/.kube/k3s-homelab.yaml
-kubectl apply -k kubernetes/platform/monitoring/
-kubectl apply -f kubernetes/platform/monitoring/secrets/pve-token.sops.yaml
+kubectl apply -k kubernetes/k3s-homelab/platform/monitoring/
+kubectl apply -f kubernetes/k3s-homelab/platform/monitoring/secrets/pve-token.sops.yaml
 kubectl -n monitoring rollout status deployment/prometheus
 kubectl -n monitoring rollout status deployment/pve-exporter
 kubectl -n monitoring rollout status deployment/grafana
 ```
 
 Once committed and pushed, Argo CD's `platform-monitoring` Application
-picks this up automatically (`kubernetes/argocd-apps/platform-monitoring.yaml`)
+picks this up automatically (`kubernetes/k3s-homelab/argocd-apps/platform-monitoring.yaml`)
 -- the `kubectl apply -k` step above goes away, but the `SopsSecret` still
 needs applying by hand (or a first Argo CD sync), same as every other
 secret in this repo.
@@ -134,8 +134,8 @@ whole credential (anyone holding it can post to the channel), hence SOPS.
 2. Put it in the `DISCORD_WEBHOOK_URL` placeholder and encrypt/apply:
 
 ```bash
-sops kubernetes/platform/monitoring/secrets/grafana-discord.sops.yaml   # or --encrypt --in-place first, see above
-kubectl apply -f kubernetes/platform/monitoring/secrets/grafana-discord.sops.yaml
+sops kubernetes/k3s-homelab/platform/monitoring/secrets/grafana-discord.sops.yaml   # or --encrypt --in-place first, see above
+kubectl apply -f kubernetes/k3s-homelab/platform/monitoring/secrets/grafana-discord.sops.yaml
 kubectl -n monitoring rollout restart deployment/grafana   # if Grafana was already running
 ```
 

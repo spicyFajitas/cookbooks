@@ -24,7 +24,7 @@ The operator reads the MinIO keys and the restic password from the
 `k8up-global` Secret. Like every SopsSecret, it's applied by hand:
 
 ```sh
-kubectl apply -f kubernetes/platform/k8up/secrets/k8up-global.sops.yaml
+kubectl apply -f kubernetes/k3s-homelab/platform/k8up/secrets/k8up-global.sops.yaml
 ```
 
 The MinIO access key needs read/write on `k8up-*` buckets, plus permission

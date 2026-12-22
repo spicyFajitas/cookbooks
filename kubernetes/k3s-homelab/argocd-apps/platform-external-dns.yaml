@@ -13,7 +13,7 @@ spec:
       targetRevision: 1.24.0
       helm:
         valueFiles:
-          - $values/kubernetes/platform/external-dns/values.yaml
+          - $values/kubernetes/k3s-homelab/platform/external-dns/values.yaml
     - repoURL: https://github.com/spicyFajitas/cookbooks.git
       targetRevision: main
       ref: values

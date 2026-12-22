@@ -19,12 +19,12 @@
   },
   "kubernetes": {
     "managerFilePatterns": [
-      "/^kubernetes/(apps|amber|platform)/.+\\.ya?ml$/"
+      "/^kubernetes/(k3s-homelab/(apps|platform)|amber)/.+\\.ya?ml$/"
     ]
   },
   "argocd": {
     "managerFilePatterns": [
-      "/^kubernetes/(amber/)?argocd-apps/.+\\.ya?ml$/"
+      "/^kubernetes/(k3s-homelab|amber)/argocd-apps/.+\\.ya?ml$/"
     ]
   },
   "customManagers": [
@@ -70,7 +70,7 @@
       "customType": "regex",
       "description": "Tool versions in the claude devbox image",
       "managerFilePatterns": [
-        "/^kubernetes/apps/claude/image/Dockerfile$/"
+        "/^kubernetes/k3s-homelab/apps/claude/image/Dockerfile$/"
       ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+ARG \\w+=(?<currentValue>\\S+)"
@@ -107,7 +107,7 @@
     },
     {
       "matchFileNames": [
-        "kubernetes/apps/claude/image/**"
+        "kubernetes/k3s-homelab/apps/claude/image/**"
       ],
       "commitMessageSuffix": "in claude image"
     },

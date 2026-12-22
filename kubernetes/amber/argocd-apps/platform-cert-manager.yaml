@@ -11,7 +11,7 @@ spec:
       targetRevision: v1.22.0
       helm:
         valueFiles:
-          - $values/kubernetes/platform/cert-manager/values.yaml
+          - $values/kubernetes/k3s-homelab/platform/cert-manager/values.yaml
     - repoURL: https://github.com/spicyFajitas/cookbooks.git
       targetRevision: main
       ref: values

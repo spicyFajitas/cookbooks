@@ -1,16 +1,4 @@
-# Provisioned as code, unlike the docker-compose version -- that one
-# required manually clicking Grafana -> Dashboards -> Import for the
-# EDHRec dashboard (ansible/roles/docker_services/files/README.md). Here
-# both the Prometheus datasource and the dashboard itself load
-# automatically from provisioning/ on every start, no manual step.
-#
-# datasource uids MUST be "mimir" and "loki" exactly -- the dashboard
-# JSON (dashboard-configmap.yaml) hardcodes those uids on every panel,
-# copied as-is from the magic app's own repo. The Prometheus one is
-# actually Prometheus; "mimir" is just the uid string carried over so the
-# dashboard JSON didn't need editing. Loki genuinely is Loki
-# (kubernetes/platform/loki/), added 2026-07 -- the EDHRec dashboard's
-# "App Logs" panel finally has something to query.
+# Dashboards reference the datasource UIDs mimir and loki directly.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -149,7 +137,7 @@ spec:
 # direct LAN IP:port (10.100.10.20:3000 on docker-host), never a hostname,
 # and never through the tunnel. Keeping that exact access pattern avoids
 # any risk of colliding with the *separate*, already-existing
-# grafana.spicyfajitas.com tunnel route (kubernetes/platform/cloudflared/),
+# grafana.spicyfajitas.com tunnel route (kubernetes/k3s-homelab/platform/cloudflared/),
 # which points at an unrelated cloud-hosted Grafana, not this one.
 apiVersion: v1
 kind: Service

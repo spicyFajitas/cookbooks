@@ -10,7 +10,7 @@
 #                                                                           #
 # ###########################################################################
 
-# ---- Edited for this server (kubernetes/apps/minecraft) -------------
+# ---- Edited for this server (kubernetes/k3s-homelab/apps/minecraft) -------------
 # Only the attack cooldown is gone (spam-click), plus sword sweep (spam +
 # sweep would shred whole mob groups), plus buffed copper sword/axe damage
 # (old-tool-damage, see its damages table). Everything else -- damage, armour,

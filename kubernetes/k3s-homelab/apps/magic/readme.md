@@ -10,7 +10,7 @@ load-balance across every connector on one tunnel). Source repo:
 
 ## What's here
 
-Kustomize-managed (`kustomization.yaml`) -- see `kubernetes/apps/_template/`
+Kustomize-managed (`kustomization.yaml`) -- see `kubernetes/k3s-homelab/apps/_template/`
 for the pattern this follows if you're scaffolding a new app:
 
 - `namespace.yaml`
@@ -31,17 +31,17 @@ for the pattern this follows if you're scaffolding a new app:
   testing that doesn't depend on Cloudflare's edge). No
   `external-dns-managed` annotation -- DNS for both is handled by
   Cloudflare Tunnel's wildcard route (`*.spicyfajitas.com` -> Traefik, see
-  `kubernetes/platform/cloudflared/readme.md`), not external-dns.
+  `kubernetes/k3s-homelab/platform/cloudflared/readme.md`), not external-dns.
 
 ## Deploy / update
 
 ```bash
 export KUBECONFIG=~/.kube/k3s-homelab.yaml   # see kubernetes/readme.md
-kubectl apply -k kubernetes/apps/magic/
+kubectl apply -k kubernetes/k3s-homelab/apps/magic/
 kubectl -n magic rollout status deployment/edhrec-analyzer
 ```
 
-Once Argo CD is live (`kubernetes/platform/argocd/`), this becomes
+Once Argo CD is live (`kubernetes/k3s-homelab/platform/argocd/`), this becomes
 "merge to main" -- see that directory's readme.
 
 New image pushed to `ghcr.io`? Nothing auto-deploys it yet (no
@@ -90,7 +90,7 @@ wrong diagnosis):
    recreating the record every ~1 minute, including seconds after manual
    deletion, which looked exactly like DNS propagation failure. Fixed by
    switching external-dns to opt-in via `annotationFilter` (see
-   `kubernetes/platform/external-dns/readme.md`) instead of trying to
+   `kubernetes/k3s-homelab/platform/external-dns/readme.md`) instead of trying to
    exclude specific resources.
 2. **The tunnel's Public Hostname route pointed at a stale raw IP**
    (`http://10.108.0.2:8501`, not part of this cluster's service network)

@@ -7,9 +7,9 @@ only rendering and live player markers pause.
 
 | Map                                     | Server                                  |
 | --------------------------------------- | --------------------------------------- |
-| https://map-minecraft.spicyfajitas.com  | `kubernetes/apps/minecraft` (26.3)      |
-| https://map-gg.spicyfajitas.com         | `kubernetes/apps/minecraft-grass-gang`  |
-| https://map-masonadam.spicyfajitas.com  | `kubernetes/apps/minecraft-masonadam`   |
+| https://map-minecraft.spicyfajitas.com  | `kubernetes/k3s-homelab/apps/minecraft` (26.3)      |
+| https://map-gg.spicyfajitas.com         | `kubernetes/k3s-homelab/apps/minecraft-grass-gang`  |
+| https://map-masonadam.spicyfajitas.com  | `kubernetes/k3s-homelab/apps/minecraft-masonadam`   |
 
 Reached through the `*.spicyfajitas.com` tunnel wildcard -> Traefik, like
 every other web app.

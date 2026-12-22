@@ -2,7 +2,7 @@
 # One-off: undo the zot pull-through registry on the homelab k3s node.
 # Delete this file once it has run.
 #
-# Merge the removal of kubernetes/apps/zot first, or the apps ApplicationSet
+# Merge the removal of kubernetes/k3s-homelab/apps/zot first, or the apps ApplicationSet
 # recreates the Application. The zot cache is rebuildable (PVC not backed up).
 #
 #   ansible-playbook -i inventory/static.yml oneoff/remove-zot.yml

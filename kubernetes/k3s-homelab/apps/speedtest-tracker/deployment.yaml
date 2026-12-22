@@ -1,24 +1,4 @@
-# Env carried over from docker-host's live docker-compose.yml (which had
-# drifted from the last version in git -- schedule, server, and display
-# timezone below are the live values, not git's), with three deliberate
-# changes:
-#   - SPEEDTEST_SCHEDULE / SPEEDTEST_SERVERS without the literal quotes
-#     the compose list syntax was passing through into the value.
-#   - APP_DEBUG=false -- it was true on docker-host, which was LAN-only.
-#     This one's reachable from the internet through the tunnel, and
-#     Laravel's debug page dumps env vars (DB password, APP_KEY) on errors.
-#   - APP_URL/ASSET_URL set, so Laravel builds https:// links behind
-#     Traefik's TLS termination instead of mixed-content http:// ones.
-#
-# TZ=America/Los_Angeles replaces docker's /etc/localtime bind mount (that's
-# what docker-host is set to). DISPLAY_TIMEZONE=America/Los_Angeles is
-# kept as-is from the live config -- see readme.md's note on the app's
-# timezone weirdness before "fixing" it.
-#
-# :latest + Always, same as docker-host ran it. Not wired into
-# image-updater (linuxserver's -lsNNN tags aren't plain semver) -- pick up
-# a new release with:
-#   kubectl -n speedtest-tracker rollout restart deployment/speedtest-tracker
+# Keep APP_DEBUG disabled to prevent Laravel error pages from exposing credentials.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

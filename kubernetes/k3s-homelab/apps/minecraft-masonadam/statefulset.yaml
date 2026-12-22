@@ -1,11 +1,3 @@
-# Mason & Adam's Paper server, moved off its own VM (minecraft,
-# 10.100.10.28). /data is the old server directory as-is, so worlds,
-# plugins + their configs, server.properties, whitelist and ops all carry
-# over untouched.
-#
-# Bedrock support (Geyser + floodgate) was dropped in the move: mc-router
-# only routes Java TCP by hostname, and the jars were renamed to
-# *.jar.disabled in plugins/ (their config dirs are still there).
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -16,7 +8,7 @@ metadata:
 spec:
   # No `replicas:` on purpose -- mc-router owns it (0 when idle, 1 when a
   # player connects). Argo ignores the field too
-  # (kubernetes/argocd-apps/apps-appset.yaml), so a sync never wakes it.
+  # (kubernetes/k3s-homelab/argocd-apps/apps-appset.yaml), so a sync never wakes it.
   # StatefulSet, not Deployment, because that's the only kind mc-router
   # can scale; it finds this by name, so name == serviceName == the
   # Service's name.

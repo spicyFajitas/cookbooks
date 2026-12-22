@@ -1,9 +1,3 @@
-# pve.yml (pve-exporter's whole config) is nothing but the Proxmox API
-# token -- no non-secret content worth splitting into a separate ConfigMap,
-# unlike prometheus/grafana's configs. The full file lives as one key in
-# secrets/pve-token.sops.yaml and mounts directly at the path pve-exporter
-# expects, matching the original docker-compose's
-# ./pve.yml:/etc/prometheus/pve.yml mount.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

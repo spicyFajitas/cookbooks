@@ -1,5 +1,5 @@
 # ClusterIP only -- players reach this through mc-router
-# (kubernetes/apps/mc-router/), which owns :25565 on the node and routes
+# (kubernetes/k3s-homelab/apps/mc-router/), which owns :25565 on the node and routes
 # by the hostname in the annotation below.
 apiVersion: v1
 kind: Service
@@ -9,7 +9,7 @@ metadata:
   labels:
     app: minecraft
   annotations:
-    # mc-router (kubernetes/apps/mc-router/) discovers backends from these
+    # mc-router (kubernetes/k3s-homelab/apps/mc-router/) discovers backends from these
     # and wakes/sleeps the same-named StatefulSet on demand.
     mc-router.itzg.me/externalServerName: gg.spicyfajitas.com
 spec:

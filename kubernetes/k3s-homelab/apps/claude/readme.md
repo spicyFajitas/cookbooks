@@ -13,7 +13,7 @@ The container runs `claude remote-control` in `~/workspace`
   kubeconform, sops, helm, terraform, ansible-core, ansible-lint, yamllint and
   pre-commit. Renovate bumps the pinned versions. Every build is tagged
   `1.0.<run number>`, and Image Updater
-  (`kubernetes/platform/image-updater/claude.yaml`) rolls the pod onto the
+  (`kubernetes/k3s-homelab/platform/image-updater/claude.yaml`) rolls the pod onto the
   newest tag, so the tag in `deployment.yaml` is only the starting point.
   A rollout recreates the pod, which ends any open session. The workflow posts
   the tag and commit subject to Discord using the `DISCORD_WEBHOOK_URL` GitHub
@@ -46,7 +46,7 @@ needed.
    secret, replacing both `REPLACE_ME` values:
 
    ```bash
-   sops kubernetes/apps/claude/claude-ssh.sops.yaml
+   sops kubernetes/k3s-homelab/apps/claude/claude-ssh.sops.yaml
    ```
 
    Keys are multi-line, so use a YAML block scalar:

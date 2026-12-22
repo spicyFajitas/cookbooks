@@ -6,7 +6,7 @@ on-prem k3s server was packed up and unreachable. DOKS ended up running a
 **full GitOps replica** of the platform (Argo CD, cert-manager,
 external-dns, sops-secrets-operator, Traefik, plus `magic`, `homepage`,
 and eventually `monitoring` too -- Prometheus/Grafana/kube-state-metrics,
-`kubernetes/platform/monitoring/`), not just a one-off app deploy -- same
+`kubernetes/k3s-homelab/platform/monitoring/`), not just a one-off app deploy -- same
 manifests, same repo, both clusters self-managing. This is the reverse of
 that cutover.
 
@@ -26,7 +26,7 @@ asking first, even mid-incident.
 was a dedicated new tunnel for DOKS, but the token pasted in turned out to
 be the *existing* homelab tunnel's -- rather than create a new one, the
 call was made to just toggle which cluster's `cloudflared` connector is
-active on the one tunnel. `kubernetes/argocd-apps/platform-cloudflared.yaml`
+active on the one tunnel. `kubernetes/k3s-homelab/argocd-apps/platform-cloudflared.yaml`
 has an `ignoreDifferences` block on `spec.replicas` specifically so Argo
 CD never fights that manual toggle on either cluster (found the hard way:
 its first adoption sync silently reset a `kubectl scale --replicas=0`
@@ -49,7 +49,7 @@ kubectl --context k3s -n argocd get application
 
 All nodes `Ready`, all Applications `Synced`/`Healthy` (or at least
 `Healthy` -- `root` itself sitting `OutOfSync` is a known cosmetic
-self-reference quirk, not a real problem, see `kubernetes/argocd-apps/readme.md`
+self-reference quirk, not a real problem, see `kubernetes/k3s-homelab/argocd-apps/readme.md`
 if that's not already documented there). If anything's actually
 unhealthy, fix that first.
 
@@ -74,7 +74,7 @@ DNS resolution alone doesn't prove which cluster is actually serving
 traffic -- check the real HTTP response, and don't trust `curl` on a
 machine that might have Tailscale/local split-DNS intercepting queries
 (this bit the original homepage migration's debugging -- see
-`kubernetes/apps/homepage/readme.md` if that history is written up).
+`kubernetes/k3s-homelab/apps/homepage/readme.md` if that history is written up).
 DNS-over-HTTPS bypasses that:
 
 ```bash
@@ -124,8 +124,8 @@ previously did in the same file.
 **Not destroyed, and shouldn't be -- all portability fixes proven by
 actually running on a second real cluster, not DOKS-specific hacks:**
 
-- `kubernetes/apps/magic/pvc.yaml` and
-  `kubernetes/platform/monitoring/{prometheus,grafana}.yaml`'s
+- `kubernetes/k3s-homelab/apps/magic/pvc.yaml` and
+  `kubernetes/k3s-homelab/platform/monitoring/{prometheus,grafana}.yaml`'s
   removed `storageClassName` -- works on any cluster's own default
   StorageClass. Keep as-is.
 - `prometheus.yaml`/`grafana.yaml`'s `securityContext.fsGroup` --
@@ -148,7 +148,7 @@ actually running on a second real cluster, not DOKS-specific hacks:**
   that `homepage` is on k3s again.
 - `monitoring`'s `pve` (Proxmox) Prometheus target was disabled for the
   same reason (`pve-exporter.yaml` commented out of
-  `kubernetes/platform/monitoring/kustomization.yaml`) -- uncomment it and
+  `kubernetes/k3s-homelab/platform/monitoring/kustomization.yaml`) -- uncomment it and
   reapply once back on k3s with real Proxmox/LAN access again.
 - `monitoring` itself needs no manual redeploy step on k3s -- `root.yaml`
   currently has no per-cluster exclude on it (that was tried and reverted,

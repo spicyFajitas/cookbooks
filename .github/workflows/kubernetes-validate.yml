@@ -4,7 +4,7 @@ name: kubernetes-validate
 # and does the result pass Kubernetes schema validation. Runs on every PR
 # touching kubernetes/** -- this is the "plan" half of the plan/apply
 # split: CI validates the shape of what would deploy, Argo CD (once
-# bootstrapped, see kubernetes/argocd-apps/readme.md) does the actual
+# bootstrapped, see kubernetes/k3s-homelab/argocd-apps/readme.md) does the actual
 # apply after merge. No cluster access needed for any of this, so it runs
 # on GitHub-hosted runners.
 #
@@ -36,7 +36,7 @@ jobs:
       - name: Validate Kustomize-managed app directories
         run: |
           set -euo pipefail
-          for dir in kubernetes/apps/*/; do
+          for dir in kubernetes/k3s-homelab/apps/*/; do
             name=$(basename "$dir")
             if [ "$name" = "_template" ]; then
               tmp=$(mktemp -d)
@@ -62,5 +62,5 @@ jobs:
       - name: Validate flat-manifest platform/argocd-apps directories
         run: |
           set -euo pipefail
-          find kubernetes/platform kubernetes/argocd-apps kubernetes/amber/argocd-apps kubernetes/amber/platform -name "*.yaml" ! -name "values.yaml" ! -path "*/alerting/*" -print0 \
+          find kubernetes/k3s-homelab/platform kubernetes/k3s-homelab/argocd-apps kubernetes/amber/argocd-apps kubernetes/amber/platform -name "*.yaml" ! -name "values.yaml" ! -path "*/alerting/*" -print0 \
             | xargs -0 kubeconform -strict -summary -ignore-missing-schemas

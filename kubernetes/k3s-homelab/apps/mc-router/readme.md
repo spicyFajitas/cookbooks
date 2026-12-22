@@ -7,9 +7,9 @@ hostname the player connected with.
 
 | Hostname                     | Server                                        |
 | ---------------------------- | --------------------------------------------- |
-| `minecraft.spicyfajitas.com` | `kubernetes/apps/minecraft` (Paper 26.3) -- also the default for unmatched hostnames / raw IP |
-| `gg.spicyfajitas.com`        | `kubernetes/apps/minecraft-grass-gang` (Grass Gang, Paper 1.21.10) |
-| `masonadam.spicyfajitas.com` | `kubernetes/apps/minecraft-masonadam` (Mason & Adam, Paper 1.21.5) |
+| `minecraft.spicyfajitas.com` | `kubernetes/k3s-homelab/apps/minecraft` (Paper 26.3) -- also the default for unmatched hostnames / raw IP |
+| `gg.spicyfajitas.com`        | `kubernetes/k3s-homelab/apps/minecraft-grass-gang` (Grass Gang, Paper 1.21.10) |
+| `masonadam.spicyfajitas.com` | `kubernetes/k3s-homelab/apps/minecraft-masonadam` (Mason & Adam, Paper 1.21.5) |
 
 Routes come from `mc-router.itzg.me/externalServerName` (and
 `defaultServer`) annotations on each server's Service, not a static list.
@@ -23,7 +23,7 @@ directly and show them offline while asleep. To keep one awake, annotate
 its Service `mc-router.itzg.me/autoScaleDown: "false"`.
 
 Public DNS for all three is the DDNS updater in
-`kubernetes/apps/minecraft/public-dns.yaml` (one A record per name to
+`kubernetes/k3s-homelab/apps/minecraft/public-dns.yaml` (one A record per name to
 the WAN IP, DNS-only).
 
 Java only. Bedrock (UDP) can't be routed by hostname, which is why

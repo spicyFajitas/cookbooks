@@ -1,14 +1,3 @@
-# No external-dns annotations -- DNS comes from the *.spicyfajitas.com
-# tunnel wildcard (kubernetes/platform/cloudflared/wildcard-dns.yaml),
-# same as kubernetes/apps/magic/ingress.yaml. Tried monitoring's
-# external-dns-managed + tunnel `target` pattern first (2026-11): the
-# running external-dns ignores the target annotation and publishes the
-# Ingress's LAN address (10.100.10.12) as an unproxied A record instead.
-# Grafana/homepage only work because pre-existing CNAMEs block that
-# write (external-dns logs show it failing every minute for both).
-#
-# No auth in front of this beyond Speedtest Tracker's own login (users
-# came over with the database migration) -- same stance as Grafana.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:

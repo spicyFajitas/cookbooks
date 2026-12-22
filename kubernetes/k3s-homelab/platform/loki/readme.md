@@ -1,7 +1,7 @@
 # loki (+ Alloy)
 
 Closes the last gap from the original monitoring migration: the EDHRec
-dashboard's "App Logs" panel (`kubernetes/platform/monitoring/dashboard-configmap.yaml`)
+dashboard's "App Logs" panel (`kubernetes/k3s-homelab/platform/monitoring/dashboard-configmap.yaml`)
 has referenced a `loki` datasource since it was first copied from the
 magic app's own repo, but nothing provided one until now.
 
@@ -27,7 +27,7 @@ magic app's own repo, but nothing provided one until now.
   to miss -- `pods` get/list/watch alone only sees metadata, actually
   reading log content needs that subresource explicitly.
 
-`kubernetes/platform/monitoring/grafana.yaml`'s datasource
+`kubernetes/k3s-homelab/platform/monitoring/grafana.yaml`'s datasource
 provisioning was updated alongside this -- `uid: loki` there matches what
 the dashboard JSON already hardcodes, same reasoning as the `mimir` uid
 for Prometheus.
@@ -47,7 +47,7 @@ kubectl apply -f alloy.yaml
 ```
 
 Once committed and pushed, Argo CD's `loki`/`loki-config` Applications
-(`kubernetes/argocd-apps/platform-loki.yaml`) pick this up automatically.
+(`kubernetes/k3s-homelab/argocd-apps/platform-loki.yaml`) pick this up automatically.
 
 ## Verify
 

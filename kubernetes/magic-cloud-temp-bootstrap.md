@@ -57,14 +57,14 @@ helm repo add sops-secrets-operator https://isindir.github.io/sops-secrets-opera
 helm install sops-secrets-operator sops-secrets-operator/sops-secrets-operator \
   --namespace sops-secrets-operator \
   --version 0.28.0 \
-  -f kubernetes/platform/sops-secrets-operator/values.yaml \
+  -f kubernetes/k3s-homelab/platform/sops-secrets-operator/values.yaml \
   --wait --timeout 180s
 ```
 
 ## 3. cert-manager
 
 ```bash
-cd kubernetes/platform/cert-manager
+cd kubernetes/k3s-homelab/platform/cert-manager
 helm repo add jetstack https://charts.jetstack.io --force-update
 kubectl apply -f namespace.yaml
 helm install cert-manager jetstack/cert-manager \
@@ -102,7 +102,7 @@ helm install metrics-server metrics-server/metrics-server \
 ## 5. Argo CD
 
 ```bash
-cd kubernetes/platform/argocd
+cd kubernetes/k3s-homelab/platform/argocd
 kubectl apply -f namespace.yaml
 helm repo add argo https://argoproj.github.io/argo-helm --force-update
 helm install argocd argo/argo-cd \
@@ -120,7 +120,7 @@ external-dns, cloudflared, image-updater, monitoring (Prometheus/Grafana/Loki),
 `magic`, and `homepage`:
 
 ```bash
-kubectl apply -f kubernetes/argocd-apps/root.yaml
+kubectl apply -f kubernetes/k3s-homelab/argocd-apps/root.yaml
 ```
 
 Give it a couple minutes, then check:
@@ -144,14 +144,14 @@ same as cert-manager's in step 3:
 ```bash
 # external-dns's Cloudflare token (same value as cert-manager's, separate
 # copy since Secrets are namespace-scoped)
-kubectl apply -f kubernetes/platform/external-dns/secrets/cloudflare-api-token.sops.yaml
+kubectl apply -f kubernetes/k3s-homelab/platform/external-dns/secrets/cloudflare-api-token.sops.yaml
 
 # cloudflared's tunnel token (SAME tunnel as k3s -- toggling which
 # cluster's connector is active, not a second tunnel)
-kubectl apply -f kubernetes/platform/cloudflared/secrets/cloudflare-tunnel-token.sops.yaml
+kubectl apply -f kubernetes/k3s-homelab/platform/cloudflared/secrets/cloudflare-tunnel-token.sops.yaml
 
 # homepage's vars
-kubectl apply -f kubernetes/apps/homepage/secrets/homepage-vars.sops.yaml
+kubectl apply -f kubernetes/k3s-homelab/apps/homepage/homepage-vars.sops.yaml
 ```
 
 If any `SopsSecret` doesn't produce a real `Secret` within ~30s, the
@@ -197,10 +197,10 @@ its own login page, not an error).
   it, DOKS's real block-storage CSI driver enforces normal Unix ownership
   and both pods crash-loop on a permission error that k3s's more
   permissive `local-path` never surfaced.
-- `kubernetes/argocd-apps/apps-appset.yaml` has `ignoreApplicationDifferences`
+- `kubernetes/k3s-homelab/argocd-apps/apps-appset.yaml` has `ignoreApplicationDifferences`
   for `/spec/source/kustomize/images` -- without it, the ApplicationSet
   silently reverts every patch `argocd-image-updater` makes.
-- `kubernetes/argocd-apps/platform-cloudflared.yaml` has
+- `kubernetes/k3s-homelab/argocd-apps/platform-cloudflared.yaml` has
   `ignoreDifferences` for `spec.replicas` -- without it, Argo CD's
   adoption sync resets a manual connector-toggle scale-down back to 1,
   causing a dual-connector incident (both clusters' tunnels registered at

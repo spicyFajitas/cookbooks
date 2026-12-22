@@ -15,9 +15,9 @@ Instructions for AI coding agents (Claude Code, Codex, Copilot, etc.) working in
 | Path | What's there |
 |------|--------------|
 | `ansible/` | Roles (`helper/*`, `k3s_*`, `proxmox`), inventory, `site.yml` |
-| `kubernetes/apps/` | Per-app Kustomize dirs. Start new apps from `_template/` |
-| `kubernetes/platform/` | Cluster platform: argocd, traefik, cert-manager, external-dns, cloudflared, monitoring, loki, k8up, sops-secrets-operator, image-updater |
-| `kubernetes/argocd-apps/` | Argo CD `Application`/`ApplicationSet` definitions (app-of-apps via `root.yaml`) |
+| `kubernetes/k3s-homelab/apps/` | Per-app Kustomize dirs. Start new apps from `_template/` |
+| `kubernetes/k3s-homelab/platform/` | Cluster platform: argocd, traefik, cert-manager, external-dns, cloudflared, monitoring, loki, k8up, sops-secrets-operator, image-updater |
+| `kubernetes/k3s-homelab/argocd-apps/` | Argo CD `Application`/`ApplicationSet` definitions (app-of-apps via `root.yaml`) |
 | `kubernetes/amber/` | Standalone Talos cluster, including setup notes and patches. The homelab cluster is k3s |
 | `terraform/` | `digital_ocean/`, `proxmox/` |
 | `podman/` | Podman/quadlet services (e.g. `mealie/`) |
@@ -35,7 +35,7 @@ Instructions for AI coding agents (Claude Code, Codex, Copilot, etc.) working in
 - Pre-commit hooks: `pre-commit run --all-files`
 - YAML lint: `yamllint .`
 - Ansible (from `ansible/`): `ANSIBLE_VAULT_PASSWORD_FILE=vault-pass.txt ansible-lint`; `ansible-playbook --syntax-check` / `--check` only if asked
-- Kubernetes: `kubectl kustomize kubernetes/apps/<app> | kubeconform -strict -summary -ignore-missing-schemas` (mirrors `kubernetes-validate.yml`)
+- Kubernetes: `kubectl kustomize kubernetes/k3s-homelab/apps/<app> | kubeconform -strict -summary -ignore-missing-schemas` (mirrors `kubernetes-validate.yml`)
 - Terraform: `terraform fmt -check` and `terraform validate`; `terraform plan` only if asked
 
 If a tool isn't installed, say the check was skipped.
@@ -48,11 +48,11 @@ If a tool isn't installed, say the check was skipped.
 - One namespace per app, named after its directory. `kustomization.yaml` sets the namespace and the `app: <name>` label and selectors.
 - Ingress: `ingressClassName: traefik`, annotation `cert-manager.io/cluster-issuer: letsencrypt-dns`, host `<name>.spicyfajitas.com`.
 - PVCs omit `storageClassName`.
-- Backups: a namespace with data worth keeping needs a `Schedule` in `kubernetes/platform/k8up/schedules.yaml`. Annotate rebuildable PVCs `k8up.io/backup: "false"`. Back up Postgres with a `k8up.io/backupcommand` pod annotation.
+- Backups: a namespace with data worth keeping needs a `Schedule` in `kubernetes/k3s-homelab/platform/k8up/schedules.yaml`. Annotate rebuildable PVCs `k8up.io/backup: "false"`. Back up Postgres with a `k8up.io/backupcommand` pod annotation.
 
 ## Adding a new Kubernetes app
 
-1. Copy `kubernetes/apps/_template/` to `kubernetes/apps/<name>/` and replace `APP_NAME` (see the template's `README.md`).
+1. Copy `kubernetes/k3s-homelab/apps/_template/` to `kubernetes/k3s-homelab/apps/<name>/` and replace `APP_NAME` (see the template's `README.md`).
 2. Set the image, ports, resources and hostname.
 3. Add storage, secrets and backups as needed, and list new manifests in `kustomization.yaml`.
 4. Validate (above).
@@ -61,15 +61,15 @@ If a tool isn't installed, say the check was skipped.
 
 ## Secrets workflow
 
-- Kubernetes app secrets (`SopsSecret`) live at the top level of the app's folder, e.g. `kubernetes/apps/<app>/<name>.sops.yaml`, not in a `secrets/` subfolder, and must be listed in the app's `kustomization.yaml` `resources:` so Argo CD applies them.
+- Kubernetes app secrets (`SopsSecret`) live at the top level of the app's folder, e.g. `kubernetes/k3s-homelab/apps/<app>/<name>.sops.yaml`, not in a `secrets/` subfolder, and must be listed in the app's `kustomization.yaml` `resources:` so Argo CD applies them.
 
-- New secret: write the `SopsSecret` with placeholder values, then `sops --encrypt --in-place <file>`. The maintainer sets real values with `sops <file>`. See `kubernetes/platform/sops-secrets-operator/readme.md`.
-- `kubernetes/platform/k8up/secrets/k8up-global.sops.yaml` is applied by hand.
+- New secret: write the `SopsSecret` with placeholder values, then `sops --encrypt --in-place <file>`. The maintainer sets real values with `sops <file>`. See `kubernetes/k3s-homelab/platform/sops-secrets-operator/readme.md`.
+- `kubernetes/k3s-homelab/platform/k8up/secrets/k8up-global.sops.yaml` is applied by hand.
 - Ansible secrets are vault files (`ansible/roles/*/vaults/production.yml`). The maintainer edits them with `ansible-vault`.
 
 ## Environment notes
 
 - Cluster: k3s, control-plane node `k3s` (10.100.10.12). Proxmox is 10.100.10.10; the NAS (MinIO, backup target) is 10.100.10.15.
 - GitHub-hosted CI has no LAN access.
-- `*.spicyfajitas.com` routes through a Cloudflare Tunnel to Traefik, so assume a new Ingress is public. LAN-only hosts need their own record (see `kubernetes/platform/external-dns/readme.md`).
+- `*.spicyfajitas.com` routes through a Cloudflare Tunnel to Traefik, so assume a new Ingress is public. LAN-only hosts need their own record (see `kubernetes/k3s-homelab/platform/external-dns/readme.md`).
 - Mealie runs on a DigitalOcean droplet at `mealie.adfulton.com`, not in the cluster (`podman/mealie/readme.md`).

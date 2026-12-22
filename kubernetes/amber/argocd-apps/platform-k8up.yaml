@@ -11,7 +11,7 @@ spec:
       targetRevision: 4.10.1
       helm:
         valueFiles:
-          - $values/kubernetes/platform/k8up/values.yaml
+          - $values/kubernetes/k3s-homelab/platform/k8up/values.yaml
     - repoURL: https://github.com/spicyFajitas/cookbooks.git
       targetRevision: main
       ref: values

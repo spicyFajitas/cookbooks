@@ -3,7 +3,7 @@
 k3s installs and owns Traefik itself (`kube-system/helmchart/traefik`).
 This directory doesn't install Traefik; it only holds a `HelmChartConfig`
 that k3s merges over its own chart values. Argo CD syncs it via
-`kubernetes/argocd-apps/platform-traefik.yaml` (`traefik-config`).
+`kubernetes/k3s-homelab/argocd-apps/platform-traefik.yaml` (`traefik-config`).
 
 ## What it turns on
 
@@ -15,10 +15,10 @@ that k3s merges over its own chart values. Argo CD syncs it via
   public traffic arrives through the tunnel, so it isn't useful.
 - **A `traefik-metrics` Service** (`:9100`) in front of the Prometheus
   metrics k3s already enables, scraped by the `traefik` job in
-  `kubernetes/platform/monitoring/prometheus.yaml`.
+  `kubernetes/k3s-homelab/platform/monitoring/prometheus.yaml`.
 
 Both feed the "Magic Traffic" Grafana dashboard
-(`kubernetes/platform/monitoring/dashboard-configmap.yaml`).
+(`kubernetes/k3s-homelab/platform/monitoring/dashboard-configmap.yaml`).
 
 ## Applying a change
 

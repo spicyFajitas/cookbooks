@@ -11,7 +11,7 @@ spec:
       targetRevision: 2.2.21
       helm:
         valueFiles:
-          - $values/kubernetes/platform/reloader/values.yaml
+          - $values/kubernetes/k3s-homelab/platform/reloader/values.yaml
     - repoURL: https://github.com/spicyFajitas/cookbooks.git
       targetRevision: main
       ref: values

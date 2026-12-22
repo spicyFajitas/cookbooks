@@ -30,7 +30,7 @@ DEFAULT_RECIPIENT_DISCORD="netdata"
 
 ## Certificate (Let's Encrypt via Cloudflare DNS)
 
-TrueNAS is LAN-only, so it uses the DNS-01 challenge. The `truenas.spicyfajitas.com` A record (unproxied, `10.100.10.15`) is managed by external-dns through `kubernetes/platform/cloudflared/truenas-dns.yaml`, and exists after merge.
+TrueNAS is LAN-only, so it uses the DNS-01 challenge. The `truenas.spicyfajitas.com` A record (unproxied, `10.100.10.15`) is managed by external-dns through `kubernetes/k3s-homelab/platform/cloudflared/truenas-dns.yaml`, and exists after merge.
 
 1. Create a Cloudflare API token with `Zone:DNS:Edit` and `Zone:Zone:Read` on the `spicyfajitas.com` zone.
 2. **Credentials > Certificates > ACME DNS-Authenticators > Add**
@@ -50,4 +50,4 @@ TrueNAS is LAN-only, so it uses the DNS-01 challenge. The `truenas.spicyfajitas.
 5. **System > General Settings > GUI > Settings**: set **GUI SSL Certificate** to `truenas-acme` and save. The web UI restarts.
 6. Browse to `https://truenas.spicyfajitas.com`.
 
-TrueNAS renews ACME certificates automatically. Update `href` and `ping` for TrueNAS in `kubernetes/apps/homepage/configmap.yaml` if you want homepage to use the hostname instead of the IP.
+TrueNAS renews ACME certificates automatically. Update `href` and `ping` for TrueNAS in `kubernetes/k3s-homelab/apps/homepage/configmap.yaml` if you want homepage to use the hostname instead of the IP.

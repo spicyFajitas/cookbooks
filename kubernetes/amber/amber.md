@@ -63,7 +63,7 @@ matches the LAN (`192.168.0.1`).
 
    ```sh
    kubectl config current-context
-   kubectl apply -f kubernetes/platform/sops-secrets-operator/namespace.yaml
+   kubectl apply -f kubernetes/k3s-homelab/platform/sops-secrets-operator/namespace.yaml
    kubectl -n sops-secrets-operator create secret generic sops-age-key \
      --from-file=keys.txt="$HOME/.config/sops/age/amber.txt"
    ```

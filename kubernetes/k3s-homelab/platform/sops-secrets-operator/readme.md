@@ -5,14 +5,14 @@
 Edit a secret (opens decrypted in `$EDITOR`, re-encrypts on save):
 
 ```bash
-sops kubernetes/apps/<app>/<NN>-<name>.sops.yaml
+sops kubernetes/k3s-homelab/apps/<app>/<NN>-<name>.sops.yaml
 ```
 
 Or decrypt in place, edit, then re-encrypt (don't commit while decrypted):
 
 ```bash
-sops --decrypt --in-place kubernetes/apps/<app>/<NN>-<name>.sops.yaml
-sops --encrypt --in-place kubernetes/apps/<app>/<NN>-<name>.sops.yaml
+sops --decrypt --in-place kubernetes/k3s-homelab/apps/<app>/<NN>-<name>.sops.yaml
+sops --encrypt --in-place kubernetes/k3s-homelab/apps/<app>/<NN>-<name>.sops.yaml
 ```
 
 Watches `SopsSecret` custom resources and decrypts them into real

@@ -1,4 +1,4 @@
-# BlueMap viewer for Mason & Adam (kubernetes/apps/minecraft-masonadam) -> https://map-masonadam.spicyfajitas.com
+# BlueMap viewer for Mason & Adam (kubernetes/k3s-homelab/apps/minecraft-masonadam) -> https://map-masonadam.spicyfajitas.com
 # nginx reads the server's own PVC read-only (local-path RWO is fine:
 # single node, so it can be mounted alongside the server pod).
 apiVersion: apps/v1

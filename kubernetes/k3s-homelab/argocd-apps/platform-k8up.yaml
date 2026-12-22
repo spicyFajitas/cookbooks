@@ -1,7 +1,7 @@
 # k8up: restic-based PVC backups to MinIO on the TrueNAS box. Same split as
 # cert-manager: the upstream chart (operator + CRDs) is one Application, and
 # our plain manifests (namespace + per-namespace Schedules) are another.
-# See kubernetes/platform/k8up/readme.md.
+# See kubernetes/k3s-homelab/platform/k8up/readme.md.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -15,7 +15,7 @@ spec:
       targetRevision: 4.10.1
       helm:
         valueFiles:
-          - $values/kubernetes/platform/k8up/values.yaml
+          - $values/kubernetes/k3s-homelab/platform/k8up/values.yaml
     - repoURL: https://github.com/spicyFajitas/cookbooks.git
       targetRevision: main
       ref: values
@@ -40,7 +40,7 @@ spec:
   source:
     repoURL: https://github.com/spicyFajitas/cookbooks.git
     targetRevision: main
-    path: kubernetes/platform/k8up
+    path: kubernetes/k3s-homelab/platform/k8up
     directory:
       exclude: "values.yaml"
       # recurse NOT set on purpose: secrets/ is applied by hand, same as

@@ -1,4 +1,4 @@
-# BlueMap viewer for the Paper 26.3 server (kubernetes/apps/minecraft) -> https://map-minecraft.spicyfajitas.com
+# BlueMap viewer for the Paper 26.3 server (kubernetes/k3s-homelab/apps/minecraft) -> https://map-minecraft.spicyfajitas.com
 # nginx reads the server's own PVC read-only (local-path RWO is fine:
 # single node, so it can be mounted alongside the server pod).
 apiVersion: apps/v1
