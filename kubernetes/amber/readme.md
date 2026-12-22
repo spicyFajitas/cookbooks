@@ -146,7 +146,37 @@ Verify the first backup succeeds after sync.
 Homepage `192.168.0.2:30801` and Speedtest Tracker `192.168.0.2:30802`. Keep these on trusted networks in UniFi. Paperless is
 ClusterIP only until HTTPS is set up (port-forward `svc/paperless-ngx 8000`).
 
+## Certificates and Cloudflare Tunnel
+
+Before merging, replace both encrypted `CHANGEME` values from the repo root.
+Argo CD syncs these files automatically.
+
+```sh
+export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/amber.txt"
+sops kubernetes/amber/platform/cert-manager/cloudflare-api-token.sops.yaml
+sops kubernetes/amber/platform/cloudflared/cloudflare-tunnel-token.sops.yaml
+```
+
+- Set `api-token` to a Cloudflare API token scoped to `spicylab.dev` with
+  Zone DNS Edit and Zone Read. Use `letsencrypt-dns-staging` for DNS-01
+  testing and `letsencrypt-dns` for trusted certificates.
+- Set `token` to the connector token for a dedicated, remotely managed
+  Amber tunnel. Reusing the homelab tunnel would split traffic between clusters.
+
+After sync, check both issuers and confirm the Amber connector is healthy
+in Cloudflare. Issuer readiness alone does not test DNS permissions.
+
+```sh
+kubectl --context admin@amber get clusterissuers
+kubectl --context admin@amber -n cloudflared rollout status deployment/cloudflared
+```
+
+No public routes are configured here. For each app you choose to publish,
+configure its hostname in the tunnel with the Kubernetes Service as the
+origin (`http://<service>.<namespace>.svc.cluster.local:<port>`).
+Cloudflare handles edge TLS. Using cert-manager for origin TLS also
+requires a TLS listener that serves the issued certificate.
+
 ## Not set up yet
 
-- cert-manager and cloudflared for `spicylab.dev`
 - Monitoring: blackbox-exporter runs, but nothing scrapes it
