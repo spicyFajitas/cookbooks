@@ -153,10 +153,18 @@ checks their Services internally. They may appear offline during initial sync.
 
 ### LAN-only Argo CD
 
-In UniFi DNS, create a local A record for `argocd.spicylab.dev` pointing
-to `192.168.0.2`. Clients must use this DNS override. Leave the Cloudflare
-tunnel unchanged. Public wildcard DNS still resolves the name, but the
-tunnel's `websecure` listener has no Argo CD route.
+ExternalDNS publishes a DNS-only Cloudflare A record for
+`argocd.spicylab.dev` pointing to `192.168.0.2`. This exact record takes
+precedence over the tunnel wildcard. Anyone can resolve the private
+address. The tunnel's `websecure` listener has no Argo CD route.
+
+ExternalDNS watches only opted-in DNSEndpoints in `external-dns`.
+Its upsert-only policy leaves records in Cloudflare after their manifests
+are removed. The two namespaces use separately encrypted copies of the
+same Cloudflare API token. When rotating the token, update both files.
+
+- `platform/cert-manager/cloudflare-api-token.sops.yaml`
+- `platform/external-dns/cloudflare-api-token.sops.yaml`
 
 Traefik's separate `lan` listener accepts HTTPS from `192.168.0.0/24`.
 The `traefik-lan` Service uses the node's existing IP via
@@ -168,8 +176,9 @@ After sync and certificate issuance, verify the LAN login page and check
 that the public path does not serve Argo CD.
 
 ```sh
-curl -I --resolve argocd.spicylab.dev:443:192.168.0.2 https://argocd.spicylab.dev/
-curl -I --resolve "argocd.spicylab.dev:443:$(dig +short @1.1.1.1 argocd.spicylab.dev A | head -1)" https://argocd.spicylab.dev/
+dig +short @1.1.1.1 argocd.spicylab.dev A  # 192.168.0.2
+curl -I https://argocd.spicylab.dev/
+curl -I --resolve "argocd.spicylab.dev:443:$(dig +short @1.1.1.1 home.spicylab.dev A | head -1)" https://argocd.spicylab.dev/
 ```
 
 ## Certificates and Cloudflare Tunnel
@@ -209,7 +218,7 @@ Homepage has no login. New matching Ingress hosts can become public automaticall
    off so Traefik presents a verified certificate for each requested host.
 3. In Cloudflare DNS, ensure a proxied CNAME named `*` in `spicylab.dev`
    points to `b886d896-80d3-4d40-a64b-771042412787.cfargotunnel.com`.
-   Amber has no external-dns controller. Leave the apex record unchanged.
+   Leave the apex record unchanged.
 
 For each app, keep its own HTTPS Ingress and cert-manager certificate.
 Check readiness and test the public route with:

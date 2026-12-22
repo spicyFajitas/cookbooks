@@ -1,0 +1,18 @@
+provider:
+  name: cloudflare
+
+env:
+  - name: CF_API_TOKEN
+    valueFrom:
+      secretKeyRef:
+        name: cloudflare-api-token
+        key: api-token
+
+namespaced: true
+sources:
+  - crd
+domainFilters:
+  - spicylab.dev
+annotationFilter: external-dns-managed=true
+policy: upsert-only
+txtOwnerId: amber

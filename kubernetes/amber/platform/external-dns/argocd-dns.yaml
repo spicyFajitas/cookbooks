@@ -1,0 +1,17 @@
+apiVersion: externaldns.k8s.io/v1alpha1
+kind: DNSEndpoint
+metadata:
+  name: argocd
+  namespace: external-dns
+  annotations:
+    external-dns-managed: "true"
+spec:
+  endpoints:
+    - dnsName: argocd.spicylab.dev
+      recordType: A
+      targets:
+        - 192.168.0.2
+      recordTTL: 300
+      providerSpecific:
+        - name: external-dns.alpha.kubernetes.io/cloudflare-proxied
+          value: "false"
