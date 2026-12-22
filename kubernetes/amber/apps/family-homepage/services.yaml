@@ -1,20 +1,21 @@
-- Internet:
+- Services:
     - Speed Test:
         icon: speedtest-tracker.png
         description: Internet speed history
         href: https://speedtest.spicylab.dev
         siteMonitor: http://speedtest-tracker.speedtest-tracker.svc.cluster.local/api/healthcheck
-
-- Documents:
     - Paperless:
         icon: paperless-ngx.png
         description: Document archive
         href: https://paperless.spicylab.dev
         siteMonitor: http://paperless-ngx.paperless-ngx.svc.cluster.local:8000
-
-- Recipes:
     - Mealie:
         icon: mealie.png
         description: Recipes and meal planning
         href: https://mealie.adfulton.com
         siteMonitor: https://mealie.adfulton.com
+    - Argo CD:
+        icon: argo-cd.png
+        description: Amber deployments (LAN only)
+        href: https://argocd.spicylab.dev
+        siteMonitor: http://argocd-server.argocd.svc.cluster.local/healthz
