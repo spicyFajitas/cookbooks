@@ -1,5 +1,6 @@
 machine:
   kubelet:
+    image: ghcr.io/siderolabs/kubelet:v{{ .KubernetesVersion }}
     extraMounts:
       - destination: /var/local-path-provisioner
         type: bind
