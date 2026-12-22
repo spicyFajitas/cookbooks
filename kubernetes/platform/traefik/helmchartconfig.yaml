@@ -41,6 +41,11 @@ spec:
               Cf-Ipcountry: keep
               User-Agent: keep
               Referer: keep
+    ports:
+      web:
+        forwardedHeaders:
+          trustedIPs:
+            - 10.42.0.0/16
     metrics:
       prometheus:
         # k3s already runs Traefik with --metrics.prometheus=true on :9100,
