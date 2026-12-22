@@ -12,10 +12,6 @@ spec:
         revision: HEAD
         directories:
           - path: kubernetes/amber/apps/*
-          - path: kubernetes/amber/apps/paperless-ngx
-            exclude: true
-          - path: kubernetes/amber/apps/speedtest-tracker
-            exclude: true
   ignoreApplicationDifferences:
     - jsonPointers:
         - /spec/source/kustomize

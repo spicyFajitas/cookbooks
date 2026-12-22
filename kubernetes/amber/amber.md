@@ -114,11 +114,12 @@ talosctl apply-config --endpoints 192.168.0.2 --nodes 192.168.0.2 --file _out/co
 
 Continue with bootstrap only after installation and reboot succeed.
 
-## Enable Paperless and Speedtest Tracker
+## Paperless and Speedtest Tracker
 
-The ApplicationSet excludes both apps during bootstrap. Confirm K8up is
-running, the NAS is reachable and `local-path` is the default StorageClass.
-Edit each app's encrypted placeholders locally before enabling it.
+The apps ApplicationSet includes both apps. For a fresh installation,
+open the encrypted files locally to retrieve the initial admin credentials.
+Paperless uses `PAPERLESS_ADMIN_USER` and `PAPERLESS_ADMIN_PASSWORD`.
+Speedtest Tracker uses `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 
 ```sh
 export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/amber.txt"
@@ -126,12 +127,9 @@ sops kubernetes/amber/apps/paperless-ngx/paperless-ngx.sops.yaml
 sops kubernetes/amber/apps/speedtest-tracker/speedtest-tracker.sops.yaml
 ```
 
-Replace every `CHANGEME`. For a restore, reuse the original database
-passwords and application keys. For a fresh Speedtest Tracker install,
-use a Laravel `APP_KEY` with the `base64:` prefix and 32 random bytes
-encoded as base64. Remove only the ready app's path and `exclude: true`
-pair in `argocd-apps/apps-appset.yaml` alongside its encrypted update.
-Verify the first backup succeeds after sync.
+Keep the database passwords and application keys for restores. Verify
+the first K8up backup for each namespace after sync. Speedtest Tracker
+allows public dashboard access through the wildcard tunnel.
 
 ## Layout
 
@@ -151,8 +149,7 @@ Verify the first backup succeeds after sync.
 
 Keep NodePorts on trusted networks in UniFi. Speedtest Tracker generates
 links and assets using its HTTPS hostname. Homepage links to both apps and
-checks their Services internally. They will appear offline until enabled
-in the ApplicationSet.
+checks their Services internally. They may appear offline during initial sync.
 
 ## Certificates and Cloudflare Tunnel
 
@@ -179,14 +176,28 @@ kubectl --context admin@amber get clusterissuers
 kubectl --context admin@amber -n cloudflared rollout status deployment/cloudflared
 ```
 
-Traefik runs as a ClusterIP Service. After enabling each application,
-check its certificate with `kubectl --context admin@amber get certificates -A`.
-For each ready hostname above, configure a Cloudflare Tunnel public hostname
-with origin `https://traefik.traefik.svc.cluster.local:443`. Set Origin Server
-Name to the individual hostname (for example, `home.spicylab.dev`), preserve
-the original HTTP Host header and keep certificate verification enabled.
-Configure Cloudflare Access before publishing private apps, especially
-Homepage, which has no login. DNS and tunnel routes are managed in Cloudflare.
+### Wildcard routing
+
+Configure Cloudflare Access for private hosts before enabling the wildcard.
+Homepage has no login. New matching Ingress hosts can become public automatically.
+
+1. On the Amber tunnel, add one published application route for
+   `*.spicylab.dev` to `https://traefik.traefik.svc.cluster.local:443`.
+2. Enable [Match SNI to Host](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/#matchsnitohost).
+   Leave HTTP Host Header and Origin Server Name blank. Keep No TLS Verify
+   off so Traefik presents a verified certificate for each requested host.
+3. In Cloudflare DNS, ensure a proxied CNAME named `*` in `spicylab.dev`
+   points to `b886d896-80d3-4d40-a64b-771042412787.cfargotunnel.com`.
+   Amber has no external-dns controller. Leave the apex record unchanged.
+
+For each app, keep its own HTTPS Ingress and cert-manager certificate.
+Check readiness and test the public route with:
+
+```sh
+kubectl --context admin@amber get certificates -A
+dig +short home.spicylab.dev
+curl -I https://home.spicylab.dev
+```
 
 ## Not set up yet
 
