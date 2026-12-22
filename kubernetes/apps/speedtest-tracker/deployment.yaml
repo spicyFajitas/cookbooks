@@ -40,7 +40,7 @@ spec:
     spec:
       containers:
         - name: speedtest-tracker
-          image: lscr.io/linuxserver/speedtest-tracker:1.15.3
+          image: lscr.io/linuxserver/speedtest-tracker:1.15.2
           imagePullPolicy: Always
           ports:
             - name: web
@@ -56,8 +56,6 @@ spec:
               value: https://speedtest.spicyfajitas.com
             - name: ASSET_URL
               value: https://speedtest.spicyfajitas.com
-            - name: TRUSTED_PROXIES
-              value: "*"
             - name: APP_DEBUG
               value: "false"
             - name: DISPLAY_TIMEZONE
