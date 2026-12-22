@@ -30,7 +30,7 @@ spec:
             - name: PGID
               value: "1000"
             - name: TZ
-              value: America/Los_Angeles
+              value: America/Detroit
             - name: APP_URL
               value: https://speedtest.spicyfajitas.com
             - name: ASSET_URL
@@ -38,11 +38,11 @@ spec:
             - name: APP_DEBUG
               value: "false"
             - name: DISPLAY_TIMEZONE
-              value: America/Los_Angeles
+              value: America/Detroit
             - name: SPEEDTEST_SCHEDULE
               value: "7,27,47 * * * *"
             - name: SPEEDTEST_SERVERS
-              value: "18339"
+              value: "6125"
             - name: DB_CONNECTION
               value: pgsql
             - name: DB_HOST
