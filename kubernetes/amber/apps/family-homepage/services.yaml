@@ -2,8 +2,15 @@
     - Speed Test:
         icon: speedtest-tracker.png
         description: Internet speed history
-        href: http://192.168.0.2:30802
-        siteMonitor: http://192.168.0.2:30802
+        href: https://speedtest.spicylab.dev
+        siteMonitor: http://speedtest-tracker.speedtest-tracker.svc.cluster.local/api/healthcheck
+
+- Documents:
+    - Paperless:
+        icon: paperless-ngx.png
+        description: Document archive
+        href: https://paperless.spicylab.dev
+        siteMonitor: http://paperless-ngx.paperless-ngx.svc.cluster.local:8000
 
 - Recipes:
     - Mealie:

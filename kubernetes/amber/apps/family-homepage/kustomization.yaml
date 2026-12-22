@@ -6,6 +6,7 @@ namespace: family-homepage
 resources:
   - namespace.yaml
   - deployment.yaml
+  - ingress.yaml
 
 configMapGenerator:
   - name: family-homepage-config
@@ -20,7 +21,7 @@ patches:
     patch: |-
       - op: replace
         path: /spec/template/spec/containers/0/env/0/value
-        value: 192.168.0.2:30801
+        value: 192.168.0.2:30801,home.spicylab.dev
   - target:
       kind: Service
     patch: |-

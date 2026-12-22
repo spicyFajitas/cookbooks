@@ -36,7 +36,9 @@ spec:
             - name: PAPERLESS_OCR_LANGUAGE
               value: eng
             - name: PAPERLESS_URL
-              value: http://localhost:8000
+              value: https://paperless.spicylab.dev
+            - name: PAPERLESS_ALLOWED_HOSTS
+              value: paperless.spicylab.dev,localhost,paperless-ngx.paperless-ngx.svc.cluster.local
           envFrom:
             - secretRef:
                 name: paperless-ngx # PAPERLESS_DBPASS, PAPERLESS_SECRET_KEY, PAPERLESS_ADMIN_USER, PAPERLESS_ADMIN_PASSWORD

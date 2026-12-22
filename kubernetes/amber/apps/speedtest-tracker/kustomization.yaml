@@ -9,6 +9,7 @@ resources:
   - pvc.yaml
   - postgres.yaml
   - deployment.yaml
+  - ingress.yaml
   - service.yaml
   - schedule.yaml
 

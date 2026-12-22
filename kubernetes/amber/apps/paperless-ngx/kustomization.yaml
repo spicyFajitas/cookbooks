@@ -10,4 +10,5 @@ resources:
   - postgres.yaml
   - redis.yaml
   - deployment.yaml
+  - ingress.yaml
   - schedule.yaml

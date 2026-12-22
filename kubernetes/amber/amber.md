@@ -143,8 +143,16 @@ Verify the first backup succeeds after sync.
 
 ## Access
 
-Homepage `192.168.0.2:30801` and Speedtest Tracker `192.168.0.2:30802`. Keep these on trusted networks in UniFi. Paperless is
-ClusterIP only until HTTPS is set up (port-forward `svc/paperless-ngx 8000`).
+| Application | HTTPS hostname | LAN NodePort |
+| --- | --- | --- |
+| Homepage | `home.spicylab.dev` | `192.168.0.2:30801` |
+| Paperless | `paperless.spicylab.dev` | None |
+| Speedtest Tracker | `speedtest.spicylab.dev` | `192.168.0.2:30802` |
+
+Keep NodePorts on trusted networks in UniFi. Speedtest Tracker generates
+links and assets using its HTTPS hostname. Homepage links to both apps and
+checks their Services internally. They will appear offline until enabled
+in the ApplicationSet.
 
 ## Certificates and Cloudflare Tunnel
 
@@ -171,11 +179,14 @@ kubectl --context admin@amber get clusterissuers
 kubectl --context admin@amber -n cloudflared rollout status deployment/cloudflared
 ```
 
-No public routes are configured here. For each app you choose to publish,
-configure its hostname in the tunnel with the Kubernetes Service as the
-origin (`http://<service>.<namespace>.svc.cluster.local:<port>`).
-Cloudflare handles edge TLS. Using cert-manager for origin TLS also
-requires a TLS listener that serves the issued certificate.
+Traefik runs as a ClusterIP Service. After enabling each application,
+check its certificate with `kubectl --context admin@amber get certificates -A`.
+For each ready hostname above, configure a Cloudflare Tunnel public hostname
+with origin `https://traefik.traefik.svc.cluster.local:443`. Set Origin Server
+Name to the individual hostname (for example, `home.spicylab.dev`), preserve
+the original HTTP Host header and keep certificate verification enabled.
+Configure Cloudflare Access before publishing private apps, especially
+Homepage, which has no login. DNS and tunnel routes are managed in Cloudflare.
 
 ## Not set up yet
 
