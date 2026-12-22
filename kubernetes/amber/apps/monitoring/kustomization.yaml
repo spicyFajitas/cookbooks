@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: monitoring
+
+resources:
+  - namespace.yaml
+  - grafana-discord.sops.yaml
+  - prometheus.yaml
+  - kube-state-metrics.yaml
+  - grafana.yaml
+
+configMapGenerator:
+  - name: grafana-alerting
+    files:
+      - alerting/contact-points.yaml
+      - alerting/policies.yaml
+      - alerting/rules.yaml

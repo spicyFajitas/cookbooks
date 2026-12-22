@@ -216,6 +216,17 @@ same Cloudflare token. Update both when rotating it. The `traefik-lan`
 Service uses `externalIPs`, which newer kube-proxy versions disable, so migrate
 it before upgrading past that.
 
-## Not set up yet
+## Monitoring
 
-- Monitoring: blackbox-exporter runs, but nothing scrapes it
+`apps/monitoring/` runs Prometheus, kube-state-metrics and Grafana in Amber,
+independent of the homelab. Prometheus scrapes blackbox-exporter probes of
+external sites and the homelab control plane and NAS. Grafana alerts to
+Discord and is LAN-only at `192.168.0.2:30803` (no Ingress, so the tunnel
+can't expose it).
+
+Set the webhook before merging.
+
+```sh
+export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/amber.txt"
+sops kubernetes/amber/apps/monitoring/grafana-discord.sops.yaml
+```
