@@ -5,6 +5,12 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-dns
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Speed Test
+    gethomepage.dev/description: Internet speed history
+    gethomepage.dev/group: Services
+    gethomepage.dev/icon: speedtest-tracker.png
+    gethomepage.dev/pod-selector: app=speedtest-tracker
 spec:
   ingressClassName: traefik
   tls:

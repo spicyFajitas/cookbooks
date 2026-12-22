@@ -14,6 +14,7 @@ spec:
       labels:
         app: homepage
     spec:
+      serviceAccountName: homepage
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
@@ -35,6 +36,9 @@ spec:
             - name: config-map
               mountPath: /app/config/bookmarks.yaml
               subPath: bookmarks.yaml
+            - name: config-map
+              mountPath: /app/config/kubernetes.yaml
+              subPath: kubernetes.yaml
             - name: config-map
               mountPath: /app/config/widgets.yaml
               subPath: widgets.yaml

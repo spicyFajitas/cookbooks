@@ -12,6 +12,12 @@ server:
     annotations:
       cert-manager.io/cluster-issuer: letsencrypt-dns
       traefik.ingress.kubernetes.io/router.entrypoints: lan
+      gethomepage.dev/enabled: "true"
+      gethomepage.dev/name: Argo CD
+      gethomepage.dev/description: Amber deployments (LAN only)
+      gethomepage.dev/group: Services
+      gethomepage.dev/icon: argo-cd.png
+      gethomepage.dev/pod-selector: app.kubernetes.io/name=argocd-server
     tls: true
 
 applicationSet:

@@ -5,6 +5,12 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-dns
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Paperless
+    gethomepage.dev/description: Document archive
+    gethomepage.dev/group: Services
+    gethomepage.dev/icon: paperless-ngx.png
+    gethomepage.dev/pod-selector: app=paperless-ngx
 spec:
   ingressClassName: traefik
   tls:

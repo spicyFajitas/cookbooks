@@ -5,6 +5,12 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-dns
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Grafana
+    gethomepage.dev/description: Amber monitoring
+    gethomepage.dev/group: Services
+    gethomepage.dev/icon: grafana.png
+    gethomepage.dev/pod-selector: app=grafana
 spec:
   ingressClassName: traefik
   tls:

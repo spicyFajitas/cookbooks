@@ -7,11 +7,13 @@ resources:
   - namespace.yaml
   - deployment.yaml
   - ingress.yaml
+  - rbac.yaml
 
 configMapGenerator:
   - name: homepage-config
     files:
       - services.yaml
+      - kubernetes.yaml
       - bookmarks.yaml
       - widgets.yaml
 
