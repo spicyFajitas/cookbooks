@@ -1,0 +1,5 @@
+operator:
+  scanJobTimeout: 10m
+  infraAssessmentScannerEnabled: false
+  clusterComplianceEnabled: false
+  metricsFindingsEnabled: true

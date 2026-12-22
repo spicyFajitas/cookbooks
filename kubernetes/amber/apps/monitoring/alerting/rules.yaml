@@ -100,3 +100,104 @@ groups:
                 - evaluator:
                     type: lt
                     params: [1]
+
+  - orgId: 1
+    name: amber-security
+    folder: Amber
+    interval: 5m
+    rules:
+      - uid: amber-critical-vulnerabilities
+        title: Critical vulnerabilities in running image
+        condition: C
+        for: 15m
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ .Labels.namespace }}/{{ .Labels.resource_name }} ({{ .Labels.image_repository }}:{{ .Labels.image_tag }}) has {{ .Values.A }} critical CVEs"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                sum by (namespace, resource_name, image_repository, image_tag) (trivy_image_vulnerabilities{severity="Critical"})
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0]
+
+      - uid: amber-exposed-secrets
+        title: Exposed secrets in running image
+        condition: C
+        for: 15m
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ .Labels.namespace }}/{{ .Labels.resource_name }} ({{ .Labels.image_repository }}:{{ .Labels.image_tag }}) has {{ .Values.A }} exposed secrets"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                sum by (namespace, resource_name, image_repository, image_tag) (trivy_image_exposedsecrets)
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0]
+
+      - uid: amber-critical-misconfigurations
+        title: Critical workload misconfigurations
+        condition: C
+        for: 15m
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ .Labels.namespace }}/{{ .Labels.name }} has {{ .Values.A }} critical config audit findings"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                sum by (namespace, name) (trivy_resource_configaudits{severity="Critical"})
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0]
