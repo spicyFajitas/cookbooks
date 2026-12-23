@@ -50,10 +50,6 @@ data:
                 href: https://mealie.adfulton.com
                 siteMonitor: https://mealie.adfulton.com
 
-    # Minecraft is raw TCP with no Ingress, so annotation auto-discovery
-    # can't see it -- static entry instead. namespace/podSelector still
-    # give it k8s pod status/CPU/mem; the widget pings the server for
-    # online status and player count over the in-cluster Service.
     - Games:
         - Minecraft:
             icon: minecraft.png
