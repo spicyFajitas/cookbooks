@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: paperless-ngx
-          image: ghcr.io/paperless-ngx/paperless-ngx:3.6.2
+          image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3
           ports:
             - name: web
               containerPort: 8000
