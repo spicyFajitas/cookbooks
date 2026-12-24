@@ -11,7 +11,7 @@ spec:
   sources:
     - repoURL: https://argoproj.github.io/argo-helm
       chart: argocd-image-updater
-      targetRevision: 1.5.3
+      targetRevision: 1.5.4
       helm:
         valueFiles:
           - $values/kubernetes/k3s-homelab/platform/image-updater/values.yaml
