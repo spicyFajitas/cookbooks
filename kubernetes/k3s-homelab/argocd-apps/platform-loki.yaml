@@ -8,7 +8,7 @@ spec:
   sources:
     - repoURL: https://grafana.github.io/helm-charts
       chart: loki
-      targetRevision: 7.7.0
+      targetRevision: 7.8.0
       helm:
         valueFiles:
           - $values/kubernetes/k3s-homelab/platform/loki/values.yaml
