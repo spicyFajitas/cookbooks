@@ -4,7 +4,8 @@
     "config:recommended"
   ],
   "timezone": "America/Los_Angeles",
-  "schedule": [
+  "platformAutomerge": false,
+  "automergeSchedule": [
     "* 1-5 * * *"
   ],
   "prHourlyLimit": 0,
