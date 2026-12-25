@@ -107,6 +107,15 @@
       "automerge": true
     },
     {
+      "matchFileNames": [
+        "kubernetes/amber/talos/installer.yaml"
+      ],
+      "matchDepNames": [
+        "factory.talos.dev/metal-installer/**"
+      ],
+      "overridePackageName": "ghcr.io/siderolabs/talos"
+    },
+    {
       "matchPackageNames": [
         "ghcr.io/siderolabs/talos",
         "ghcr.io/siderolabs/kubelet"
