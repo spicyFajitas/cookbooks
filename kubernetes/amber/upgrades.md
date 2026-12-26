@@ -12,7 +12,7 @@ cd kubernetes/amber/topf
 ```
 
 ```sh
-kubectl --context admin@amber get talosupgrade
+kubectl get talosupgrade
 talosctl --talosconfig _out/talosconfig version
 ```
 
@@ -20,15 +20,15 @@ Talos: edit `kubernetes/amber/platform/tuppr/talosupgrade.yaml` and merge. The n
 reboot.
 
 ```shell
-kubectl --context admin@amber get talosupgrade -w
+kubectl get talosupgrade -w
 ```
 
 Kubernetes: edit `kubernetes/amber/platform/tuppr/kubernetesupgrade.yaml` and merge. There's no
 reboot.
 
 ```sh
-kubectl --context admin@amber get kubernetesupgrade -w
-kubectl --context admin@amber get nodes -o wide
+kubectl get kubernetesupgrade -o wide -w   
+kubectl get nodes -o wide
 ```
 
 Afterwards, set `talosVersion` and `kubernetesVersion` in `topf/topf.yaml` to
