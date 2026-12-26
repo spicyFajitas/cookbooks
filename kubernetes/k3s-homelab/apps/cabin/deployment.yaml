@@ -1,0 +1,101 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cabin
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {}
+  template:
+    metadata:
+      annotations:
+        k8up.io/backupcommand: node /app/homelab/backup.mjs
+        k8up.io/file-extension: .sql
+        k8up.io/backupcommand-container: cabin
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: cabin
+          image: ghcr.io/spicyfajitas/cabin:1.0.1
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ "ALL" ]
+          ports:
+            - name: web
+              containerPort: 8080
+          env:
+            - name: ORIGIN
+              value: https://cabin.spicyfajitas.com
+            - name: SNOW_WORK
+              value: /snow
+          envFrom:
+            - secretRef:
+                name: cabin-auth
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: web
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: web
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: backup-socket
+              mountPath: /tmp
+            - name: snow
+              mountPath: /snow
+              readOnly: true
+        - name: snow
+          image: ghcr.io/spicyfajitas/cabin-snow:1.0.1
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ "ALL" ]
+          env:
+            - name: SNOW_REGIONS
+              value: tahoe,michigan
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1536Mi
+          volumeMounts:
+            - name: snow
+              mountPath: /snow
+            - name: temp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: cabin-data
+        - name: snow
+          persistentVolumeClaim:
+            claimName: cabin-snow
+        - name: temp
+          emptyDir: {}
+        - name: backup-socket
+          emptyDir: {}

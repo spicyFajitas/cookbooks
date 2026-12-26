@@ -1,0 +1,27 @@
+apiVersion: isindir.github.com/v1alpha3
+kind: SopsSecret
+metadata:
+    name: cabin-auth
+    namespace: cabin
+spec:
+    secretTemplates:
+        - name: cabin-auth
+          stringData:
+            OWNER_EMAIL: ENC[AES256_GCM,data:HFj3xdVoHqN9UIrMaQ==,iv:Ps5EKdE0Nr/1IzHeWlIu8aKfsq2oqTEygEPtjuqQTgk=,tag:Ghp1nber/E4V7EwFlonsQQ==,type:str]
+            GOOGLE_CLIENT_ID: ENC[AES256_GCM,data:tXcxpuJPoRc+/JJA+/bL/Qs=,iv:90tgx3Bn+oYRVeMRrMq7LRC1SR8Njy8HwnCLJUP9kRI=,tag:6V3k3Xd6/kCqaqtKguzYRg==,type:str]
+            GOOGLE_CLIENT_SECRET: ENC[AES256_GCM,data:XJJt9na3AWjf9bHGx8yLy41Vqfgp,iv:zOBpp09W7wZPeaHmRSy4UsJjb+mntq7/GoKhwf4lDQI=,tag:n7afEYHWKn8nb1XLjLPkDA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBmUW5GQkJiSU9kRko3QytG
+            OGRBQ0ZySCt6T1ZWZDR2MTNWZzRJZXFNRFV3CjB6TzZuU3RsUmNuT0swMEl0bDJZ
+            anRNY09tMUwzdnZiNk5uRFEzdCtubFEKLS0tIDRSZW1SQ05BWmJLWGZEZTUvdEp6
+            UUtHcWVsM25ObWowcEorbVRhOXFrODgKKynn7FRM8/qjrT/+eOQpMARsYWqP+Obi
+            QPG0fSiJDYbwzJ+5Tdd6gqeh3A51HRnKc+llC1SEzWVCTgakOuKQgQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1a4v9rkhc0lmv9ju0yzsp5gmas7hu982q23jrq4y44dhuqgcsua4qe3wl9x
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-26T16:55:03Z"
+    mac: ENC[AES256_GCM,data:RFgQSIXcatiGvxzyzMQMKNgn7Z1iQ0svSpsPI85BIB+atNUGnLJSNAIEMc6a0Wl8vc1k9SRN/SpdqFWn3pHYmCbycutB+2o1gzsAf18CPyzc5Z0yEoSA45kmRAebKXm83/t3e7Bd8Dfq5Znqa5DQ7U11ibjC1tdtE0C8t07dJek=,iv:vjxjluCK8ft077y5sjqdt67QOrW8z6h07M5LHJvYpO0=,tag:LDrzPK3zaHrLc0/nEBwJkg==,type:str]
+    version: 3.13.3
