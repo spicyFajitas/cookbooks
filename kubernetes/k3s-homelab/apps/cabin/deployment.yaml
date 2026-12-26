@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: cabin
-          image: ghcr.io/spicyfajitas/cabin:1.0.1
+          image: ghcr.io/spicyfajitas/cabin:1.0.3
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
