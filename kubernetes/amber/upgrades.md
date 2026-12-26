@@ -1,5 +1,10 @@
 # Talos Upgrades (tuppr)
 
+Read upstream Talos Linux docs for Support Matrix and Supported Upgrade Paths
+
+- <https://docs.siderolabs.com/talos/v1.15/getting-started/support-matrix>
+- <https://docs.siderolabs.com/talos/v1.15/configure-your-talos-cluster/lifecycle-management/upgrading-talos#supported-upgrade-paths>
+
 ```shell
 export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/amber.txt"
 kubie ctx admin@amber
@@ -11,12 +16,15 @@ kubectl --context admin@amber get talosupgrade
 talosctl --talosconfig _out/talosconfig version
 ```
 
-Kubernetes: edit `platform/tuppr/kubernetesupgrade.yaml` and merge. There's no
+Talos: edit `kubernetes/amber/platform/tuppr/talosupgrade.yaml` and merge. The node(s) will
 reboot.
 
 ```shell
 kubectl --context admin@amber get talosupgrade -w
 ```
+
+Kubernetes: edit `kubernetes/amber/platform/tuppr/kubernetesupgrade.yaml` and merge. There's no
+reboot.
 
 ```sh
 kubectl --context admin@amber get kubernetesupgrade -w
