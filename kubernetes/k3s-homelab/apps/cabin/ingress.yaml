@@ -5,6 +5,12 @@ metadata:
   name: cabin
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-dns
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Cabin
+    gethomepage.dev/description: Cabin stays, shared expenses and snow forecasts
+    gethomepage.dev/group: Homelab
+    gethomepage.dev/pod-selector: app=cabin
+    gethomepage.dev/icon: https://cabin.spicyfajitas.com/cabin/icon-180.png
 spec:
   ingressClassName: traefik
   tls:
