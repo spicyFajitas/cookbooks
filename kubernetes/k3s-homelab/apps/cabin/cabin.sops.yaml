@@ -7,9 +7,9 @@ spec:
     secretTemplates:
         - name: cabin-auth
           stringData:
-            OWNER_EMAIL: ENC[AES256_GCM,data:HFj3xdVoHqN9UIrMaQ==,iv:Ps5EKdE0Nr/1IzHeWlIu8aKfsq2oqTEygEPtjuqQTgk=,tag:Ghp1nber/E4V7EwFlonsQQ==,type:str]
-            GOOGLE_CLIENT_ID: ENC[AES256_GCM,data:tXcxpuJPoRc+/JJA+/bL/Qs=,iv:90tgx3Bn+oYRVeMRrMq7LRC1SR8Njy8HwnCLJUP9kRI=,tag:6V3k3Xd6/kCqaqtKguzYRg==,type:str]
-            GOOGLE_CLIENT_SECRET: ENC[AES256_GCM,data:XJJt9na3AWjf9bHGx8yLy41Vqfgp,iv:zOBpp09W7wZPeaHmRSy4UsJjb+mntq7/GoKhwf4lDQI=,tag:n7afEYHWKn8nb1XLjLPkDA==,type:str]
+            OWNER_EMAIL: ENC[AES256_GCM,data:TDGhOwl6+xS8QGu+kn53vC25gi4X,iv:8Ppphna//57LtkSVqYbm5H9XKPSQa+ccuFqJYW7AK0o=,tag:GbEJ/yKIksnv1kDgZoVdIg==,type:str]
+            GOOGLE_CLIENT_ID: ENC[AES256_GCM,data:pj+9XUlZqu2NI/IZ7aeQ2WZHJkRmVlLL+QyVm7HRE2W+4GgKbLsA4G6ufii71/8Aelh/WDWLM4jF5OMoTkpTCsHvYBmmwRGf,iv:CMLwaeggfUN8eVFSkeBjY0goT1Odlch1wrfVQD7DEzM=,tag:0WO5cBcXLtq38FCNpEZEqA==,type:str]
+            GOOGLE_CLIENT_SECRET: ENC[AES256_GCM,data:1WCB1HyDRgWJv3cQWvlD5Uz4yl9fZhBrL2iTXVWwUp7QYUQ=,iv:H2QVPL8EEJPnCkKejdna1FG9AzlO7sIG7VjdFcs0Fug=,tag:68txBIjHCevz/UiTfSiC6Q==,type:str]
 sops:
     age:
         - enc: |
@@ -22,6 +22,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1a4v9rkhc0lmv9ju0yzsp5gmas7hu982q23jrq4y44dhuqgcsua4qe3wl9x
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-26T16:55:03Z"
-    mac: ENC[AES256_GCM,data:RFgQSIXcatiGvxzyzMQMKNgn7Z1iQ0svSpsPI85BIB+atNUGnLJSNAIEMc6a0Wl8vc1k9SRN/SpdqFWn3pHYmCbycutB+2o1gzsAf18CPyzc5Z0yEoSA45kmRAebKXm83/t3e7Bd8Dfq5Znqa5DQ7U11ibjC1tdtE0C8t07dJek=,iv:vjxjluCK8ft077y5sjqdt67QOrW8z6h07M5LHJvYpO0=,tag:LDrzPK3zaHrLc0/nEBwJkg==,type:str]
+    lastmodified: "2026-12-26T17:57:14Z"
+    mac: ENC[AES256_GCM,data:DhkD7HwP6vgbuyu42PSmowZr0QKvZFjEwj4SX5HsS0emaM79e/6yP+dO7PL9ddbby6BLId/DFiTLxF5YkKJ7DC/OURWxaAzJc9KBciFrVsmwS1wOhWwQo35J+D83N5QEGCg0lbYKw5rfI9NTVfyYL2xBc9SieJKt4iuwRek25r0=,iv:ahSs1pErelgBEln2MjjnRoO2W7L4JELvs6zJMcNrUfs=,tag:tDuORLZqnwxoS7refERAxw==,type:str]
     version: 3.13.3
