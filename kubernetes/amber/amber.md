@@ -101,46 +101,6 @@ Regenerate the talosconfig if it's missing or expired.
 topf talosconfig > ../_out/talosconfig
 ```
 
-## Upgrades (tuppr)
-
-`platform/tuppr/` holds a `TalosUpgrade` and a `KubernetesUpgrade`. Merge
-`argocd-apps/platform-tuppr.yaml` only after `topf apply` has enabled
-`kubernetesTalosAPIAccess`, or every upgrade fails. Renovate PRs for these
-versions don't automerge.
-
-Talos: edit `platform/tuppr/talosupgrade.yaml` and merge. The single node
-reboots, so apps are down for a few minutes.
-
-```sh
-kubectl --context admin@amber get talosupgrade -w
-talosctl --talosconfig _out/talosconfig version
-```
-
-Kubernetes: edit `platform/tuppr/kubernetesupgrade.yaml` and merge. There's no
-reboot.
-
-```sh
-kubectl --context admin@amber get kubernetesupgrade -w
-kubectl --context admin@amber get nodes -o wide
-```
-
-Afterwards, set `talosVersion` and `kubernetesVersion` in `topf/topf.yaml` to
-match, then check for drift. Don't bump `kubernetesVersion` alone and apply it:
-that skips kube-proxy and checks nothing.
-
-```sh
-topf apply --dry-run
-```
-
-## Layout
-
-- `talos/`: patches for the initial install.
-- `topf/`: machine config for ongoing changes.
-- `argocd-apps/`: root app, `apps` ApplicationSet (namespace = directory name)
-  and platform Applications.
-- `apps/<app>/`: plain Kustomize, no shared base.
-- `platform/`: values and manifests for cluster components.
-
 ## Apps
 
 | Application | HTTPS hostname | LAN NodePort |
