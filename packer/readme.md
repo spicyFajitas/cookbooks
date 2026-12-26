@@ -9,7 +9,7 @@ Keywords:
 
 ## Overview
 
-In the packer directory a credentials file needs to be created: `credentials.pkr.hcl`. The data for this can also be found in [the terraform credentials file](../terraform/proxmox/credentials.auto.tfvars)
+Create a local `credentials.pkr.hcl` in the `packer/` directory. Use your Proxmox API credentials and keep the file out of Git.
 
 Contents of file:
 

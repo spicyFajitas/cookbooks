@@ -13,7 +13,13 @@ on:
       - main
       - master
     paths:
+      - "**/*.md"
       - "docs/**"
+      - "ansible/**"
+      - "kubernetes/**"
+      - "packer/**"
+      - "podman/**"
+      - "terraform/**"
       - "mkdocs.yml"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
@@ -33,5 +39,5 @@ jobs:
         with:
           key: ${{ github.ref }}
           path: .cache
-      - run: pip install mkdocs-material 
-      - run: mkdocs gh-deploy --force
+      - run: pip install -r docs/requirements.txt
+      - run: mkdocs gh-deploy --strict --force

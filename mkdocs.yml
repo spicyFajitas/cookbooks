@@ -1,8 +1,17 @@
 site_name: Fajita Docs
 site_url: https://spicyfajitas.github.io/cookbooks/
 repo_url: https://github.com/spicyFajitas/cookbooks/
+edit_uri: edit/main/
 
 docs_dir: "docs/src"
+hooks:
+  - docs/repo_pages.py
+watch:
+  - ansible
+  - kubernetes
+  - packer
+  - podman
+  - terraform
 
 #plugins
 plugins:
@@ -40,9 +49,6 @@ theme:
       toggle:
         icon: material/toggle-switch
         name: Switch to light mode
-
-extra_javascript:
-  - 'javascript/mermaid.min.js'
 
 markdown_extensions:
   - admonition

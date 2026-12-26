@@ -14,20 +14,9 @@ For full documentation regarding the infrastructure of this site, visit the [MkD
 
 Feel free to fork and modify for your own usage.
 
-Markdown documentation files are stored in the `./docs/` folder. Run the `./bin/setup.sh` script to set up a python virtual environment to be able to run `./bin/preview.sh` and view changes locally before pushing to your repo. I edit my docs in WSL instances - you can edit anywhere but the scripts are only supported on Linux.
+Site guides live in `docs/src/`. Project docs are kept next to their code and published here too, including the [Amber setup](../../kubernetes/amber/amber.md) and [upgrade runbook](../../kubernetes/amber/upgrades.md).
 
-### CI
-
-CI rebuilds and publishes the site only when a push to `main` changes the docs - see `.github/workflows/ci.yml`:
-
-```yml
-    paths:
-      - "docs/**"
-      - "mkdocs.yml"
-      - ".github/workflows/ci.yml"
-```
-
-Pushes that don't touch these paths don't start a workflow run at all, so there are no skipped runs. To rebuild by hand, run the workflow from the Actions tab (`workflow_dispatch`).
+See the [preview and publishing instructions](../README.md) to build the site locally or check which changes trigger deployment.
 
 ## Links
 

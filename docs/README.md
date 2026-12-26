@@ -11,7 +11,7 @@ From the `cookbooks` repository root:
 ./docs/bin/preview.sh  # Start the live-reloading server
 ```
 
-Open <http://127.0.0.1:8000/cookbooks/>. Edit Markdown in [`docs/src/`](src/) and the browser will refresh as you save. Press **Ctrl+C** in the terminal to stop the server.
+Open <http://127.0.0.1:8000/cookbooks/>. The preview watches `docs/src/` and the project directories listed below. Press **Ctrl+C** in the terminal to stop the server.
 
 ### Useful options
 
@@ -26,3 +26,7 @@ The preview script uses MkDocs’ incremental rebuilds for faster edits. MkDocs 
 ## Published site
 
 [Fajita Docs](https://spicyfajitas.github.io/cookbooks/) is built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) and published to GitHub Pages by the [docs workflow](../.github/workflows/docs.yml).
+
+Site guides live in `docs/src/`. The build also picks up Git-tracked Markdown and images in `ansible/`, `kubernetes/`, `packer/`, `podman/`, and `terraform/`. Keep project docs next to their code. The site follows the directory structure, uses `README.md` as a section landing page, and links back to the original source for edits.
+
+Archived docs, agent instructions, app templates, and the outdated Ansible and Kubernetes overview READMEs are excluded. New files appear after Git tracks them; restart the preview after adding or removing pages to refresh navigation. Validate before publishing with `./docs/env/bin/mkdocs build --strict`.

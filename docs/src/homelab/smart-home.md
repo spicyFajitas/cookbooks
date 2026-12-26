@@ -20,7 +20,7 @@
 
 Sub GHz (MHz radio)
 
-[Overhead light radio control file](../../../../../../Downloads/Light_toggle.sub)
+Overhead light radio control file: `Light_toggle.sub` (not included in this repository).
 
 ??? Note "Remote FCC Information"
     | FCC ID             | Device Details                     |
@@ -43,7 +43,7 @@ Sub GHz (MHz radio)
 
 Infrared
 
-[AC infrared control file](../../../../../../Downloads/Reeeeeeeeee.ir)
+AC infrared control file: `Reeeeeeeeee.ir` (not included in this repository).
 
 - <https://esphome.io/components/climate/midea/>
 - <https://www.home-assistant.io/integrations/midea/>

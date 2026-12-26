@@ -273,11 +273,11 @@ First you want to copy the image you want to have hosted into /it-docs/src/files
 
 Example:
 
-```![](../file/demodoge.png)```
+```![](file/demodoge.png)```
 
 Result:
 
-![](../file/demodoge.png)
+![](file/demodoge.png)
 
 ## Referencing Another Page
 
@@ -285,17 +285,17 @@ You can link/reference another page in the docs by relative file path.
 
 Example:
 
-```[My proxmox documentation page](../homelab/proxmox.md)```
+```[My proxmox documentation page](homelab/proxmox.md)```
 
-[My proxmox documentation page](../homelab/proxmox.md)
+[My proxmox documentation page](homelab/proxmox.md)
 
 You can also link/refernece a specific header on the page.
 
 Example:
 
-```[my cloud init ubuntu template - proxmox documentation](../homelab/proxmox.md#cloud-init-ubuntu-template)```
+```[my cloud init ubuntu template - proxmox documentation](homelab/proxmox.md#cloud-init-ubuntu-template)```
 
-[my cloud init ubuntu template - proxmox documentation](../homelab/proxmox.md#cloud-init-ubuntu-template)
+[my cloud init ubuntu template - proxmox documentation](homelab/proxmox.md#cloud-init-ubuntu-template)
 
 ## Check Lists
 
