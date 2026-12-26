@@ -67,7 +67,7 @@ spec:
               mountPath: /snow
               readOnly: true
         - name: snow
-          image: ghcr.io/spicyfajitas/cabin-snow:1.0.1
+          image: ghcr.io/spicyfajitas/cabin-snow:1.0.3
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
