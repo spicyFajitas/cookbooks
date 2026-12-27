@@ -87,6 +87,10 @@ data:
         - GitHub Cookbooks:
             - abbr: Cook Books
               href: https://github.com/spicyfajitas/cookbooks
+        
+        - Cabin Reservations:
+            - abbr: Cabin
+              href: https://livefreeandfly.org/cabin/
 
         - MTU Shell Website:
             - abbr: Shell Blog
