@@ -50,11 +50,13 @@ streams `pg_dump` to K8up; its raw PVC is deliberately excluded.
 
 ### Check the source
 
+Use the two Kubie files explicitly for migration commands so `old` and `new`
+work from the same shell. Section 3 creates the new file.
+
 ```bash
-kubectl config get-contexts
-# Set OLD_CONTEXT to the verified K3s context in this shell.
-old() { kubectl --context "${OLD_CONTEXT:?Set the K3s context}" "$@"; }
-new() { kubectl --context "${NEW_CONTEXT:?Set the Talos context}" "$@"; }
+old() { kubectl --kubeconfig "$HOME/.kube/config/k3s.yaml" "$@"; }
+new() { kubectl --kubeconfig "$HOME/.kube/config/talos-homelab.yaml" "$@"; }
+old config current-context
 old get nodes -o wide
 old get pvc -A
 old get pv,storageclass
@@ -114,59 +116,20 @@ Verify the Job and snapshot as described in section 4. Leave the old PVC
 intact. Recover individual files only if needed. Keep the new deployment
 disabled until wanted: its entrypoint retries remote control every 30 seconds.
 
-## 2. Provision a separate Talos VM
+## 2. Build VM
 
-Use a new `terraform/homelab/` root and independent state. The existing
-[Proxmox root](../../terraform/proxmox/main.tf) manages an unrelated Ubuntu
-clone with Telmate. Do not import or replace that VM or the K3s VM.
+Build VM in Proxmox
 
-1. Confirm spare CPU, RAM and datastore capacity while both VMs run. Start
-   with one schedulable control plane. The Minecraft requests alone total
-   9 GiB RAM, with 15 GiB combined limits. Reserve an unused VM ID, MAC and
-   LAN address on the correct bridge. Verify `pve`, `vmbr0`, gateway, subnet,
-   DNS and datastore IDs in Proxmox. Use a DHCP reservation so the maintenance
-   environment and installed OS are reachable at the same address.
-2. Pin [bpg/proxmox](https://registry.terraform.io/providers/bpg/proxmox/latest/docs)
-   and use a scoped API token for `https://10.100.10.10:8006/` with TLS
-   verification. Use encrypted, locked, versioned state. Keep Talos machine
-   secrets, client credentials and Kubernetes resources out of Terraform.
-3. Attach a verified [Image Factory](https://factory.talos.dev/) ISO with
-   `siderolabs/qemu-guest-agent`. Create a `proxmox_virtual_environment_vm`
-   with VirtIO networking, separate OS and data disks, and `prevent_destroy`.
-   Include both disks in VM backups. Boot the ISO for installation, then
-   prefer the installed disk. Avoid waiting for guest-agent discovery before
-   the maintenance environment is reachable.
-4. Run `terraform fmt -check`, `terraform init`, `terraform validate` and
-   review `terraform plan` in the new root. Proceed only if every change
-   belongs to the new cluster. After provisioning, confirm a second plan
-   proposes no replacements.
+1.14.7 image with Qemu guest agent
 
-### First boot and TOPF handoff
+<https://factory.talos.dev/image/ce4c980550dd2ab1b17bbf2b08801c7eb59418eafe8f279833297925d67c7515/v1.14.7/metal-amd64.iso>
 
-Follow [Amber's install and credential handoff](../amber/amber.md) with
-homelab-specific settings. `talosctl` handles the one-time bootstrap.
-
-1. Inspect `talosctl get disks --insecure --nodes "$NEW_IP"` on the **new**
-   maintenance IP. Match disk serials to Proxmox. Installation erases the
-   selected OS disk. Use a distinct, stable selector for the data disk.
-2. Generate and validate a fresh single-node config for `homelab` at
-   `https://<reserved-IP>:6443`. Pin compatible Talos and Kubernetes versions
-   and use the ISO's installer schematic. Enable control-plane scheduling,
-   verify API SANs, retain Flannel and `cluster.local`, and avoid LAN/VPN
-   overlaps. Include the storage configuration below before installation.
-3. Apply the validated config to the maintenance IP, boot from disk,
-   bootstrap etcd **once**, and retrieve a private kubeconfig. Detach the
-   ISO through the VM configuration. Subsequent upgrades run in place.
-4. Build `kubernetes/homelab/topf/` using [Amber's layout](../amber/topf/topf.yaml).
-   Set the actual endpoint, node, versions, install disk, schematic, network
-   and storage patches. Before the first TOPF command, import the original
-   machine secrets with `talosctl gen secrets --from-controlplane-config`
-   in a private directory. Encrypt the bundle with SOPS for the homelab age
-   recipient before placing `secrets.yaml` in the TOPF directory. Back up
-   the identity and bundle independently. Never copy Amber's credentials.
-5. From the homelab TOPF directory, run `topf apply --dry-run`. Resolve
-   unexpected differences before using `topf apply` for machine changes.
-   Keep the pinned versions aligned with the running cluster.
+```yaml
+customization:
+    systemExtensions:
+        officialExtensions:
+            - siderolabs/qemu-guest-agent
+```
 
 ### Storage
 
@@ -195,17 +158,38 @@ tuppr for upgrades; changing TOPF's Kubernetes pin alone skips kube-proxy.
 
 ## 3. Bootstrap without activating production
 
-Use separate, explicit kubeconfig contexts. Verify node IPs and distinct
-cluster identities before making changes. Point `TALOSCONFIG` at the new
-private client config.
+### Register the new cluster with Kubie
+
+These commands assume the selected Talos context already has the correct
+endpoint and node. After initial bootstrap, verify the node identity and
+health. Export a standalone kubeconfig once, leaving existing files intact.
+
+```bash
+talosctl get members
+talosctl health
+umask 077
+talosctl kubeconfig --merge=false "$HOME/.kube/config/talos-homelab.yaml"
+new config current-context
+```
+
+Verify the node addresses and confirm the two `kube-system` UIDs differ
+before running any writes.
 
 ```bash
 old get nodes -o wide
 new get nodes -o wide
 old get ns kube-system -o jsonpath='{.metadata.uid}{"\n"}'
 new get ns kube-system -o jsonpath='{.metadata.uid}{"\n"}'
-talosctl --endpoints "$NEW_IP" --nodes "$NEW_IP" health
 ```
+
+For interactive work, enter a Kubie shell using the generated context name.
+Run `exit` to return to the migration shell and its helpers.
+
+```bash
+kubie ctx -f "$HOME/.kube/config/talos-homelab.yaml" "$(new config current-context)"
+```
+
+### Stage Argo CD
 
 **Do not sync the K3s root or wildcard [ApplicationSet](../k3s-homelab/argocd-apps/apps-appset.yaml).**
 It discovers every app. A new Minecraft StatefulSet defaults to one replica
