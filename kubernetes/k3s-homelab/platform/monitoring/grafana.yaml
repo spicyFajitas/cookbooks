@@ -107,6 +107,13 @@ spec:
             limits:
               cpu: "1"
               memory: 512Mi
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: web
+            timeoutSeconds: 3
+            periodSeconds: 5
+            failureThreshold: 36
           readinessProbe:
             httpGet:
               path: /api/health
