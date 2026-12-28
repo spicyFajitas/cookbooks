@@ -51,9 +51,6 @@ certs/*.key
 .claude*
 ynab.md
 
-# python stuff
-**/__pycache__
-
 *.tgz
 
 # Talos generated configs and kubeconfigs

@@ -3,3 +3,5 @@ operator:
   infraAssessmentScannerEnabled: false
   clusterComplianceEnabled: false
   metricsFindingsEnabled: true
+trivyOperator:
+  skipResourceByLabels: "k8up.io/type"
