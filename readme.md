@@ -33,6 +33,7 @@ git config --global user.email johndoe@example.com
 - [ ] Better DNS for homelab
 - [ ] Geo-ip blocking
 - [ ] Crowdsec and crowdsec-waf?
+- [ ] Contemplate upping `revisionHistoryLimit` to 2
 
 Multi-lab To Do's
 

@@ -13,6 +13,7 @@ spec:
   # can scale; it finds this by name, so name == serviceName == the
   # Service's name.
   serviceName: minecraft
+  revisionHistoryLimit: 0
   selector:
     matchLabels:
       app: minecraft

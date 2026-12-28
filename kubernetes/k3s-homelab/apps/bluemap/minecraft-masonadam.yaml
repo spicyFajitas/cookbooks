@@ -10,6 +10,7 @@ metadata:
     app: bluemap
 spec:
   replicas: 1
+  revisionHistoryLimit: 0
   selector:
     matchLabels:
       app: bluemap

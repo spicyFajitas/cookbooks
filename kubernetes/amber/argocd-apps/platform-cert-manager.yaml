@@ -10,6 +10,9 @@ spec:
       chart: cert-manager
       targetRevision: v1.22.0
       helm:
+        valuesObject:
+          global:
+            revisionHistoryLimit: 0
         valueFiles:
           - $values/kubernetes/k3s-homelab/platform/cert-manager/values.yaml
     - repoURL: https://github.com/spicyFajitas/cookbooks.git

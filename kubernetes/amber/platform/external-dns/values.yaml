@@ -1,3 +1,5 @@
+revisionHistoryLimit: 0
+
 provider:
   name: cloudflare
 

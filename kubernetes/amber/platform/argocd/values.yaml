@@ -1,4 +1,5 @@
 global:
+  revisionHistoryLimit: 0
   domain: argocd.spicylab.dev
 
 configs:

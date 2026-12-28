@@ -6,6 +6,7 @@ metadata:
     app: wins
 spec:
   replicas: 1
+  revisionHistoryLimit: 0
   strategy:
     type: Recreate
   selector:

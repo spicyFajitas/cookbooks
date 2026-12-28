@@ -12,6 +12,8 @@ spec:
     helm:
       skipCrds: true
       valuesObject:
+        deployment:
+          revisionHistoryLimit: 0
         service:
           spec:
             type: ClusterIP

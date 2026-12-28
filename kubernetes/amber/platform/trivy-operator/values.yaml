@@ -1,4 +1,5 @@
 operator:
+  revisionHistoryLimit: 0
   scanJobTimeout: 10m
   infraAssessmentScannerEnabled: false
   clusterComplianceEnabled: false

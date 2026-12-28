@@ -12,6 +12,12 @@ spec:
     kustomize:
       patches:
         - target:
+            kind: Deployment
+          patch: |-
+            - op: add
+              path: /spec/revisionHistoryLimit
+              value: 2
+        - target:
             kind: StorageClass
             name: local-path
           patch: |-

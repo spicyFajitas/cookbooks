@@ -8,6 +8,7 @@ metadata:
     app: speedtest-tracker
 spec:
   replicas: 1
+  revisionHistoryLimit: 0
   strategy:
     type: Recreate # RWO config PVC, and two schedulers would double-run every test
   selector:

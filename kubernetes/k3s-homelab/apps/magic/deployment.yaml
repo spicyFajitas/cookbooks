@@ -7,6 +7,7 @@ metadata:
     app: edhrec-analyzer
 spec:
   replicas: 1
+  revisionHistoryLimit: 0
   strategy:
     type: Recreate # avoid two pods fighting over the same RWO PVCs
   selector:

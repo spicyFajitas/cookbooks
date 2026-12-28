@@ -7,6 +7,7 @@ metadata:
     app: karakeep
 spec:
   replicas: 1
+  revisionHistoryLimit: 0
   strategy:
     type: Recreate # RWO PVC holding the SQLite database
   selector:
