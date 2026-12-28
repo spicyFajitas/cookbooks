@@ -8,7 +8,7 @@ spec:
   sources:
     - repoURL: registry-1.docker.io/locustbaby
       chart: trivy-ui
-      targetRevision: 0.0.5
+      targetRevision: 0.1.0
       helm:
         valueFiles:
           - $values/kubernetes/amber/platform/trivy-ui/values.yaml
