@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: wins
+  labels:
+    app: wins
+spec:
+  type: ClusterIP
+  selector:
+    app: wins
+  ports:
+    - name: web
+      port: 80
+      targetPort: web

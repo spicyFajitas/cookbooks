@@ -108,6 +108,17 @@ topf talosconfig > ../_out/talosconfig
 | Homepage | `home.spicylab.dev` | `192.168.0.2:30801` |
 | Paperless | `paperless.spicylab.dev` | None |
 | Speedtest Tracker | `speedtest.spicylab.dev` | `192.168.0.2:30802` |
+| Wins | `wins.spicylab.dev` | None |
+
+Before merging Wins, replace the encrypted `WINS_PASSWORD` placeholder
+using SOPS. Sign in as `wins`. Verify that the image tag published by
+[Wins](https://github.com/spicyFajitas/wins) matches the Deployment and
+that Amber and Renovate can pull from GHCR. The manifests assume public
+package visibility.
+
+K8up backs up a live SQLite snapshot to `k8up-wins-amber` nightly. For
+recovery, restore the snapshot as `/data/wins.sqlite` with UID/GID 1000
+on a clean volume while Wins is stopped.
 
 Get the initial admin credentials from the encrypted files. Paperless uses
 `PAPERLESS_ADMIN_USER` and `PAPERLESS_ADMIN_PASSWORD`. Speedtest Tracker uses
@@ -117,6 +128,7 @@ Get the initial admin credentials from the encrypted files. Paperless uses
 export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/amber.txt"
 sops kubernetes/amber/apps/paperless-ngx/paperless-ngx.sops.yaml
 sops kubernetes/amber/apps/speedtest-tracker/speedtest-tracker.sops.yaml
+sops kubernetes/amber/apps/wins/wins.sops.yaml
 ```
 
 Keep NodePorts on trusted networks. Speedtest Tracker's dashboard is public

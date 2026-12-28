@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wins
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-dns
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Wins
+    gethomepage.dev/description: Daily and weekly checklists
+    gethomepage.dev/group: Services
+    gethomepage.dev/icon: mdi-check-circle-outline
+    gethomepage.dev/pod-selector: app=wins
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - wins.spicylab.dev
+      secretName: wins-tls
+  rules:
+    - host: wins.spicylab.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: wins
+                port:
+                  name: web

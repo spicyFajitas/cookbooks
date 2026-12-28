@@ -98,6 +98,11 @@
   },
   "packageRules": [
     {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/spicyfajitas/wins"],
+      "versioning": "semver"
+    },
+    {
       "matchUpdateTypes": [
         "minor",
         "patch",

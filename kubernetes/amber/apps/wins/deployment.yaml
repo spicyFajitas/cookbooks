@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wins
+  labels:
+    app: wins
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: wins
+  template:
+    metadata:
+      labels:
+        app: wins
+      annotations:
+        k8up.io/backupcommand: node --no-warnings /app/backup.js
+        k8up.io/file-extension: .sqlite
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: wins
+          image: ghcr.io/spicyfajitas/wins:1.0.1
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: WINS_DB
+              value: /data/wins.sqlite
+            - name: WINS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: wins
+                  key: WINS_PASSWORD
+          ports:
+            - name: web
+              containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: web
+          resources:
+            requests:
+              cpu: 10m
+              memory: 48Mi
+            limits:
+              memory: 192Mi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: wins
