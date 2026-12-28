@@ -6,9 +6,9 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: https://github.com/locustbaby/trivy-ui.git
-      path: charts/trivy-ui
-      targetRevision: v0.0.5
+    - repoURL: registry-1.docker.io/locustbaby
+      chart: trivy-ui
+      targetRevision: 0.0.5
       helm:
         valueFiles:
           - $values/kubernetes/amber/platform/trivy-ui/values.yaml
