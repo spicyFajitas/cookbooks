@@ -122,6 +122,18 @@ Only contact points: a Discord channel webhook. Swapping to
 email/ntfy/Slack is just a different `type:` + settings in
 `alerting/contact-points.yaml`.
 
+### Trivy
+
+Open [Trivy UI](https://trivy-ui.spicyfajitas.com/) from the LAN or Homepage.
+It reads k3s reports using an in-cluster service account. There is no separate
+login. ExternalDNS points the hostname at the private load balancer, and the
+Ingress accepts only `websecure`. Keep the wildcard tunnel on HTTP port 80.
+
+Prometheus scrapes the operator's headless Service on pod port 8080.
+Grafana tracks critical CVEs, exposed secrets and critical misconfigurations.
+Critical CVE notifications are muted as on Amber. The other two alerts link
+to filtered reports in Discord.
+
 ### Discord webhook secret
 
 `secrets/grafana-discord.sops.yaml` -- **apply it before syncing**, Grafana

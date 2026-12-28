@@ -39,6 +39,9 @@ data:
         scrape_interval: 15s
         static_configs:
           - targets: ['edhrec-analyzer-metrics.magic.svc.cluster.local:8502']
+      - job_name: 'trivy-operator'
+        static_configs:
+          - targets: ['trivy-operator.trivy-system.svc.cluster.local:8080']
       - job_name: 'traefik'
         # k3s's bundled Traefik -- request rate/status/latency per
         # Ingress backend (`service` label, e.g.

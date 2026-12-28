@@ -1,8 +1,14 @@
 # Replaces the whole notification policy tree -- fine, nothing else
-# manages it. Everything goes to Discord;
-# upgrades use a receiver without "resolved" messages. Grouped per alert rule
+# manages it. Critical CVEs stay in Grafana and Trivy UI.
+# Upgrades use a receiver without "resolved" messages. Grouped per alert rule
 # + namespace so one broken app is one message, not one per pod.
 apiVersion: 1
+muteTimes:
+  - orgId: 1
+    name: always
+    time_intervals:
+      - weekdays: ["sunday:saturday"]
+
 policies:
   - orgId: 1
     receiver: discord
@@ -14,3 +20,7 @@ policies:
       - receiver: discord-upgrades
         object_matchers:
           - ["severity", "=", "info"]
+      - receiver: discord
+        object_matchers:
+          - ["alertname", "=", "Critical vulnerabilities in running image"]
+        mute_time_intervals: ["always"]
