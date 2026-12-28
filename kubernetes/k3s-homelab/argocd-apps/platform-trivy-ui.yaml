@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: trivy-ui
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: registry-1.docker.io/locustbaby
+      chart: trivy-ui
+      targetRevision: 0.0.5
+      helm:
+        valueFiles:
+          - $values/kubernetes/k3s-homelab/platform/trivy-ui/values.yaml
+    - repoURL: https://github.com/spicyFajitas/cookbooks.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: trivy-ui
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true

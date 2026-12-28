@@ -1,0 +1,34 @@
+image:
+  tag: v0.0.5
+
+kubeconfigs:
+  enabled: false
+  create: false
+
+clusterSources:
+  k3s:
+    type: inCluster
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-dns
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    external-dns-managed: "true"
+    external-dns.kubernetes.io/cloudflare-proxied: "false"
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Trivy UI
+    gethomepage.dev/description: k3s security reports (LAN only)
+    gethomepage.dev/group: Homelab
+    gethomepage.dev/icon: mdi-shield-search
+    gethomepage.dev/pod-selector: app.kubernetes.io/name=trivy-ui
+  hosts:
+    - host: trivy-ui.spicyfajitas.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: trivy-ui-tls
+      hosts:
+        - trivy-ui.spicyfajitas.com
