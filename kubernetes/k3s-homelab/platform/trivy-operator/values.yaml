@@ -1,5 +1,6 @@
 operator:
   scanJobTimeout: 10m
+  scanJobsConcurrentLimit: 1
   infraAssessmentScannerEnabled: false
   clusterComplianceEnabled: false
   metricsFindingsEnabled: true
