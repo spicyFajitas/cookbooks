@@ -28,6 +28,7 @@ git config --global user.email johndoe@example.com
 - [ ] k3s: back up the control-plane datastore (`k3s etcd-snapshot` or the SQLite file), single control plane is a SPOF
 - [ ] NFS storage provisioner pointed at TrueNAS (app PVCs use `local-path` for now)
 - [ ] PR diff preview for Kubernetes changes (currently schema/render validation only)
+- [ ] Make vulnerability reports and SBOMs easier to interpret by matching findings to affected packages and highlighting severity and available fixes
 - [ ] Secrets management other than SOPS?
 - [ ] Better DNS for homelab
 - [ ] Geo-ip blocking
