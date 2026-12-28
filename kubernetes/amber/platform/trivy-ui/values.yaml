@@ -1,0 +1,32 @@
+image:
+  tag: v0.0.5
+
+kubeconfigs:
+  enabled: false
+  create: false
+
+clusterSources:
+  amber:
+    type: inCluster
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-dns
+    traefik.ingress.kubernetes.io/router.entrypoints: lan
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Trivy UI
+    gethomepage.dev/description: Amber security reports (LAN only)
+    gethomepage.dev/group: Services
+    gethomepage.dev/icon: mdi-shield-search
+    gethomepage.dev/pod-selector: app.kubernetes.io/name=trivy-ui
+  hosts:
+    - host: trivy-ui.spicylab.dev
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: trivy-ui-tls
+      hosts:
+        - trivy-ui.spicylab.dev

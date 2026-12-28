@@ -116,6 +116,7 @@ groups:
           severity: warning
         annotations:
           summary: "{{ .Labels.namespace }}/{{ .Labels.resource_name }} ({{ .Labels.image_repository }}:{{ .Labels.image_tag }}) has {{ .Values.A }} critical CVEs"
+          runbook_url: "https://trivy-ui.spicylab.dev/?cluster=amber&type=vulnerabilityreports&namespace={{ .Labels.namespace }}&search={{ .Labels.resource_name }}"
         data:
           - refId: A
             relativeTimeRange:
@@ -148,6 +149,7 @@ groups:
           severity: critical
         annotations:
           summary: "{{ .Labels.namespace }}/{{ .Labels.resource_name }} ({{ .Labels.image_repository }}:{{ .Labels.image_tag }}) has {{ .Values.A }} exposed secrets"
+          runbook_url: "https://trivy-ui.spicylab.dev/?cluster=amber&type=exposedsecretreports&namespace={{ .Labels.namespace }}&search={{ .Labels.resource_name }}"
         data:
           - refId: A
             relativeTimeRange:
@@ -180,6 +182,7 @@ groups:
           severity: warning
         annotations:
           summary: "{{ .Labels.namespace }}/{{ .Labels.name }} has {{ .Values.A }} critical config audit findings"
+          runbook_url: "https://trivy-ui.spicylab.dev/?cluster=amber&type=configauditreports&namespace={{ .Labels.namespace }}&search={{ .Labels.name }}"
         data:
           - refId: A
             relativeTimeRange:

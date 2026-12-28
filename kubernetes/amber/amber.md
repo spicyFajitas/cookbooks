@@ -202,3 +202,14 @@ Set the webhook before merging.
 export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/amber.txt"
 sops kubernetes/amber/apps/monitoring/grafana-discord.sops.yaml
 ```
+
+### Trivy reports
+
+Open [Trivy UI](https://trivy-ui.spicylab.dev/) from the LAN or use the
+Trivy UI tile on Homepage. The dashboard reads Amber's Trivy Operator reports
+with a read-only service account. It has no separate login and relies on
+Traefik's `lan` listener for access control.
+
+Firing Trivy alerts link to reports filtered by namespace and workload.
+Critical CVE notifications remain muted in Discord. Review those findings
+in [Vulnerability Reports](https://trivy-ui.spicylab.dev/?cluster=amber&type=vulnerabilityreports).
