@@ -8,7 +8,7 @@ spec:
   sources:
     - repoURL: ghcr.io/home-operations/charts
       chart: tuppr
-      targetRevision: 0.5.16
+      targetRevision: 0.5.18
       helm:
         valueFiles:
           - $values/kubernetes/amber/platform/tuppr/values.yaml
