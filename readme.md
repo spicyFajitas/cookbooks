@@ -34,6 +34,8 @@ git config --global user.email johndoe@example.com
 - [ ] Geo-ip blocking
 - [ ] Crowdsec and crowdsec-waf?
 - [ ] Contemplate upping `revisionHistoryLimit` to 2
+- [ ] Add one off wins section for daily non-recurring wins
+- [ ] Rebuild Claude container to support claude, codex, or gemini
 
 Multi-lab To Do's
 
