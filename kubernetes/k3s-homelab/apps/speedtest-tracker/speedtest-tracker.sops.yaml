@@ -7,7 +7,7 @@ spec:
     secretTemplates:
         - name: speedtest-tracker
           stringData:
-            DB_PASSWORD: ENC[AES256_GCM,data:msBhnbGj+s0=,iv:eoqh4pYghWoT+SSo+NdIgnNGb7P0SMbAccr1kVP2FBI=,tag:izk02rljJ7NP50VGq98Ewg==,type:str]
+            DB_PASSWORD: ENC[AES256_GCM,data:Q2nxOySsiCjJPXme48KlSBzH7wSvZeKiS4FkcdV3PKoYOewpX4Bo/TkKfkL53Jvie9/nKwPIxFd1ObkSQid5FA==,iv:Lx9CSMutgtWNxscObqjWB4LwvBl2EQ1vi4YgzZoOHOo=,tag:fnDIlAoWhPXDjtR15pht8g==,type:str]
             APP_KEY: ENC[AES256_GCM,data:XtlB/CWP3AqHxke3Wf1wy5K1pl9l/iaLo9wdVAa5LhOUoJ1SwGo9sY/uZ47ln1YEtFqI,iv:NsmDfemuCH2Z9T1AMOLVj9wKH4B+WWXe9NSm2Xrm7dQ=,tag:PMb0GvTDkmKzgPS2RQUKLg==,type:str]
 sops:
     age:
@@ -21,6 +21,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1a4v9rkhc0lmv9ju0yzsp5gmas7hu982q23jrq4y44dhuqgcsua4qe3wl9x
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-11-01T21:48:48Z"
-    mac: ENC[AES256_GCM,data:EZGrfink2G4HdS2wT0prLpyTpOtI5Ir85DTXk0xuT09JWmREsSIms3mI9O6GMT4I63YK406ey1YgHf8FE5akIl8FTmUoru+SMLFcMz9kYPS9zR6G83B2O4X6JHRqSI3fKPJolMTCz3V26frzra9BozFsc70FpfceQEdMgrz6cxs=,iv:QH3ucrh6hiV6XYVxWj6MWLkwK/MMAB/N822prJbzy7E=,tag:VLqe1amYUnzvA1g/Lpqzgg==,type:str]
+    lastmodified: "2026-12-29T20:28:40Z"
+    mac: ENC[AES256_GCM,data:EQRP++ZT+gLCH5gmI9RdU/PNcdNOdIixNv58F4AgE6Atd0ES7Eu82QSzrJVvGNkRuoK1qULAnAVXkz9cW3TqmX0I16uKfDT/BlNTTPdx8bQe2usGSd3uimUQucpG1ig9Dtz6+iUSMHSPc3K0fzXLyOoubx3bdFF3ySs9KY0+FN0=,iv:nYtgBt1/PyOfvlwNaH0503r1krNa/4CQL+iqlLVKetQ=,tag:GUHZf6LGR3aI2iwU9M2Xyg==,type:str]
     version: 3.13.3
