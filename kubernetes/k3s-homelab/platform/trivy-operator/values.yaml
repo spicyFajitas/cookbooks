@@ -4,6 +4,7 @@ operator:
   infraAssessmentScannerEnabled: false
   clusterComplianceEnabled: false
   metricsFindingsEnabled: true
+  metricsExposedSecretInfo: true
 trivyOperator:
   skipResourceByLabels: "k8up.io/type"
 targetWorkloads: "pod,replicaset,replicationcontroller,statefulset,daemonset,cronjob,job"

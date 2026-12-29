@@ -251,8 +251,19 @@ groups:
             model:
               refId: A
               instant: true
+              # Subtract only Debian's unused snakeoil key from the Postgres count.
               expr: >-
-                sum by (namespace, resource_name, image_repository, image_tag) (trivy_image_exposedsecrets)
+                sum by (namespace, resource_name, image_repository, image_tag) (
+                  trivy_image_exposedsecrets
+                  or -trivy_exposedsecrets_info{
+                    namespace="speedtest-tracker",
+                    resource_name=~"speedtest-tracker-db-[a-z0-9]+",
+                    container_name="postgres",
+                    image_repository="library/postgres",
+                    secret_rule_id="private-key",
+                    secret_target="/etc/ssl/private/ssl-cert-snakeoil.key"
+                  }
+                )
           - refId: C
             datasourceUid: __expr__
             model:
