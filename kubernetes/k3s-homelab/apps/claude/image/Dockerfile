@@ -1,4 +1,4 @@
-FROM node:24.24.0-trixie-slim AS codex
+FROM node:26.15.1-trixie-slim AS codex
 
 # renovate: datasource=npm depName=@openai/codex
 ARG CODEX_VERSION=0.180.0
