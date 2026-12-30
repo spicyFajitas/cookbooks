@@ -20,7 +20,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: codex
-          image: ghcr.io/spicyfajitas/claude:codex
+          image: ghcr.io/spicyfajitas/claude:1.0.8
           imagePullPolicy: Always
           command: ["/bin/bash", "/etc/claude/config/entrypoint.sh"]
           resources:
