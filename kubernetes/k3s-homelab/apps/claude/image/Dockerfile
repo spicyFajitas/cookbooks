@@ -4,9 +4,12 @@ FROM node:26.15.1-trixie-slim AS codex
 ARG CODEX_VERSION=0.180.0
 WORKDIR /build
 RUN npm install --ignore-scripts --no-audit --no-fund "@openai/codex@${CODEX_VERSION}" \
- && cp -a node_modules/@openai/codex-linux-*/vendor/*/bin /opt/codex \
- && /opt/codex/codex --version \
- && /opt/codex/codex app-server --listen unix:// --remote-control --help >/dev/null
+ && cp -a node_modules/@openai/codex-linux-*/vendor/* /opt/codex \
+ && /opt/codex/bin/codex --version \
+ && /opt/codex/bin/codex app-server --listen unix:// --remote-control --help >/dev/null \
+ && test_home="$(mktemp -d)" \
+ && HOME="$test_home" CODEX_HOME="$test_home" /opt/codex/bin/codex app-server daemon update --from-cli --yes \
+ && rm -rf "$test_home"
 
 FROM debian:13.8-slim
 
@@ -44,7 +47,8 @@ RUN python3 -m venv /opt/py \
  && /opt/py/bin/pip install --no-cache-dir -r /tmp/requirements.txt \
  && rm /tmp/requirements.txt
 
-COPY --from=codex /opt/codex/ /usr/local/bin/
+COPY --from=codex /opt/codex/ /opt/codex/
+RUN ln -s /opt/codex/bin/codex /usr/local/bin/codex
 ENV PATH="/home/dev/.local/bin:/opt/py/bin:${PATH}"
 
 RUN useradd --create-home --uid 1000 --shell /bin/bash dev

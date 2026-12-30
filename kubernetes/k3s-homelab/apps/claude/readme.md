@@ -1,7 +1,7 @@
 # Homelab Codex worker
 
-Open ChatGPT Remote on your phone to work in `/home/dev/workspace` on
-`homelab-codex`. The worker connects outbound. The app server listens on a
+The worker runs Codex in `/home/dev/workspace` on `homelab-codex`.
+The worker connects outbound. The app server listens on a
 local Unix socket, so the pod needs no Service, Ingress or tunnel.
 
 The app directory, namespace, Deployment and image package keep the name
@@ -21,28 +21,45 @@ The old Claude installation and login may still be on that volume.
    ```
 
 2. [Sign in with ChatGPT](https://developers.openai.com/codex/auth/)
-   using the account and workspace you use on your phone. Follow the link and
-   enter the code in your browser.
+   using the account and workspace you use on your phone. Enter the device
+   login code in the browser. This authenticates the pod.
 
    ```bash
    kubectl -n claude exec -it deploy/claude -- codex login --device-auth
    ```
 
-3. Give the worker ten seconds to pick up the login and time to enroll. Open
-   [Remote in ChatGPT](https://developers.openai.com/codex/remote) and select
-   `homelab-codex`. If prompted to pair manually, generate a short-lived code
-   in your terminal and enter it on the phone.
+3. Give the worker ten seconds to pick up the login and time to enroll.
+   The entrypoint already runs the app server. In the pod shell, use
+   `codex remote-control pair` to request a short-lived manual code from it.
+   From your workstation, run the equivalent command below.
 
    ```bash
    kubectl -n claude exec -it deploy/claude -- codex remote-control pair
    ```
 
-4. Choose a project under `/home/dev/workspace`. The entrypoint clones
-   `cookbooks`, `calcguard` and `devops` when missing. Existing checkouts
-   keep local edits. Run `git pull` when you want to update them.
+   The [CLI pairing command](https://learn.chatgpt.com/docs/cli/reference)
+   is experimental. Try the displayed code on the phone's manual pairing
+   screen. If the app requires a desktop code or QR, follow OpenAI's
+   [mobile setup guide](https://learn.chatgpt.com/docs/remote-connections).
+   Pair the phone with the ChatGPT desktop app on Mac or Windows. The
+   desktop can open remote projects over SSH if it can reach an SSH server
+   on the project host. This pod has an SSH client only.
+
+## Pairing troubleshooting
+
+- **`no complete local package`** — Bare `codex remote-control` starts a
+  managed daemon. Older images copied only the binaries. Use the `pair`
+  subcommand to contact the server the entrypoint already started.
+- **Waiting for enrollment** — Check `codex login status` in the pod and
+  retry `codex remote-control pair` after the server has enrolled.
+- **Socket connection failed** — Check `kubectl -n claude logs deploy/claude`
+  for the login prompt or an app-server startup error.
 
 ## Operations
 
+- The entrypoint clones `cookbooks`, `calcguard` and `devops` under
+  `/home/dev/workspace` when missing. Existing checkouts keep local edits.
+  Run `git pull` when you want to update them.
 - Check the running app server with
   `kubectl -n claude exec deploy/claude -- codex app-server daemon version`.
 - Open a shell with `kubectl -n claude exec -it deploy/claude -- bash`.
