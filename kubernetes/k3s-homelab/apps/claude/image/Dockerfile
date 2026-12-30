@@ -1,3 +1,13 @@
+FROM node:24.24.0-trixie-slim AS codex
+
+# renovate: datasource=npm depName=@openai/codex
+ARG CODEX_VERSION=0.180.0
+WORKDIR /build
+RUN npm install --ignore-scripts --no-audit --no-fund "@openai/codex@${CODEX_VERSION}" \
+ && cp -a node_modules/@openai/codex-linux-*/vendor/*/bin /opt/codex \
+ && /opt/codex/codex --version \
+ && /opt/codex/codex app-server --listen unix:// --remote-control --help >/dev/null
+
 FROM debian:13.8-slim
 
 ARG TARGETARCH=amd64
@@ -34,6 +44,7 @@ RUN python3 -m venv /opt/py \
  && /opt/py/bin/pip install --no-cache-dir -r /tmp/requirements.txt \
  && rm /tmp/requirements.txt
 
+COPY --from=codex /opt/codex/ /usr/local/bin/
 ENV PATH="/home/dev/.local/bin:/opt/py/bin:${PATH}"
 
 RUN useradd --create-home --uid 1000 --shell /bin/bash dev

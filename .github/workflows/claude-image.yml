@@ -32,6 +32,7 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: |
+            ghcr.io/spicyfajitas/claude:codex.${{ github.run_number }}
             ghcr.io/spicyfajitas/claude:1.0.${{ github.run_number }}
             ghcr.io/spicyfajitas/claude:sha-${{ github.sha }}
 

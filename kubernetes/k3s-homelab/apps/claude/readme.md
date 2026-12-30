@@ -1,44 +1,68 @@
-# claude
+# Homelab Codex worker
 
-Always-on Claude Code box, reachable from the Claude mobile app or
-claude.ai/code through Remote Control. The pod only makes outbound
-connections, so it has no Service, Ingress or tunnel route.
+Open ChatGPT Remote on your phone to work in `/home/dev/workspace` on
+`homelab-codex`. The worker connects outbound. The app server listens on a
+local Unix socket, so the pod needs no Service, Ingress or tunnel.
 
-The container runs `claude remote-control` in `~/workspace`
+The app directory, namespace, Deployment and image package keep the name
+`claude` so Argo CD updates the existing worker in place. The `claude-home`
+PVC keeps the checkouts, Git config, SSH keys and Codex login across restarts.
+The old Claude installation and login may still be on that volume.
 
-## What lives where
+## Connect the existing worker
 
-- **Image** (`image/`, built to `ghcr.io/spicyfajitas/claude` by
-  `.github/workflows/claude-image.yml`): OS packages plus kubectl,
-  kubeconform, sops, helm, terraform, ansible-core, ansible-lint, yamllint and
-  pre-commit. Renovate bumps the pinned versions. Every build is tagged
-  `1.0.<run number>`, and Image Updater
-  (`kubernetes/k3s-homelab/platform/image-updater/claude.yaml`) rolls the pod onto the
-  newest tag, so the tag in `deployment.yaml` is only the starting point.
-  A rollout recreates the pod, which ends any open session. The workflow posts
-  the tag and commit subject to Discord using the `DISCORD_WEBHOOK_URL` GitHub
-  Actions secret.
-- **PVC** (`claude-home`, mounted as `/home/dev`): Claude Code itself
-  (native install, self-updating), its login, the cloned repos, and git
-  config. k8up backs it up like every other PVC.
-- **ConfigMap** (`config/`): entrypoint, SSH config, GitHub host key.
-- **Secret** (`claude-ssh.sops.yaml`): `id_personal` and `id_work`
-  SSH private keys.
+1. After merge, wait for [the image build](../../../../.github/workflows/claude-image.yml)
+   and Argo CD to roll out the Codex image. A pod using an older image can
+   fail with `codex: command not found` until Image Updater picks up the
+   build. Check the logs for the Codex version and login prompt.
 
-The pod runs as the `claude` ServiceAccount (`rbac.yaml`), which has
-read-only cluster access: the built-in `view` role plus `claude-read` for
-nodes, PVs, CRDs, RBAC and the platform CRDs (Argo CD, cert-manager, Traefik,
-k8up, …). It can't read Secrets, exec into pods or change anything. `kubectl`
-inside the pod uses the mounted token automatically, so no kubeconfig file is
-needed.
+   ```bash
+   kubectl -n claude logs deploy/claude
+   ```
 
-## First-time setup
+2. [Sign in with ChatGPT](https://developers.openai.com/codex/auth/)
+   using the account and workspace you use on your phone. Follow the link and
+   enter the code in your browser.
+
+   ```bash
+   kubectl -n claude exec -it deploy/claude -- codex login --device-auth
+   ```
+
+3. Give the worker ten seconds to pick up the login and time to enroll. Open
+   [Remote in ChatGPT](https://developers.openai.com/codex/remote) and select
+   `homelab-codex`. If prompted to pair manually, generate a short-lived code
+   in your terminal and enter it on the phone.
+
+   ```bash
+   kubectl -n claude exec -it deploy/claude -- codex remote-control pair
+   ```
+
+4. Choose a project under `/home/dev/workspace`. The entrypoint clones
+   `cookbooks`, `calcguard` and `devops` when missing. Existing checkouts
+   keep local edits. Run `git pull` when you want to update them.
+
+## Operations
+
+- Check the running app server with
+  `kubectl -n claude exec deploy/claude -- codex app-server daemon version`.
+- Open a shell with `kubectl -n claude exec -it deploy/claude -- bash`.
+- [The image](image/Dockerfile) pins Codex alongside the homelab tools.
+  The workflow publishes `ghcr.io/spicyfajitas/claude:codex` for the initial
+  pull and [Image Updater](../../platform/image-updater/claude.yaml) tracks
+  `1.0.<run number>` builds. Rollouts interrupt active work.
+- The [service account](rbac.yaml) has cluster-wide read access through
+  `view` and `claude-read`. The pod uses the mounted token for kubectl.
+
+## Fresh install
+
+For a new home, set up the SSH keys before deployment, then follow the
+login and pairing steps above.
 
 1. Generate dedicated keys for this pod (don't reuse your laptop's):
 
    ```bash
-   ssh-keygen -t ed25519 -N '' -C claude-homelab -f /tmp/id_personal
-   ssh-keygen -t ed25519 -N '' -C claude-homelab -f /tmp/id_work
+   ssh-keygen -t ed25519 -N '' -C homelab-codex -f /tmp/id_personal
+   ssh-keygen -t ed25519 -N '' -C homelab-codex -f /tmp/id_work
    ```
 
    Add `id_personal.pub` to the spicyFajitas GitHub account and
@@ -58,49 +82,13 @@ needed.
      -----END OPENSSH PRIVATE KEY-----
    ```
 
-2. Merge. The image workflow pushes `ghcr.io/spicyfajitas/claude:1.0.1`
-   (its first run). The first time it runs, make the
-   package public (GitHub → Packages → claude → Settings); the image holds no
-   secrets. Argo CD retries the pull until the image exists.
+2. Make sure the cluster can pull the GHCR package. For a new public
+   package, set its visibility in GitHub Packages after the first build.
 
-3. Log in once. Remote Control needs a claude.ai subscription login:
+3. Set the Git identity in the pod shell. Replace the example addresses.
 
    ```bash
-   kubectl -n claude exec -it deploy/claude -- bash -lc 'claude auth login'
+   git config --global user.name spicyFajitas
+   git config --global user.email personal@example.com
+   git -C ~/workspace/devops config user.email work@example.com
    ```
-
-   Open the URL it prints. Within 30s the entrypoint loop restarts
-   `claude remote-control`, which then stops at a workspace trust prompt.
-   Attach and accept it (press Enter if the screen is blank; detach with
-   `Ctrl-p Ctrl-q`, not `Ctrl-c`):
-
-   ```bash
-   kubectl -n claude attach -it deploy/claude
-   ```
-
-   Both answers are saved on the PVC, so restarts don't ask again.
-   The entrypoint loop retries `claude remote-control` every 30s and picks the
-   login up without a restart.
-
-4. Set the git identity (it persists on the PVC):
-
-   ```bash
-   kubectl -n claude exec -it deploy/claude -- bash -lc '
-     git config --global user.name spicyFajitas
-     git config --global user.email <personal email>
-     git -C ~/workspace/devops config user.email <work email>'
-   ```
-
-5. Open the Claude app → Code. The session shows up as `homelab-claude`.
-
-## Day to day
-
-- **Logs / Remote Control status:**
-  `kubectl -n claude attach -it deploy/claude` (detach with `Ctrl-p Ctrl-q`)
-- **Shell:** `kubectl -n claude exec -it deploy/claude -- bash`
-- **New tool:** add it to `image/Dockerfile` and merge; the new build rolls
-  out on its own. Anything installed by hand outside `/home/dev` is lost
-  when the pod restarts.
-- **Add a repo:** add a `clone` line to `config/entrypoint.sh`, or just
-  `git clone` into `~/workspace` (it persists).
-- **Repos aren't auto-pulled.** Ask Claude to `git pull`, or run it yourself.

@@ -6,7 +6,7 @@ intact until the new cluster has passed a backup and restore test.
 
 **Stop before cutover if any Minecraft world, Karakeep data, Speedtest
 configuration or Speedtest SQL dump cannot be restored.** A green backup
-job alone is insufficient. Claude gets one recovery copy and a fresh home.
+job alone is insufficient. Codex gets one recovery copy and a fresh home.
 
 This is an operator runbook. The Terraform root and staged Argo CD
 configuration below still need to be built. The inventory comes from
@@ -79,14 +79,14 @@ old -n karakeep describe schedule.k8up.io backup
   known builds and player inventories. Capture Speedtest counts again after
   stopping writes.
 
-### One-time Claude backup
+### One-time Codex backup
 
 Finish any active sessions and keep the deployment stopped during this copy.
 Ensure Argo won't restart it. Check that MinIO permits the new `k8up-claude`
 bucket. The [entrypoint](../k3s-homelab/apps/claude/config/entrypoint.sh)
-copies SSH keys into the home directory: restrict access to this encrypted
-repository and set a reminder to review retention. No recurring prune runs
-for this bucket.
+copies SSH keys into the home directory alongside the Codex login. Restrict
+access to this encrypted repository and set a reminder to review retention.
+No recurring prune runs for this bucket.
 
 Define this helper once. It submits one K8up `Backup` on **K3s** per call.
 Root is needed for private files. Submission returns before the job finishes.

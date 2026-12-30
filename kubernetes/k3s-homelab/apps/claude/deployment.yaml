@@ -11,7 +11,7 @@ spec:
     matchLabels: {}
   template:
     spec:
-      hostname: homelab-claude
+      hostname: homelab-codex
       serviceAccountName: claude
       securityContext:
         runAsNonRoot: true
@@ -19,12 +19,10 @@ spec:
         runAsGroup: 1000
         fsGroup: 1000
       containers:
-        - name: claude
-          image: ghcr.io/spicyfajitas/claude:1.0.7
-          imagePullPolicy: IfNotPresent
+        - name: codex
+          image: ghcr.io/spicyfajitas/claude:codex
+          imagePullPolicy: Always
           command: ["/bin/bash", "/etc/claude/config/entrypoint.sh"]
-          stdin: true
-          tty: true
           resources:
             requests:
               cpu: 250m

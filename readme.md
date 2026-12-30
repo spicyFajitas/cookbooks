@@ -35,7 +35,7 @@ git config --global user.email johndoe@example.com
 - [ ] Crowdsec and crowdsec-waf?
 - [ ] Contemplate upping `revisionHistoryLimit` to 2
 - [ ] Add one off wins section for daily non-recurring wins
-- [ ] Rebuild Claude container to support claude, codex, or gemini
+- [x] Switch the homelab worker to [Codex Remote Control](kubernetes/k3s-homelab/apps/claude/readme.md)
 
 Multi-lab To Do's
 
