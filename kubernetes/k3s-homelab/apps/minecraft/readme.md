@@ -4,6 +4,9 @@ Fresh Paper 26.3 server on `itzg/minecraft-server`, reached at
 `minecraft.spicyfajitas.com` through mc-router
 (`kubernetes/k3s-homelab/apps/mc-router/`).
 
+- [Minecraft server container releases (itzg/minecraft-server)](https://github.com/itzg/docker-minecraft-server/releases)
+- [Paper server versions and builds](https://papermc.io/downloads/paper/)
+
 The other two servers on the cluster are their own apps:
 `kubernetes/k3s-homelab/apps/minecraft-grass-gang` (Grass Gang, moved from the
 `minecraft-grass-gang` VM) and `kubernetes/k3s-homelab/apps/minecraft-masonadam`
