@@ -21,6 +21,8 @@ server:
     tls: true
 
 applicationSet:
+  podAnnotations:
+    kubectl.kubernetes.io/restartedAt: "2026-12-31T02:06:13Z"
   extraArgs:
     - --policy=create-update
 
