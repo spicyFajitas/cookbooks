@@ -18,7 +18,7 @@ spec:
             - name: BASE_URL
               value: https://mealie.adfulton.com
             - name: TZ
-              value: America/Detroit
+              value: America/Los_Angeles
             - name: PUID
               value: "1000"
             - name: PGID
