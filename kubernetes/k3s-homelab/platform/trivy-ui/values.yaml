@@ -21,7 +21,7 @@ ingress:
     gethomepage.dev/name: Trivy UI
     gethomepage.dev/description: k3s security reports (LAN only)
     gethomepage.dev/group: Homelab
-    gethomepage.dev/icon: mdi-shield-search
+    gethomepage.dev/icon: https://trivy.dev/assets/images/favicon_192x192.png
     gethomepage.dev/pod-selector: app.kubernetes.io/name=trivy-ui
   hosts:
     - host: trivy-ui.spicyfajitas.com
