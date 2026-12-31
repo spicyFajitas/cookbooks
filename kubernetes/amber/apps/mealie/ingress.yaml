@@ -6,6 +6,7 @@ metadata:
     cert-manager.io/cluster-issuer: letsencrypt-dns
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: Mealie
+    gethomepage.dev/group: Services
     gethomepage.dev/pod-selector: app=mealie
     gethomepage.dev/icon: mealie.png
     gethomepage.dev/siteMonitor: https://mealie.adfulton.com
