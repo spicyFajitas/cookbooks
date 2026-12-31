@@ -100,6 +100,18 @@
       "versioning": "semver"
     },
     {
+      "matchManagers": ["argocd"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["locustbaby/trivy-ui", "docker.io/locustbaby/trivy-ui", "registry-1.docker.io/locustbaby/trivy-ui"],
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/"
+    },
+    {
+      "matchManagers": ["helm-values"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["locustbaby/trivy-ui", "docker.io/locustbaby/trivy-ui", "registry-1.docker.io/locustbaby/trivy-ui"],
+      "allowedVersions": "/^v\\d+\\.\\d+\\.\\d+$/"
+    },
+    {
       "matchUpdateTypes": [
         "minor",
         "patch",

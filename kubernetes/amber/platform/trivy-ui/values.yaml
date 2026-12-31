@@ -1,4 +1,5 @@
 image:
+  repository: locustbaby/trivy-ui
   tag: v0.0.5
 
 kubeconfigs:
