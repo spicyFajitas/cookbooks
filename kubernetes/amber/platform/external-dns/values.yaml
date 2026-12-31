@@ -15,6 +15,7 @@ sources:
   - crd
 domainFilters:
   - spicylab.dev
+  - adfulton.com
 annotationFilter: external-dns-managed=true
 policy: upsert-only
 txtOwnerId: amber

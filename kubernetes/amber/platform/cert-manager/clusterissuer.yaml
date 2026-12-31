@@ -11,6 +11,7 @@ spec:
       - selector:
           dnsZones:
             - spicylab.dev
+            - adfulton.com
         dns01:
           cloudflare:
             apiTokenSecretRef:
