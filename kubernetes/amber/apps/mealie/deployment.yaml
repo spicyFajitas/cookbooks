@@ -16,7 +16,7 @@ spec:
           image: ghcr.io/mealie-recipes/mealie:v3.33.0
           env:
             - name: BASE_URL
-              value: https://mealie.adfulton.com
+              value: https://mealie.spicylab.dev
             - name: TZ
               value: America/Detroit
             - name: PUID

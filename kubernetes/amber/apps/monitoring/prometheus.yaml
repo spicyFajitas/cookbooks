@@ -44,7 +44,7 @@ data:
         static_configs:
           - targets:
               - https://www.cloudflare.com
-              - https://mealie.adfulton.com
+              - https://mealie.spicylab.dev
               - https://homepage.spicyfajitas.com
         relabel_configs:
           - source_labels: [__address__]
