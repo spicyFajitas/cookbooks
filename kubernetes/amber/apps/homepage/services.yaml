@@ -2,8 +2,3 @@
     - k3s Homepage:
         icon: homepage.png
         href: https://homepage.spicyfajitas.com
-    - Mealie:
-        icon: mealie.png
-        description: Recipes and meal planning
-        href: https://mealie.adfulton.com
-        siteMonitor: https://mealie.adfulton.com
