@@ -26,19 +26,6 @@ data:
             target_label: instance
           - target_label: __address__
             replacement: pve-exporter.monitoring.svc.cluster.local:9221
-      - job_name: 'magic-edhrec-analyzer'
-        # In-cluster Service DNS, not the k3s node's IP:NodePort -- found
-        # 2026-07 that the hardcoded `10.100.10.12:30852` (a LAN-only k3s
-        # node address) meant this target was always down on DOKS despite
-        # magic running there too, and the EDHRec dashboard showed no data
-        # as a result. Prometheus now lives in-cluster on both clusters
-        # (kubernetes/k3s-homelab/platform/monitoring/), so it can reach magic's own
-        # metrics Service directly, portable across either one -- no
-        # per-cluster IP, no Prometheus Operator/ServiceMonitor needed for
-        # a single app.
-        scrape_interval: 15s
-        static_configs:
-          - targets: ['edhrec-analyzer-metrics.magic.svc.cluster.local:8502']
       - job_name: 'trivy-operator'
         static_configs:
           - targets: ['trivy-operator.trivy-system.svc.cluster.local:8080']
