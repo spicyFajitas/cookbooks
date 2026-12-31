@@ -9,7 +9,7 @@ metadata:
     gethomepage.dev/name: Wins
     gethomepage.dev/description: Daily and weekly checklists
     gethomepage.dev/group: Services
-    gethomepage.dev/icon: mdi-check-circle-outline
+    gethomepage.dev/icon: https://wins.spicylab.dev/icon.svg
     gethomepage.dev/pod-selector: app=wins
 spec:
   ingressClassName: traefik
