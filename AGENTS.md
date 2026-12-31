@@ -20,14 +20,12 @@ Instructions for AI coding agents (Claude Code, Codex, Copilot, etc.) working in
 | `kubernetes/k3s-homelab/argocd-apps/` | Argo CD `Application`/`ApplicationSet` definitions (app-of-apps via `root.yaml`) |
 | `kubernetes/amber/` | Standalone Talos cluster, including setup notes and patches. The homelab cluster is k3s |
 | `terraform/` | `digital_ocean/`, `proxmox/` |
-| `podman/` | Podman/quadlet services (e.g. `mealie/`) |
 | `packer/` | VM image templates for Proxmox |
 | `docs/`, `mkdocs.yml` | MkDocs site (deployed by `docs.yml` on pushes to main that touch `docs/` or `mkdocs.yml`) |
 | `userscripts/` | Personal bash scripts |
 | `.github/` | Workflows and Renovate config |
 
 - `kubernetes/readme.md` predates Argo CD and SOPS, and `ansible/readme.md` describes roles and inventory files that aren't in the tree. Trust the code over both.
-- A push to `main` touching `podman/mealie/` deploys to the live droplet (`mealie-deploy.yml`).
 - Changes to `terraform/digital_ocean/mealie.bu` only take effect on a new droplet.
 
 ## Validation (safe to run locally)
@@ -47,7 +45,7 @@ If a tool isn't installed, say the check was skipped.
 - Pin image tags and chart versions explicitly; Renovate handles bumps (`.github/renovate.json`).
 - Renovate auto-merges minor, patch, pin and digest updates, so they deploy without review.
 - One namespace per app, named after its directory. `kustomization.yaml` sets the namespace and the `app: <name>` label and selectors.
-- Ingress: `ingressClassName: traefik`, annotation `cert-manager.io/cluster-issuer: letsencrypt-dns`, host `<name>.spicyfajitas.com`.
+- Ingress: `ingressClassName: traefik`, annotation `cert-manager.io/cluster-issuer: letsencrypt-dns`, host `<name>.spicyfajitas.com` or `<name>.adfulton.com`.
 - PVCs omit `storageClassName`.
 - Backups: a namespace with data worth keeping needs a `Schedule` in `kubernetes/k3s-homelab/platform/k8up/schedules.yaml`. Annotate rebuildable PVCs `k8up.io/backup: "false"`. Back up Postgres with a `k8up.io/backupcommand` pod annotation.
 
@@ -72,5 +70,5 @@ If a tool isn't installed, say the check was skipped.
 
 - Cluster: k3s, control-plane node `k3s` (10.100.10.12). Proxmox is 10.100.10.10; the NAS (MinIO, backup target) is 10.100.10.15.
 - GitHub-hosted CI has no LAN access.
-- `*.spicyfajitas.com` routes through a Cloudflare Tunnel to Traefik, so assume a new Ingress is public. LAN-only hosts need their own record (see `kubernetes/k3s-homelab/platform/external-dns/readme.md`).
-- Mealie runs on a DigitalOcean droplet at `mealie.adfulton.com`, not in the cluster (`podman/mealie/readme.md`).
+- `*.spicyfajitas.com` and `*.adfulton.com` route through the k3s Cloudflare Tunnel to Traefik, so assume a new Ingress is public. LAN-only hosts need their own record (see `kubernetes/k3s-homelab/platform/external-dns/readme.md`).
+- Mealie is managed under `kubernetes/k3s-homelab/apps/mealie/` at `mealie.adfulton.com`.

@@ -15,15 +15,12 @@ component.
 4. On the "Install and run a connector" step, skip the install command --
    just copy the **token** shown (the long string after `--token`, not the
    whole command). That's what goes in the Secret below.
-5. **Public Hostname** tab, add **one** wildcard route -- this is the only
-   route ever needed, for every app, forever:
-   - **Subdomain/domain**: `*` / `spicyfajitas.com`
-   - **Service**: `HTTP` -> `traefik.kube-system.svc.cluster.local:80`
+5. Add a **Published application route** for each wildcard on the same tunnel:
+   - `*.spicyfajitas.com`
+   - `*.adfulton.com`
 
-   (Originally set up per-app instead of wildcard -- that caused a real,
-   multi-hour debugging session during the `magic` cutover, see
-   `kubernetes/k3s-homelab/apps/magic/readme.md`'s "DNS/tunnel debugging story". Don't
-   repeat that; one wildcard route is simpler and correct.)
+   Use `HTTP` → `traefik.kube-system.svc.cluster.local:80` for both. Leave the
+   HTTP Host Header blank so Traefik receives the requested hostname.
 
 ## 2. Secret
 
@@ -51,23 +48,25 @@ kubectl -n cloudflared rollout status deployment/cloudflared
 kubectl -n cloudflared logs deploy/cloudflared --tail=30
 ```
 
-Should show `Registered tunnel connection`. Then hit any
-`*.spicyfajitas.com` hostname with a matching Ingress from *outside* the
-LAN (phone on cellular, not wifi) to confirm it's actually routing through
-Cloudflare's edge and not just working because you're on the same network
-as Traefik's LAN IP.
+Look for `Registered tunnel connection`. Test a matching Ingress on each
+domain from outside the LAN:
 
-## The wildcard DNS record
+```bash
+curl -I https://homepage.spicyfajitas.com/
+curl -I https://mealie.adfulton.com/
+```
 
-The Public Hostname route above is a tunnel-side *routing* rule -- it does
-NOT create a DNS record. `wildcard-dns.yaml` is the actual
-`*.spicyfajitas.com` CNAME (via external-dns's `crd` source, proxied,
-pointing at `<tunnel-id>.cfargotunnel.com`), applied automatically once
-external-dns and this Application sync -- no manual Cloudflare dashboard
-step needed for new apps. See that file's own comment for the full story
-(found missing 2026-07 migrating homepage: `magic.spicyfajitas.com` worked
-off a leftover individual record, but nothing had ever created the real
-wildcard).
+## Wildcard DNS
+
+ExternalDNS publishes both proxied wildcard CNAMEs from `wildcard-dns.yaml`
+to the k3s tunnel. Both zones need to be in the tunnel's Cloudflare account.
+Check that ExternalDNS and cert-manager have Zone Read and DNS Edit for
+both zones. The published routes above match the same two wildcards.
+
+At cutover, verify the wildcard in Cloudflare and remove any old exact DNS
+record for `mealie.adfulton.com` pointing to the droplet or Amber. An exact
+record takes precedence over the wildcard. Remove any old Mealie route on
+Amber after verifying the k3s endpoint.
 
 ## Status
 

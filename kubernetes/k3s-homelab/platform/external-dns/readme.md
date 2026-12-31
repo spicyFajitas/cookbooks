@@ -3,7 +3,7 @@
 Single instance, Cloudflare provider, watching `service` and `ingress`
 sources -- auto-creates DNS records for anything opted in, instead of
 hand-editing Cloudflare's dashboard. `domainFilters` in `values.yaml`
-scopes it to `spicyfajitas.com` only, even though the Cloudflare token
+scopes it to `spicyfajitas.com` and `adfulton.com`, even though the Cloudflare token
 itself has "all zones" access (see
 `kubernetes/k3s-homelab/platform/cert-manager/readme.md`) -- that filter is the actual
 safety boundary, not the token's scope.
@@ -54,8 +54,8 @@ helm install external-dns external-dns/external-dns \
 
 `sources` includes `crd` in addition to `service`/`ingress` -- lets a plain
 `DNSEndpoint` object declare an exact DNS record with no backing
-Ingress/Service. Used for exactly one thing right now: the
-`*.spicyfajitas.com` wildcard tunnel record
+Ingress/Service. The tunnel uses it for the
+`*.spicyfajitas.com` and `*.adfulton.com` wildcard records
 (`kubernetes/k3s-homelab/platform/cloudflared/wildcard-dns.yaml`). Same
 `annotationFilter` opt-in applies to it (needs
 `external-dns-managed: "true"` on the `DNSEndpoint` itself).
@@ -74,7 +74,8 @@ metadata:
     external-dns.kubernetes.io/cloudflare-proxied: "false"
 ```
 
-For a tunnel-routed app meant to be reachable from the public internet,
+Public apps covered by the tunnel wildcards only need an Ingress. Leave
+ExternalDNS annotations off those Ingresses. For an explicit tunnel record,
 both `target` and `cloudflare-proxied: "true"` must be **explicit** --
 despite what an earlier version of this doc claimed, omitting
 `cloudflare-proxied` does NOT default to proxied (confirmed via

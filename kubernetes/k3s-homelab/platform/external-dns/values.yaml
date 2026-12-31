@@ -24,6 +24,7 @@ sources:
 # something on another domain moves onto k3s.
 domainFilters:
   - spicyfajitas.com
+  - adfulton.com
 
 # Opt-in only: an Ingress/Service is only touched if it explicitly carries
 # this annotation. Found 2026-07 the hard way -- there is no reliable

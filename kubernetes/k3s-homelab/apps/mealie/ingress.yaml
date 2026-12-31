@@ -27,13 +27,3 @@ spec:
                 name: mealie
                 port:
                   name: web
-    - host: mealie.adfulton.com
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: mealie
-                port:
-                  name: web

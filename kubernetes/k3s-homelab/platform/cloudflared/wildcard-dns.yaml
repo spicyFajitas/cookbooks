@@ -1,4 +1,4 @@
-# The wildcard publishes new Ingress hosts through the Cloudflare tunnel.
+# The wildcards publish new Ingress hosts through the Cloudflare tunnel.
 apiVersion: externaldns.k8s.io/v1alpha1
 kind: DNSEndpoint
 metadata:
@@ -20,6 +20,14 @@ spec:
         # Tunnels only function through the proxy, so this record MUST be
         # proxied (providerSpecific below) -- an unproxied CNAME to
         # *.cfargotunnel.com won't route correctly.
+        - b70df153-37a9-481b-a828-f5596bdcbf9f.cfargotunnel.com
+      recordTTL: 300
+      providerSpecific:
+        - name: external-dns.alpha.kubernetes.io/cloudflare-proxied
+          value: "true"
+    - dnsName: "*.adfulton.com"
+      recordType: CNAME
+      targets:
         - b70df153-37a9-481b-a828-f5596bdcbf9f.cfargotunnel.com
       recordTTL: 300
       providerSpecific:
