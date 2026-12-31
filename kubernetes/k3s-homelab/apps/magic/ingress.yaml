@@ -7,7 +7,6 @@ metadata:
     cert-manager.io/cluster-issuer: letsencrypt-dns
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: Magic
-    gethomepage.dev/description: EDHRec deck analyzer
     gethomepage.dev/group: Homelab
     gethomepage.dev/pod-selector: app=edhrec-analyzer
     gethomepage.dev/icon: https://magic.spicyfajitas.com/favicon.png # website icon

@@ -70,19 +70,21 @@ for the pattern this follows if you're scaffolding a new app:
 
 ## Kubernetes auto-discovery
 
-Any app's Ingress can opt in and show up on the dashboard automatically,
-above the static `services.yaml` entries -- no homepage-side config needed
-per app. See `kubernetes/k3s-homelab/apps/magic/ingress.yaml` for a real, working
-example:
+Prefer Ingress annotations for apps in this cluster. Homepage discovers the
+link from the Ingress host and uses `gethomepage.dev/name` as the display label.
+Reserve static `services.yaml` entries for services without a local Ingress,
+such as external services and apps in another cluster.
+
+See `kubernetes/k3s-homelab/apps/mealie/ingress.yaml` for an example.
 
 ```yaml
 metadata:
   annotations:
     gethomepage.dev/enabled: "true"
-    gethomepage.dev/name: Magic
-    gethomepage.dev/description: EDHRec deck analyzer
+    gethomepage.dev/name: Mealie
     gethomepage.dev/group: Homelab # merges into an existing services.yaml group by name
-    gethomepage.dev/icon: mtg
+    gethomepage.dev/pod-selector: app=mealie
+    gethomepage.dev/icon: mealie.png
 ```
 
 ## Secret

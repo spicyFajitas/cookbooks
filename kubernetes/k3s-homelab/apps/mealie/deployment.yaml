@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mealie
+spec:
+  replicas: 1
+  revisionHistoryLimit: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {}
+  template:
+    spec:
+      containers:
+        - name: mealie
+          image: ghcr.io/mealie-recipes/mealie:v3.33.0
+          env:
+            - name: BASE_URL
+              value: https://mealie.adfulton.com
+            - name: TZ
+              value: America/Detroit
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: ALLOW_SIGNUP
+              value: "false"
+            - name: UVICORN_WORKERS
+              value: "1"
+          ports:
+            - name: web
+              containerPort: 9000
+          startupProbe:
+            httpGet:
+              path: /api/app/about
+              port: web
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /api/app/about
+              port: web
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: mealie-data

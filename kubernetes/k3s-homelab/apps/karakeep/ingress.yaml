@@ -9,7 +9,6 @@ metadata:
     cert-manager.io/cluster-issuer: letsencrypt-dns
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: Karakeep
-    gethomepage.dev/description: Bookmarks and read-later
     gethomepage.dev/group: Homelab
     gethomepage.dev/pod-selector: app=karakeep
     gethomepage.dev/icon: karakeep.png

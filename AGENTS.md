@@ -42,6 +42,7 @@ If a tool isn't installed, say the check was skipped.
 
 ## Conventions
 
+- Prefer `gethomepage.dev/*` annotations on an app's Ingress for Homepage entries. Reserve static `services.yaml` entries for services without an Ingress in that cluster.
 - Keep manifest/config edits minimal: change the config, don't add explanatory comment blocks.
 - Pin image tags and chart versions explicitly; Renovate handles bumps (`.github/renovate.json`).
 - Renovate auto-merges minor, patch, pin and digest updates, so they deploy without review.

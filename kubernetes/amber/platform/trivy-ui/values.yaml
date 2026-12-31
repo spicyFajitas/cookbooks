@@ -17,7 +17,6 @@ ingress:
     traefik.ingress.kubernetes.io/router.entrypoints: lan
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: Trivy UI
-    gethomepage.dev/description: Amber security reports (LAN only)
     gethomepage.dev/group: Services
     gethomepage.dev/icon: https://trivy.dev/assets/images/favicon_192x192.png
     gethomepage.dev/pod-selector: app.kubernetes.io/name=trivy-ui

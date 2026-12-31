@@ -7,7 +7,6 @@ metadata:
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: Wins
-    gethomepage.dev/description: Daily and weekly checklists
     gethomepage.dev/group: Services
     gethomepage.dev/icon: https://wins.spicylab.dev/icon.svg
     gethomepage.dev/pod-selector: app=wins

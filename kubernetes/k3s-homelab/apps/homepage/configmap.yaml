@@ -43,12 +43,6 @@ data:
             icon: truenas-scale.png
             href: https://truenas.spicyfajitas.com
             ping: https://truenas.spicyfajitas.com
-        - Cloud Lab:
-            - Mealie:
-                icon: mealie.png
-                description: Recipes and meal planning
-                href: https://mealie.adfulton.com
-                siteMonitor: https://mealie.adfulton.com
 
     - Games:
         - Minecraft:

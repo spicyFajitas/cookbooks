@@ -7,7 +7,6 @@ metadata:
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
     gethomepage.dev/enabled: "true"
     gethomepage.dev/name: Grafana
-    gethomepage.dev/description: Amber monitoring
     gethomepage.dev/group: Services
     gethomepage.dev/icon: grafana.png
     gethomepage.dev/pod-selector: app=grafana
