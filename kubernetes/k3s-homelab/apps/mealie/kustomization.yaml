@@ -8,6 +8,7 @@ labels:
 
 resources:
   - namespace.yaml
+  - mealie-smtp.sops.yaml
   - deployment.yaml
   - service.yaml
   - pvc.yaml

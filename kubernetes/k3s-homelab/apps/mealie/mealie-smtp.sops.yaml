@@ -1,0 +1,26 @@
+apiVersion: isindir.github.com/v1alpha3
+kind: SopsSecret
+metadata:
+    name: mealie-smtp
+    namespace: mealie
+spec:
+    secretTemplates:
+        - name: mealie-smtp
+          stringData:
+            SMTP_PASSWORD: ENC[AES256_GCM,data:C7s3WhL7ymv1hkxP06rUjbF//8CdaBOpF54BadBJ2rZgnaB/,iv:VvmYzfz6JYeiNQTr46+BGpAcCpZ1ubO1eMBLtNjMS38=,tag:4g7cwf657Lf4At1ITkOB7Q==,type:str]
+            SMTP_FROM_EMAIL: ENC[AES256_GCM,data:O4jjLmW2usjJmzQPg0JhMq3WIQ==,iv:e0MGyZaPnojK2zZAHmGGEPomwzsZ+PrM6zRi5Mm0lVU=,tag:JqfUvnyEQsscZC8mX0bQ9w==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBKTDBzUlJJaXY3NFR0cXlh
+            SVdZTkp2SHRuV25TVWVyeUJrUEpiZkFxL1VZCjNjSThQNHlOUk9Bb0p1NnNvZGpn
+            LzAwaUtsb1g5ajI2eUl4OGxKWTVyUVEKLS0tIEs5K3JpRW5tVy9IVEZIaEZaNlJ6
+            SFU1MjltbTgvQjhIY09jQWdXMGNUbjQKGlmohWO6oSb0x3W09HuSe3WP052pZYik
+            Az7rUGddVLx+x4UugavSVfJGnRdH26hCM2J3rdLj8jD6njbDeanwjA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1a4v9rkhc0lmv9ju0yzsp5gmas7hu982q23jrq4y44dhuqgcsua4qe3wl9x
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2027-01-02T13:41:45Z"
+    mac: ENC[AES256_GCM,data:XzEwWvwUy6Gt576oSha0uejf7qLDQrQFGxpHkTKys9e5BF7AGepwCVfSq73yiri9gCppBG6sS4MjvI25SDYWdoOwoJ12z16tsVwPH4Q1xiBqTvgtChcZfyBt4RR+r8zxusrpcMXoPzqte9NME+ltGY4l3qqVcdRuPz59Hkb+RqE=,iv:IkzbUIxSjFoAA2DZ7l9P9BKTWDvhoS9Kga75Icl4Kec=,tag:6tYfCy4AbD/c9GxIGs4lbA==,type:str]
+    version: 3.13.3

@@ -17,6 +17,16 @@ spec:
           env:
             - name: BASE_URL
               value: https://mealie.adfulton.com
+            - name: SMTP_HOST
+              value: smtp.resend.com
+            - name: SMTP_PORT
+              value: "587"
+            - name: SMTP_AUTH_STRATEGY
+              value: TLS
+            - name: SMTP_USER
+              value: resend
+            - name: SMTP_FROM_NAME
+              value: Mealie
             - name: TZ
               value: America/Los_Angeles
             - name: PUID
@@ -24,9 +34,12 @@ spec:
             - name: PGID
               value: "1000"
             - name: ALLOW_SIGNUP
-              value: "false"
+              value: "true"
             - name: UVICORN_WORKERS
               value: "1"
+          envFrom:
+            - secretRef:
+                name: mealie-smtp
           ports:
             - name: web
               containerPort: 9000
